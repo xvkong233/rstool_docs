@@ -13,10 +13,6 @@
 1. Select same-dimension smart walls for automatic junctions.
 2. Enter applies the edit; inspect the junctions.
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Output**: Updated smart walls and associated objects.
 
 **Notes**: Legacy rsWall2DAutoJoin is merged. 2D and 3D walls do not join each other.

@@ -2,20 +2,29 @@
 
 > Module: Grasshopper Components / Math
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Replaces values within the specified range with the nearest value in the custom target list, leaving the values outside the range unchanged.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Math" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Math in Grasshopper.
+2. Set the Replacement Range and supply the allowed Target Values. With a range of 0–1 and targets 0, 0.5, and 1, 0.43 becomes 0.5 while 1.2 is kept.
 
-**Parameters**:
+## Input ports
 
-> This component has no input parameters and runs automatically whenever the Grasshopper solution is evaluated.
+| Port | Nickname | Type | Default | Range | Description |
+| --- | --- | --- | --- | --- | --- |
+| Values | V | Number list |  |  | Values to process. Values outside the replacement range remain unchanged. |
+| Replacement Range | R | Domain | [0, 1] |  | Closed interval in which values are replaced. Reversed intervals are supported. |
+| Target Values | T | Number list | [0, 0.25, 0.5, 0.75, 1] |  | Candidate replacement values. The nearest candidate is selected; ties use the first value in this list. |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Belongs to GH group: RsTool / Math
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Result Values | V | Number list | Processed values. Values outside the range are unchanged. |
+| Matched Values | M | Number list | Matched target for values inside the range; unchanged original value otherwise. |
+| Target Indices | I | Integer list | Original zero-based target-list index, or -1 for values outside the range. |
+| Deviations | D | Number list | Signed difference: result minus original value; zero outside the range. |
+| Replaced | X | Boolean list | True when the original value was inside the replacement range. |

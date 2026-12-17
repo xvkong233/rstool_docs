@@ -2,22 +2,23 @@
 
 > Module: Grasshopper Components / Curve
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Split multiple curves where they intersect.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Curve" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Curve in Grasshopper.
+2. Put curves that should split one another in the same branch. If two curves cross in plan, check that they also intersect in 3D.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Curves to split at their intersections | Curves | Curve |  | list |  |
+| Curves | C | Curve list |  |  | Split these curves at 3D intersections, self-intersections, and overlap boundaries. |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Belongs to GH group: RsTool / Curve
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Regions | R | Curve list | Curve pieces in input order, including any curves that were left whole. |

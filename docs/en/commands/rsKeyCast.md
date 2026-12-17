@@ -20,8 +20,4 @@
 3. Otherwise start KeyCastSession
 4. Show key overlay (Ctrl+Alt+P pause/resume)
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: Switching commands: run again to stop; Ctrl+Alt+P pause/resume; appearance controlled by rsKeyCastSettings

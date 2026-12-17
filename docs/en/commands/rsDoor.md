@@ -51,3 +51,5 @@ Legacy separate 2D commands have been merged into the unified entry while their 
 `rsDoor2D` is merged into `rsDoor`. Double doors and passages are 2D options; the current 3D representation is a single door without double-door, sliding-door, or passage variants.
 
 Images or videos may show the old interface. For 2.0, follow the entries, modes, and parameter descriptions on this page.
+
+Use Properties to center or evenly space an opening on the same wall. Review the placement and choose Apply. Even spacing requires suitable neighboring openings. Cancel discards the pending change.

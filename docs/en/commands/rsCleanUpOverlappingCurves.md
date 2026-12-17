@@ -4,19 +4,14 @@
 
 [← Back to command index](/en/commands/)
 
-**Function**: Delete duplicate/overlapping curves and generate merged curves (statistics on the number of deleted/generated/skipped groups)
+**Function**: Preview which overlapping curves will be removed and rebuilt before cleaning the selection.
 
 **Run**: Enter `rsCleanUpOverlappingCurves` in the Rhino command line (command-line interaction).
 
 **Workflow**:
 
-1. Command line input rsCleanUpOverlappingCurves
-2. Automatically analyze all editable curves in the document
-3. Press Esc to cancel
-4. Automatically delete duplicate/overlapping curves and merge them, output the results
+1. Preselect curves, pick them when prompted or explicitly choose all editable curves.
+2. Orange shows complete source curves marked for removal. Blue shows the rebuilt curves. Zoom in and check the totals.
+3. Press Enter to apply or Esc to cancel.
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
-**Notes**: There are no interactive parameters, all curves are processed; the analysis phase supports Esc to cancel, and the document will not be changed when canceling.
+**Notes**: Try a small section first to check the cleanup scope.

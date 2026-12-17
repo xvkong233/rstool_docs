@@ -13,7 +13,3 @@
 1. Command line input RsToolLocation
 2. Get the plug-in installation directory path
 3. Open the directory in Explorer
-
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.

@@ -35,6 +35,37 @@ const fail = (message) => {
   )
   if (new Set(registered).size !== registered.length)
     fail('2.0 注册快照包含重复入口')
+  const hidden = new Set(versions.hiddenCommands)
+  const components = Object.entries(versions.grasshopperComponents)
+  const guids = new Set()
+  for (const name of hidden) {
+    if (!isRegisteredCommand(name) || names.has(name))
+      fail(`内部命令分类异常: ${name}`)
+  }
+  for (const name of versions.registeredCommands) {
+    if (
+      !hidden.has(name) &&
+      (!names.has(name) || source.details[name]?.style === 'gh')
+    )
+      fail(`缺少 Rhino 公开命令页: ${name}`)
+  }
+  for (const [name, component] of components) {
+    const id = component.guid.toLowerCase()
+    if (!names.has(name) || source.details[name]?.style !== 'gh')
+      fail(`缺少组件页: ${name}`)
+    if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/.test(id) || guids.has(id))
+      fail(`GH 组件标识无效或重复: ${name}`)
+    guids.add(id)
+    if (getCommandIcon(name)?.kind !== 'grasshopper')
+      fail(`GH 组件图标缺失: ${name}`)
+  }
+  for (const name of versions.addedEntries) {
+    if (!names.has(name) || isLegacyCommand(name))
+      fail(`新增入口不可用: ${name}`)
+  }
+  console.log(
+    `ok Rhino 公开命令 ${registered.length - hidden.size} 项，隐藏回调 ${hidden.size} 项，GH 组件 ${guids.size} 项`
+  )
   for (const [name, info] of Object.entries(versions.commands)) {
     if (!names.has(name)) fail(`2.0 状态存在孤儿命令: ${name}`)
     if (
@@ -62,6 +93,11 @@ const fail = (message) => {
     }
   }
   for (const item of source.data) {
+    if (
+      source.details[item.name]?.style === 'gh' &&
+      !versions.grasshopperComponents[item.name]
+    )
+      fail(`组件未列入 GHA 清单: ${item.name}`)
     if (
       source.details[item.name]?.style !== 'gh' &&
       !isRegisteredCommand(item.name) &&
@@ -126,6 +162,7 @@ const markdownFiles = walkMarkdown(docsDir)
       ![
         'toolbar',
         'toolbar-right',
+        'menu-shared',
         'grasshopper',
         'source',
         'unavailable'
@@ -146,17 +183,24 @@ const markdownFiles = walkMarkdown(docsDir)
       const absolute = path.join(docsDir, 'public', target)
       if (!fs.existsSync(absolute)) fail(`缺图标: ${item.name} -> ${target}`)
     }
-    if (icon.kind.startsWith('toolbar')) {
+    if (icon.kind.startsWith('toolbar') || icon.kind === 'menu-shared') {
       if (!icon.source || !icon.iconGuid || !icon.buttonGuid || !icon.macroGuid)
         fail(`图标来源记录不完整: ${item.name}`)
     }
-    if (icon.kind === 'toolbar-right' && !isLegacyCommand(item.name)) {
+    if (
+      ['toolbar-right', 'menu-shared'].includes(icon.kind) &&
+      !isLegacyCommand(item.name)
+    ) {
       const button = source.data.find(
         (entry) =>
           entry.name.toLowerCase() === icon.buttonCommand?.toLowerCase()
       )
-      if (!button || getCommandIcon(button.name).light !== icon.light)
-        fail(`右键命令与按钮图标不一致: ${item.name}`)
+      if (
+        !button ||
+        getCommandIcon(button.name).light !== icon.light ||
+        getCommandIcon(button.name).dark !== icon.dark
+      )
+        fail(`共享命令与按钮图标不一致: ${item.name}`)
     }
     if (icon.kind === 'source' && icon.source !== `icons/${item.name}.png`)
       fail(`专属图标来源记录无效: ${item.name}`)
@@ -222,7 +266,10 @@ const markdownFiles = walkMarkdown(docsDir)
         .readFileSync(path.join(directory, file), 'utf8')
         .split('\n')
       for (let index = 0; index < lines.length; index++) {
-        if (!/^\| (中文名|Display name) \|/.test(lines[index])) continue
+        if (
+          !/^\| (中文名|Display name|端口|Port|名称|Name) \|/.test(lines[index])
+        )
+          continue
         tables++
         const columns = colCount(lines[index])
         for (
@@ -377,6 +424,78 @@ if (translations) {
 {
   const pageMapPath = path.join(__dirname, 'i18n/pages.en.json')
   const pageMap = JSON.parse(fs.readFileSync(pageMapPath, 'utf8'))
+  const clientPages = [
+    'index',
+    ...require('./client-guides.json').map(({ slug }) => slug)
+  ]
+  const shots = new Set()
+  const {
+    clientRegions
+  } = require('../../docs/.vitepress/theme/clientRegions.ts')
+  const guides = new Set()
+  for (const page of clientPages) {
+    if (!pageMap[`docs/client/${page}.md`])
+      fail(`客户端页面未登记双语摘要: ${page}`)
+    const byLocale = ['zh', 'en'].map((locale) => {
+      const relative = `${locale === 'zh' ? '' : 'en/'}client/${page}.md`
+      const filename = path.join(docsDir, relative)
+      if (!fs.existsSync(filename)) return []
+      const tags =
+        fs.readFileSync(filename, 'utf8').match(/<ClientShot\b[^>]*\/>/g) || []
+      if (!tags.length) fail(`缺少客户端截图: ${relative}`)
+      const files = tags.map((tag) => {
+        const file = tag.match(/\bfile="([^"]+)"/)?.[1] || ''
+        if (
+          !/^[a-z0-9-]+\.(png|jpg|webp)$/.test(file) ||
+          !fs.existsSync(path.join(docsDir, 'public/client-shots', file))
+        )
+          fail(`客户端截图文件缺失: ${relative} -> ${file}`)
+        if (!/\balt="[^"]+"/.test(tag) || !/\bcaption="[^"]+"/.test(tag))
+          fail(`客户端截图缺少替代文本或图注: ${relative} -> ${file}`)
+        shots.add(file)
+        return file.replace(new RegExp(`-${locale}(?=\\.)`), '')
+      })
+      const annotated = files
+        .map((file) => file.replace(/\.[^.]+$/, ''))
+        .filter((key) => clientRegions[key]?.length)
+      if (!annotated.length) fail(`缺少可点击的界面介绍: ${relative}`)
+      annotated.forEach((key) => guides.add(key))
+      return files
+    })
+    if (byLocale[0].join() !== byLocale[1].join())
+      fail(`客户端截图中英文不对应: ${page}`)
+  }
+  let regionCount = 0
+  for (const [key, areas] of Object.entries(clientRegions)) {
+    if (!guides.has(key)) fail(`界面介绍没有对应截图: ${key}`)
+    for (const [index, area] of areas.entries()) {
+      regionCount++
+      for (const lang of ['zh', 'en']) {
+        const label = `${key} #${index + 1} (${lang})`
+        if (area[lang]?.length !== 2 || !area[lang].every((s) => s.trim()))
+          fail(`分区标题或说明缺失: ${label}`)
+        const [x, y, w, h] = lang === 'en' && area.enBox ? area.enBox : area.box
+        const [cx, cy] = area.pin ?? [x + w / 2, y + h / 2]
+        if (!(
+          x >= 0 &&
+          y >= 0 &&
+          w > 0 &&
+          h > 0 &&
+          x + w <= 100 &&
+          y + h <= 100 &&
+          cx >= x &&
+          cy >= y &&
+          cx <= x + w &&
+          cy <= y + h
+        ))
+          fail(`分区或标记坐标越界: ${label}`)
+      }
+    }
+  }
+  console.log(`ok 客户端交互图解 ${guides.size} 组，双语标记 ${regionCount} 个`)
+  console.log(
+    `ok 客户端双语页面 ${clientPages.length} 组，截图 ${shots.size} 张`
+  )
   for (const [relative, expected] of Object.entries(pageMap)) {
     const absolute = path.join(repoRoot, relative)
     const actual = crypto
@@ -384,6 +503,12 @@ if (translations) {
       .update(fs.readFileSync(absolute))
       .digest('hex')
     if (actual !== expected) fail(`手写英文页面需要同步更新: ${relative}`)
+    const englishPage = path.join(
+      docsDir,
+      'en',
+      path.relative(docsDir, absolute)
+    )
+    if (!fs.existsSync(englishPage)) fail(`缺少对应英文页: ${relative}`)
   }
   console.log(`ok 手写英文页源摘要 ${Object.keys(pageMap).length} 项`)
 }

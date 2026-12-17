@@ -1,4 +1,4 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsMeshFacade：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0990a32c-00d2-528d-9505-31928da21d44.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0990a32c-00d2-528d-9505-31928da21d44.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsMeshFacade · 编辑网格参数表皮
+# <span class="rstool-command-icon rstool-command-icon--heading rstool-command-icon--missing" title="当前工具栏中无对应图标" aria-hidden="true"></span> rsMeshFacade · 编辑网格参数表皮
 
 > 模块：铺装表皮
 
@@ -11,6 +11,8 @@
 [查看 2.0 命令变化与对照](/commands/v2)
 
 :::
+
+> 当前工具栏中没有此命令的对应图标。横线仅表示暂无图标，不是实际按钮；请通过命令行调用。
 
 **功能**：在对象属性里继续编辑距离或顶点颜色驱动的网格表皮，支持内部单元和颜色网格回写。
 
@@ -45,3 +47,7 @@
 Bake 保留表皮，另外输出普通几何；“分解”或 rsMeshFacadeExplode 删除表皮，输出完整 Mesh/SubD 单元，可一次 Undo 恢复。请使用专用分解入口，不要直接输入 Rhino 的 Explode。Bake 的“合并网格”和“同序号面分组”不能同时开启；不适合分组的混合类型会保留完整单元并提示。
 
 属性页“读取几何（保留表皮）”可运行 Make2D、复制全部边缘、复制边界等操作，不必先 Bake，也不会移除参数；Mesh 的复制边缘会输出拓扑边线，SubD 输出极限边曲线。当前版 3dm 保存参数与精确结果；跨文件复制、放入图块、导入插入、旧版或第三方交换前先 Bake。单位变化后仍能输出已有结果，重新改参前须恢复一致单位。
+
+需要出图或量尺寸时，运行 [rsMeshFacadeRead](./rsMeshFacadeRead)。有未应用的修改时，可以先应用、读取已保存的版本，或返回继续编辑。分解会移除参数对象。
+
+双击库中的样例会在原点创建输入。取消预览仍会保留这些输入，想移除时使用 Rhino Undo。

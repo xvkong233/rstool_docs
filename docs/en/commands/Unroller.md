@@ -2,31 +2,27 @@
 
 > Module: Grasshopper Components / Surface
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Unfold single or polysurfaces and output the corresponding unfolded geometry.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Surface" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Surface in Grasshopper.
+2. Connect a developable surface or polysurface to brep. To carry one seam or marking curve into the flat layout, connect it to crv and read UnrolledCrv.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Surface or polysurface to be developed | brep | polysurface |  | single value |  |
-| along with the unfolded curve | crv | Curve |  | Single value (optional) |  |
-| Whether to explode when unfolded | explode | Boolean | Yes | single value |  |
-| Explode the gap | ExplodeSpacing | numerical value | 1.0 | single value |  |
+| brep | brep | Brep |  |  | Surface or polysurface to unroll |
+| crv | crv | Curve | Optional |  | Curves that follow the surface when unrolled |
+| explode | explode | Boolean | True |  | Separate the faces while unrolling |
+| ExplodeSpacing | ExplodeSpacing | Number | 1 |  | Spacing between separated faces |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| UnrolledBrep | Polysurface | Unrolled surface |
-| UnrolledCrv | Curve | Expanded curve |
-
-Belongs to GH group: RsTool / Surface
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| UnrolledBrep | UnrolledBrep | Brep list | Unrolled surfaces |
+| UnrolledCrv | UnrolledCrv | Curve list | Unrolled curves |

@@ -2,27 +2,24 @@
 
 > Module: Grasshopper Components / Display
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Display text labels in Rhino viewports.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Display" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Display in Grasshopper.
+2. Place the text with Plane and use Justification to align it relative to the plane origin. Use 2dTextToScreen for a fixed screen overlay.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| text plane | Plane | Plane |  | list |  |
-| Text to be created | Text | text |  | list |  |
-| text size | Size | numerical value |  | list |  |
-| Default color | Color | Color |  | list |  |
-| font | Font | text |  | list |  |
-| Text justification | Justification | integer | 7 | single value |  |
+| Plane | Plane | Plane list |  |  | Text plane |
+| Text | Text | Text list |  |  | Text to create |
+| Size | Size | Number list |  |  | Text size |
+| Color | Color | Color list |  |  | Default color |
+| Font | Font | Text list |  |  | Font family |
+| Justification | J | Integer | 7 |  | Text justification |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
-
-Belongs to GH group: RsTool / Display
+This component has no output ports.

@@ -2,27 +2,23 @@
 
 > Module: Grasshopper Components / Curve
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Finds the two furthest vertices in a polyline and creates a connection.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Curve" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Curve in Grasshopper.
+2. Connect a polyline and read Line for the segment between its farthest vertices. For a rectangular outline, measure this diagonal to get the maximum span.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Draw a straight line between the two furthest points in a polygon | Polyline | Curve |  | single value |  |
+| Polyline | Polyline | Curve |  |  | Find the line between the two most distant polygon vertices |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| Line | Curve | Farthest straight line |
-
-Belongs to GH group: RsTool / Curve
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Line | Line | Curve | Line joining the most distant points |

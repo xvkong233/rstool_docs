@@ -2,27 +2,23 @@
 
 > Module: Grasshopper Components / Surface
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Shrinks the underlying surface of the trimmed surface to the trimming boundary.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Surface" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Surface in Grasshopper.
+2. Connect a trimmed face to brep after a Boolean or trim operation. Use Shrunk for downstream sampling or texture mapping based on the reduced underlying surface.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Trim surfaces | brep | polysurface |  | list |  |
+| brep | brep | Brep list |  |  | Trimmed surface |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| Shrunk | Polysurface | Shrunk Surface |
-
-Belongs to GH group: RsTool / Surface
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Shrunk | Shrunk | Brep list | Shrunk surface |

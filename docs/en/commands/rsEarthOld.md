@@ -28,10 +28,6 @@ The old name is not a callable alias in the reviewed 2.0 source. The historical 
 2. Select the area in the map form and confirm the download
 3. Form writes terrain mesh to current document
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: The old terrain download command has been replaced by rsEarth; it is a legacy implementation.
 
 

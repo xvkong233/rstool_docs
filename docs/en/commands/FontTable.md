@@ -2,28 +2,24 @@
 
 > Module: Grasshopper Components / Text
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Read the list of available fonts and distinguish between Chinese and Western fonts.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Text" group of the RsTool tag and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Text in Grasshopper.
+2. Enable Active and connect the font lists to a Panel to check installed family names. Send a chosen name to Text curve or TextDisplay.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Whether to get all fonts | Active | Boolean | Yes | single value |  |
+| Active | Active | Boolean | True |  | List all fonts |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| ChineseFont | Text | Chinese Font |
-| EnglishFont | Text | English Font |
-
-Belongs to GH group: RsTool / Text
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| ChineseFont | ChineseFont | Text list | Chinese fonts |
+| EnglishFont | EnglishFont | Text list | English fonts |

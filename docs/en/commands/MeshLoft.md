@@ -2,28 +2,24 @@
 
 > Module: Grasshopper Components / Mesh
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Generate a mesh from a set of polyline lofts.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Mesh" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Mesh in Grasshopper.
+2. Connect at least two ordered polyline sections in one branch. Keep the vertex count and open or closed state consistent, and align the seams of closed sections. Enable Close to join the last section to the first.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Polyline sections to loft | Polylines | Curve |  | list |  |
-| Connect the last section back to the first | Close | Boolean | No | single value |  |
+| Polylines | Polylines | Curve list |  |  | Polyline sections to loft |
+| Close | Close | Boolean | False |  | Connect the last section back to the first |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| Mesh | Mesh | Lofted mesh |
-
-Belongs to GH group: RsTool / Mesh
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Mesh | Mesh | Mesh | Lofted mesh |

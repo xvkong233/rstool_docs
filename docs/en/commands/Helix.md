@@ -2,31 +2,27 @@
 
 > Module: Grasshopper Components / Curve
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Create a spiral or spring-like curve.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Curve" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Curve in Grasshopper.
+2. Set the origin and axis using plane, then set pitch and turnCount. Equal end radii give a constant-radius helix. Adjust radiusEnd to make it taper or widen.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Draw plane | plane | Plane |  | single value |  |
-| pitch | pitch | numerical value |  | single value |  |
-| Number of turns | turnCount | numerical value |  | single value |  |
-| starting radius | radiusStart | numerical value |  | single value |  |
-| end radius | radiusEnd | numerical value |  | single value |  |
+| plane | plane | Plane |  |  | Construction plane |
+| pitch | pitch | Number |  |  | Helix pitch |
+| turnCount | turnCount | Number |  |  | Number of turns |
+| radiusStart | radiusStart | Number |  |  | Start radius |
+| radiusEnd | radiusEnd | Number |  |  | End radius |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| HelixCrv | Curve | Helix |
-
-Belongs to GH group: RsTool / Curve
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| HelixCrv | HelixCrv | Curve | Helix curve |

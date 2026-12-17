@@ -2,26 +2,23 @@
 
 > Module: Grasshopper Components / Display
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Displays 2D text in screen coordinates of the Rhino viewport, suitable for auxiliary annotation and previewing.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Display" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Display in Grasshopper.
+2. Set Location in screen pixels and adjust Size and Color in the Rhino viewport. Connect a frame counter to Text for a recording overlay.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Window display text | Text | text |  | single value |  |
-| Text coordinates, note that they are pixel coordinates | Location | point |  | single value |  |
-| font height | Size | numerical value | 12.0 | single value |  |
-| Font color | Color | Color | Color.Black | single value |  |
-| font | Font | text |  | Single value (optional) |  |
+| Text | T | Text |  |  | Text shown in the viewport |
+| Location | L | Point |  |  | Text position in screen pixels |
+| Size | S | Number | 12 |  | Text height |
+| Color | C | Color | Black |  | Text color |
+| Font | F | Text | Optional |  | Font family |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
-
-Belongs to GH group: RsTool / Display
+This component has no output ports.

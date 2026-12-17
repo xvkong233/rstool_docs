@@ -2,31 +2,27 @@
 
 > Module: Grasshopper Components / Curve
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Convert polycurves to arcs or straight line segments.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Curve" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Curve in Grasshopper.
+2. Connect the curve and start with the document tolerance. Adjust Tolerance and AngleTolerance, then overlay the approximation of arcs and lines on the original.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| polycurve | PolyCrv | Curve |  | single value |  |
-| Tolerance | Tolerance | numerical value |  | single value |  |
-| Angle tolerance | AngleTolerance | numerical value | 1 | single value |  |
-| minimum length | MinimumLength | numerical value | 0 | single value |  |
-| maximum length | MaximumLength | numerical value | 0 | single value |  |
+| PolyCrv | PolyCrv | Curve |  |  | Input polycurve |
+| Tolerance | Tolerance | Number | Document tolerance |  | Fitting tolerance |
+| AngleTolerance | AngleTolerance | Number | 1 |  | Angular tolerance |
+| MinimumLength | MinimumLength | Number | 0 |  | Minimum segment length |
+| MaximumLength | MaximumLength | Number | 0 |  | Maximum segment length |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| PolyCrv | Curve | Curve after arc fitting |
-
-Belongs to GH group: RsTool / Curve
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| PolyCrv | PolyCrv | Curve | Curve fitted with arcs |

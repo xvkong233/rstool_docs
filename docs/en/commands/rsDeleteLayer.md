@@ -14,8 +14,6 @@
 2. In the pop-up layer selection dialog box, select the layer you want to delete.
 3. Confirm deletion
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: The layer hierarchy relationship will be processed before deletion. Please pay attention to whether the sublayers are deleted together.
+
+Review the affected items, especially nested blocks and shared instances outside the selection. Scroll or copy a long list before confirming.

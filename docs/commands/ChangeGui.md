@@ -2,26 +2,23 @@
 
 > 模块：GH组件 / Util
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
 **功能**：修改 Grasshopper 界面的显示设置。
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「Util」分组下找到该组件并拖入
-2. 按参数表连接各输入端口（标注「可选」的为可空端口）
-3. 每次画布求解时执行一次，从输出端口读取结果
+1. 在 Grasshopper 中从 RSTool → Util 分组拖入此组件。
+2. 将颜色样本接到背景、格线、连线和连线阴影端口，再把 switcher 设为 True。切回 False 可退出这组画布配色。
 
-**参数**：
+## 输入端口
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 是否切换显示 | switcher | 布尔 |  | 单值 |  |
-| 背景颜色 | canvas_back | 颜色 |  | 单值 |  |
-| 格线颜色 | canvas_grid | 颜色 |  | 单值 |  |
-| 连线颜色 | canvas_wire | 颜色 |  | 单值 |  |
-| 连线阴影颜色 | canvas_shadow | 颜色 |  | 单值 |  |
+| switcher | switcher | 布尔 |  |  | 是否切换显示 |
+| canvas_back | canvas_back | 颜色 | RGB(38, 38, 38) |  | 背景颜色 |
+| canvas_grid | canvas_grid | 颜色 | RGB(102, 102, 102) |  | 格线颜色 |
+| canvas_wire | canvas_wire | 颜色 | RGB(255, 255, 255) |  | 连线颜色 |
+| canvas_shadow | canvas_shadow | 颜色 | RGB(255, 170, 0) |  | 连线阴影颜色 |
 
-**备注**：该运算器在 Grasshopper 画布中运行，输入与输出通过组件端口连接；每次画布求解时执行一次。
-
-所属 GH 分组：RSTool / Util
+该组件没有输出端口。

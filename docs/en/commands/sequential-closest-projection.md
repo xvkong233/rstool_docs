@@ -2,20 +2,28 @@
 
 > Module: Grasshopper Components / Points
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: The starting point is projected to the nearest point of the curve list in sequence, and the projection can be continued after moving along the tangential direction of the current curve at fixed intervals.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Points" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Points in Grasshopper.
+2. Order Curves for the projection chain. Start with Shift Distance=0 to see the closest-point results, then set Shift Interval and a signed offset and compare Projected Points with Shifted Points.
 
-**Parameters**:
+## Input ports
 
-> This component has no input parameters and runs automatically whenever the Grasshopper solution is evaluated.
+| Port | Nickname | Type | Default | Range | Description |
+| --- | --- | --- | --- | --- | --- |
+| Start Point | P | Point |  |  | Starting point. Each projected point becomes the source point for the next curve. |
+| Curves | C | Curve list |  |  | Ordered curves used for the chained closest-point projection. |
+| Shift Interval | N | Integer | 1 |  | Shift once after every N projections. N must be at least 1. |
+| Shift Distance | D | Number | 0.1 m converted to model units |  | Signed tangent shift distance. Positive follows the curve direction; negative reverses it. |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Belongs to GH group: RsTool / Points
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Projected Points | P | Point list | Closest point found on each input curve, in input order. |
+| Parameters | t | Number list | Curve parameter of every projected point. |
+| Shifted Points | S | Point list | Points produced by tangent shifts and passed to the next curve. |

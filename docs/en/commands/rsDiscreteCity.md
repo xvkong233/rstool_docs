@@ -66,3 +66,5 @@ Projects and module libraries use .rstdiscrete packages containing settings, geo
 ### Scope
 
 This is constrained grid-based generation, not free growth on arbitrary terrain. Non-square grids allow 0°/180° and square grids can allow 90° rotations. Built-in modules are conceptual, without automatic exact planning targets, structural checks, code checks, or construction documents. Switching documents cancels solving. Save the project before changing units, then reopen.
+
+An asterisk marks unsaved changes to the project or presets visited in the session. Save the project file to resume the complete scheme later. A module library is for reusing modules and omits schemes, zones and entrances. Follow the save prompt when closing or switching projects.

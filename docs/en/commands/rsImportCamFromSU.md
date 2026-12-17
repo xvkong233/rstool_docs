@@ -14,8 +14,4 @@
 2. Read SketchUp camera JSON from clipboard
 3. Parse eye/target/up/fov/viewHeight and set the current view
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: Read JSON from the clipboard; support Perspective/Parallel/TwoPoint; coordinates scale according to mm → document unit; view height scales synchronously

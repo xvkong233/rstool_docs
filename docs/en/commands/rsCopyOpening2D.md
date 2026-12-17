@@ -27,10 +27,6 @@ The old name is not a callable alias in the reviewed 2.0 source. The historical 
 3. Automatic selection of candidate host walls
 4. Click Copy at the target location (Enter/Esc to end)
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: No numerical parameters; can be copied multiple times in succession
 
 

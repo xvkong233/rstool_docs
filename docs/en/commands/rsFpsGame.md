@@ -23,3 +23,5 @@
 | Mouse sensitivity | MouseSensitivity | double | 0.5 | 0.1~3.0 | Mouse sensitivity, too low (<0.05) falls back to 0.5 |
 
 **Notes**: Running rsFpsGame again while the game is running will be rejected and you need to exit the current game first.
+
+Press Esc in the game viewport to exit and resume normal viewport interaction.

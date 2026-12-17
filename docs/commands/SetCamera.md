@@ -2,35 +2,34 @@
 
 > 模块：GH组件 / Animation
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
-**功能**：设置当前 Rhino 视口的摄像机位置与方向。
+**功能**：从 Grasshopper 设置 Rhino 视口的相机，并可输出给定网格在该相机下的轮廓线。
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「Animation」分组下找到该组件并拖入
-2. 按参数表连接各输入端口（标注「可选」的为可空端口）
-3. 每次画布求解时执行一次，从输出端口读取结果
+1. 在 Grasshopper 中从 RSTool → Animation 分组拖入此组件。
+2. 连接相机位置 Location 和目标 Target，按需要设置镜头 Len、旋转 Bias、向上向量 Up 与投影模式 IsParallel。
+3. 默认固定到首次启用时的视口。要在切换视口时继续控制当前视口，开启 Follow；关闭 On 解除绑定。
+4. 需要从当前镜头提取轮廓线时，把网格接到 Mesh。
 
-**参数**：
+## 输入端口
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 是否控制摄像机 | On | 布尔 | 否 | 单值 |  |
-| 摄像机位置 | Location | 点 |  | 单值 |  |
-| 摄像机目标点 | Target | 点 |  | 单值 |  |
-| 镜头焦距 | Len | 数值 | 30 | 单值 |  |
-| 摄像机旋转角度 | Bias | 数值 | 0 | 单值 |  |
-| Up | Up | 向量 | Vector3d.ZAxis | 单值 |  |
-| 用于求网格轮廓线的网格物体 | Mesh | 网格 |  | 列表（可选） |  |
-| IsParallel | IsParallel | 布尔 | 否 | 单值 |  |
+| On | On | 布尔 | False |  | 是否控制摄像机 |
+| Location | Location | 点 |  |  | 摄像机位置 |
+| Target | Target | 点 |  |  | 摄像机目标点 |
+| Len | Len | 数值 | 30 |  | 镜头焦距 |
+| Bias | Bias | 数值 | 0 |  | 摄像机旋转角度 |
+| Up | Up | 向量 | Z 轴 |  | 相机向上方向 |
+| Mesh | Mesh | 网格列表 | 可留空 |  | 用于求网格轮廓线的网格物体 |
+| IsParallel | IsParallel | 布尔 | False |  | 是否使用平行投影 |
+| Follow | Follow | 布尔 | False |  | 开启时跟随当前视口，关闭时固定到首次启用的视口。关闭 On 解除绑定。 |
 
-**备注**：该运算器在 Grasshopper 画布中运行，输入与输出通过组件端口连接；每次画布求解时执行一次。
+## 输出端口
 
-输出参数：
-| 名称 | 类型 | 说明 |
-| --- | --- | --- |
-| cameraPlane | 平面 | cameraPlane |
-| meshOutLines | 曲线 | 网格轮廓线 |
-
-所属 GH 分组：RSTool / Animation
+| 名称 | 简写 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| cameraPlane | cameraPlane | 平面 | 相机平面 |
+| meshOutLines | meshOutLines | 曲线列表 | 网格轮廓线 |

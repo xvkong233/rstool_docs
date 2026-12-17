@@ -48,6 +48,10 @@ To convert existing walls, select them and use Wall representation and Convert s
 
 Images or videos may show the old interface. For 2.0, follow the entries, modes, and parameter descriptions on this page.
 
+## Wall tops, bases and elevation outlines
+
+Use [rsWallAttach](/en/commands/rsWallAttach) to fit one end of a 3D wall to an existing slab or sloping roof. For an arc, sloping outline or a curtain wall inserted into a shaped opening, use [rsEditProfile](/en/commands/rsEditProfile). Use [rsWall2DProperties](/en/commands/rsWall2DProperties) to give several 2D walls the same thickness.
+
 **Tutorial videos**:
 
 <iframe class="rstool-video" src="https://player.bilibili.com/player.html?isOutside=true&aid=115871892641774&bvid=BV1nw6QB5EBX&cid=35308962903&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy" title="RsTool · Smart Wall (Wall) Demonstration Teaching (Bilibili)"></iframe>

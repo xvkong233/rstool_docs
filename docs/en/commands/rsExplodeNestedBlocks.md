@@ -4,17 +4,13 @@
 
 [← Back to command index](/en/commands/)
 
-**Function**: Recursively explode all nested block references back to the lowest level geometry/non-nested reference
+**Function**: Explode nested blocks recursively, optionally limiting the operation to preselected instances.
 
 **Run**: Enter `rsExplodeNestedBlocks` in the Rhino command line (command-line interaction).
 
 **Workflow**:
 
-1. Command line input rsExplodeNestedBlocks
-2. Find all instances of blocks in a document
-3. Recursively explode nested tiles layer by layer
-4. Redraw view
+1. Select the block instances you want to break apart before running the command.
+2. Without a preselection, review the whole-document count. Cancel and select instances to narrow the scope.
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
+**Notes**: To remove external dependencies while keeping block structure, use [Embed linked blocks](./rsEmbedLinkedBlocks).

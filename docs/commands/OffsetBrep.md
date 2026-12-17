@@ -2,31 +2,27 @@
 
 > 模块：GH组件 / Surface
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
 **功能**：偏移 Brep 或多重曲面并生成实体结果。
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「Surface」分组下找到该组件并拖入
-2. 按参数表连接各输入端口（标注「可选」的为可空端口）
-3. 每次画布求解时执行一次，从输出端口读取结果
+1. 在 Grasshopper 中从 RSTool → Surface 分组拖入此组件。
+2. 先用单侧偏移检查 distance 的方向。要做总厚 20 个模型单位的双侧结果，可开启 bothside 并输入 distance=10，按需要保留 solid。
 
-**参数**：
+## 输入端口
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 多重曲面 | brep | 多重曲面 |  | 单值 |  |
-| 偏移距离 | distance | 数值 | 1.0 | 单值 |  |
-| 是否实体 | solid | 布尔 | 是 | 单值 |  |
-| 是否延伸 | extend | 布尔 | 是 | 单值 |  |
-| 两侧偏移 | bothside | 布尔 | 否 | 单值 |  |
+| brep | brep | Brep |  |  | 多重曲面 |
+| distance | distance | 数值 | 1 |  | 有符号偏移距离，文档单位；双侧模式为半厚度。 |
+| solid | solid | 布尔 | True |  | 是否实体 |
+| extend | extend | 布尔 | True |  | 是否延伸 |
+| bothside | bothside | 布尔 | False |  | 两侧偏移 |
 
-**备注**：该运算器在 Grasshopper 画布中运行，输入与输出通过组件端口连接；每次画布求解时执行一次。
+## 输出端口
 
-输出参数：
-| 名称 | 类型 | 说明 |
-| --- | --- | --- |
-| OffsetBrep | 多重曲面 | 偏移后多重曲面 |
-
-所属 GH 分组：RSTool / Surface
+| 名称 | 简写 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| OffsetBrep | OffsetBrep | Brep列表 | 偏移后多重曲面 |

@@ -14,10 +14,6 @@
 2. Point picking indicates the nearby end; window selection lets the tool determine an extendable end.
 3. Enter applies the edit; check reported skips.
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Output**: Updated smart walls and associated objects.
 
 **Notes**: Legacy rsWall2dExtend is merged. The target is excluded from extension.

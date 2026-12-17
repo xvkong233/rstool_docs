@@ -2,31 +2,27 @@
 
 > 模块：GH组件 / Curve
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
 **功能**：在指定平面上偏移曲线。
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「Curve」分组下找到该组件并拖入
-2. 按参数表连接各输入端口（标注「可选」的为可空端口）
-3. 每次画布求解时执行一次，从输出端口读取结果
+1. 在 Grasshopper 中从 RSTool → Curve 分组拖入此组件。
+2. 让 plane 与输入曲线所在平面一致，调整 distance。要把开放曲线做成带状轮廓，可以开启 bothside，并给 cap 设直线或相切端头。
 
-**参数**：
+## 输入端口
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 待偏移曲线 | crvs | 曲线 |  | 单值 |  |
-| 偏移平面 | plane | 平面 | 平面 XY | 单值 |  |
-| 偏移距离 | distance | 数值 | 1 | 单值 |  |
-| 两侧偏移 | bothside | 布尔 | 否 | 单值 |  |
-| 加盖类型 0 = None 1 = Linear 2 = Tangency | cap | 整数 | 0 | 单值 |  |
+| crvs | crvs | 曲线 |  |  | 待偏移曲线 |
+| plane | plane | 平面 | 世界 XY 平面 |  | 偏移平面 |
+| distance | distance | 数值 | 1 |  | 偏移距离 |
+| bothside | bothside | 布尔 | False |  | 两侧偏移 |
+| cap | cap | 整数 | 0 |  | 加盖类型 · 0 = None · 1 = Linear · 2 = Tangency |
 
-**备注**：该运算器在 Grasshopper 画布中运行，输入与输出通过组件端口连接；每次画布求解时执行一次。
+## 输出端口
 
-输出参数：
-| 名称 | 类型 | 说明 |
-| --- | --- | --- |
-| offsetcrvs | 曲线 | 偏移后曲线 |
-
-所属 GH 分组：RSTool / Curve
+| 名称 | 简写 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| offsetcrvs | offsetcrvs | 曲线列表 | 偏移后曲线 |

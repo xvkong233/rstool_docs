@@ -2,29 +2,24 @@
 
 > Module: Grasshopper Components / Animation
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Generates a random flash animation effect for an object.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "Animation" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Animation in Grasshopper.
+2. Connect a list to Geometry and a 0–1 slider to timeline. Higher values make each object more likely to appear in GeometryOut. The random sample changes with each solve.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Flash animated objects | Geometry | Geometry |  | list |  |
-| Animation timeline, 0-1 | timeline | numerical value | 0 | single value |  |
-| random seed | seed | integer | 1 | single value |  |
+| Geometry | Geometry | Geometry list |  |  | Objects to animate |
+| timeline | timeline | Number | 0 |  | Normalized animation time from 0 to 1 |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| GeometryOut | Geometry | Animated Object |
-
-Belongs to GH group: RsTool / Animation
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| GeometryOut | GeometryOut | Geometry list | Animated objects |

@@ -6,14 +6,12 @@
 
 **Function**: Opens the Dynamic Components panel: displays component options for the currently selected instance, or displays the template's component editor in editor mode.
 
-**Run**: Enter `rsDynamicComponent` in the Rhino command line (command-line interaction).
+**Run**: Enter `rsDynamicComponent` in the Rhino command line (opens a settings window).
 
 **Workflow**:
 
-1. Enter rsDynamicComponent at the command line to open the Dynamic Components panel (docked to the side of Rhino).
+1. Select instances and edit exposed values in Component Options. Multiple selections can be edited together.
+2. To change instances sharing a template, stage information, parameters and actions in the component editor.
+3. Review the preview and errors. Click Save template and check direct instances, parent instances, removed definitions and historical values before confirming.
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
-**Notes**: There are two parts of the panel - "Component Options" to change the public parameters of the current instance (multi-select batches and template values can be restored); "Component Editor" to change the template structure/default value/node formula/subcomponent binding/action. You must click "Save Template" to take global effect (you can see the preview and error list before saving). Editor changes are only drafts and will not affect the instance if they are not saved.
+**Notes**: Return to a template in the same document to resume a draft. Drafts are not stored in the 3dm. Save the template before closing the document. Copy any edits you need before discarding a conflicting draft.

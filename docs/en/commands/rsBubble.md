@@ -4,24 +4,23 @@
 
 [← Back to command index](/en/commands/)
 
-**Function**: Form-finding mesh that bulges upward with edges as anchor points (replaces selected objects in place)
+**Function**: Inflate a surface or mesh with its open boundary anchored. A separate mesh is created by default.
 
 **Run**: Enter `rsBubble` in the Rhino command line (command-line interaction).
 
 **Workflow**:
 
-1. Select the bubble base surface/mesh (Mesh or Brep)
-2. If Brep is selected, enter the grid conversion precision.
-3. Enter the target bubble height (current model units)
-4. Enter the elastic force size (0–10000)
-5. Run spring-particle form-finding solver (fixed 1000 steps) to generate a bulging mesh
+1. Pick a surface or mesh with a naked boundary. For surfaces, specify the maximum mesh edge length.
+2. Enter the target height and check Output at the same prompt. Replacing a surface converts it to a mesh.
+3. Enter the stiffness and check the resulting form.
 
 **Parameters**:
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Grid transfer accuracy | meshPrecision | double | 1.0 | >0 | Prompt only when input is Brep; static default lastMeshPrecision |
-| target height | bubbleHeight | double | 1.0 | ≥0 (scaled by model units) | The height of the highest point of the bubble relative to the original grid; static default lastBubbleHeight=1 |
-| Elasticity | stiffness | double | 50 | 0 – 10000 | Spring edge constraint strength; static default lastStiffness=50 |
+| Maximum edge length | Maximum edge length | length |  |  | For surface inputs, specify the maximum edge length in model units. |
+| Target height | Target height | length |  | ≥ 0 | Initially 1 meter converted to document units. Subsequent runs reuse the last height. |
+| Elasticity | stiffness | double | 50 | 0 – 10000 | Starts at 50 on first use. |
+| Output | Output | option | New mesh | New / Replace | Check whether the original is needed before replacing it. |
 
-**Notes**: Solve for fixed iterations of 1000 steps, with the first 50 steps being height scaling warm-up; requires at least one exposed boundary point as an anchor point.
+**Notes**: Keep the default new mesh if you need the original surface parameters.

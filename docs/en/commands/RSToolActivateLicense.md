@@ -26,9 +26,5 @@ The old name is not a callable alias in the reviewed 2.0 source. The historical 
 2. Check if activated/verifying
 3. Open the license activation window when not activated (enter activation code)
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 
 :::

@@ -2,28 +2,24 @@
 
 > Module: Grasshopper Components / Mesh
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Split the mesh into independent parts based on angular tolerances.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Mesh" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Mesh in Grasshopper.
+2. Connect the mesh and set AngleTolerance in radians. For example, 0.35 radians is about 20°. Preview each exploded mesh separately to inspect the separated face groups.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| mesh to be exploded | mesh | mesh |  | single value |  |
-| Angle tolerance (radians) | AngleTolerance | numerical value |  | single value |  |
+| mesh | mesh | Mesh |  |  | Mesh to explode |
+| AngleTolerance | AngleTolerance | Number |  |  | Angular tolerance in radians |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| exploded | mesh | exploded mesh |
-
-Belongs to GH group: RsTool / Mesh
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| exploded | exploded | Mesh list | Mesh fragments after exploding |

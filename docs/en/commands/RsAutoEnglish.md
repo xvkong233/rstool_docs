@@ -12,11 +12,8 @@
 
 **Workflow**:
 
-1. Command line input RsAutoEnglish
-2. Display current status and secondary option menu
-3. Select Enable/Cut out recovery/Input box switching/Exit
-4. On/off/toggle settings in submenu
-5. After exiting, the background takes over the input method
+1. Run the command to check current behavior and the startup setting.
+2. Toggle activation, restoration on leaving Rhino, text input behavior or automatic startup. Press Enter to exit settings.
 
 **Parameters**:
 
@@ -25,6 +22,7 @@
 | Smart English Lock (enabled) | Enable | toggle | false | on/off | Master switch: Keep English input on the command line |
 | Cut out recovery | RestoreOnDeactivate | toggle | true | on/off | Restore original input method when switching out of Rhino |
 | Input box switching | TextInputFocus | toggle | true | on/off | Restore the original input method when the text input box is focused |
+| Auto start | Auto start | option |  |  | Choose whether to enable the feature next time Rhino starts. |
 
 **Tutorial videos**:
 

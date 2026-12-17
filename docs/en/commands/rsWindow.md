@@ -46,6 +46,14 @@ No wall preselection is required: move near a wall and click its preview to plac
 
 Legacy separate 2D commands have been merged into the unified entry while their entitlement keys remain compatible. Sizes must still satisfy wall-end, neighboring-opening, and clearance checks.
 
-`rsWindow2D` and the old spelling `rsWindous` are merged into `rsWindow`. This panel places parametric windows; it does not provide the complete casement/sliding/fixed-type library implied by older text.
+`rsWindow2D` and the old spelling `rsWindous` are merged into `rsWindow`. Place standard windows along a wall, or use By profile for arched and other shaped 3D windows.
 
 Images or videos may show the old interface. For 2.0, follow the entries, modes, and parameter descriptions on this page.
+
+## Create a window from a profile
+
+Choose By profile in 3D mode and select a closed elevation outline. You can select separate lines and arcs if they form a closed loop. Each outline needs one matching host wall. On curved walls, the profile plane must be parallel to the chord between the baseline endpoints.
+
+Select an existing window and use [rsEditProfile](/en/commands/rsEditProfile) to reshape it to an arch or other outline. Adjust divisions, ratios and sash settings as needed. With glazing, custom mullion centerlines can define special divisions.
+
+Use Properties to center or evenly space an opening on the same wall. Review the placement and choose Apply. Even spacing requires suitable neighboring openings. Cancel discards the pending change.

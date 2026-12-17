@@ -52,3 +52,5 @@
 这里按路径绘制简单幕墙；需要在复杂多重曲面上布置幕墙时，使用独立的 `rsCurtainPlus`。
 
 配图或视频可能来自旧版界面，2.0 请以本文的入口、模式和参数说明为准。
+
+已生成的三维幕墙可用 [rsEditProfile](/commands/rsEditProfile) 改立面轮廓，或用 [rsWallAttach](/commands/rsWallAttach) 把顶端、底端附到楼板或曲面。

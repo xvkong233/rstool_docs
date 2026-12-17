@@ -1,7 +1,7 @@
 {
   "version": "2.0",
-  "reviewedAt": "2026-11-11",
-  "source": "src/RSTool.Rhino/RSToolPlugin.cs:CreateCommands (working tree)",
+  "reviewedAt": "2026-12-17",
+  "source": "RSTool 2.0 @ 3cf844f90 · src/RSTool.Rhino/RSToolPlugin.cs (CreateCommands) + src/RSTool.Grasshopper",
   "registeredCommands": [
     "rs2Status",
     "rs2Connect",
@@ -9,12 +9,16 @@
     "rsPdfTool",
     "rsPdfTools",
     "rsWhiteboard",
+    "rsAiRender",
     "rsImageStudio",
     "rsVectorStudio",
+    "rsLayoutStudio",
     "rsMindMap",
     "rsModel",
     "rsMaterial",
     "rsEarth",
+    "rsModelingCompanion",
+    "rsModelingCompanionSettings",
     "rsProfileDirector",
     "rsProfileDirectorAddProfile",
     "rsKeyCast",
@@ -25,16 +29,19 @@
     "rsAxisLockStatus",
     "rsRoadLine",
     "rsRoadGenerator",
+    "rsTerrainRoad",
     "rsAutoParking",
     "rsTerrainEdit",
     "rsTerrain",
     "rsTerrainAnalysis",
+    "rsTerrainBalance",
     "rsRainFlowSimulation",
     "rsRandomPtsOnCrv",
     "rsRandomPtsOnObj",
     "rsDivideCrvByRoundedCount",
     "rsFilletNonPlanar",
     "rsFitArcChain",
+    "rsCurveSlope",
     "rsImageToCurve",
     "rsExtractIsoCrvByNum",
     "rsRandomTrimCurve",
@@ -52,10 +59,12 @@
     "rsArchiGrid",
     "rsDiscreteCity",
     "rsSlab",
+    "rsSlabToGeometry",
     "rsDynamicComponent",
     "rsDynamicComponentGuide",
     "rsDynamicComponentSelfTest",
     "rsCreateDynamicComponent",
+    "rsImportDynamicDwg",
     "rsCreateDynamicComponentSamples",
     "rsDynamicComponentInteract",
     "rsDetachDynamicComponent",
@@ -71,9 +80,11 @@
     "rsEngCommandSearch",
     "rsSettingsTransfer",
     "rsEmbedLinkedBlocks",
+    "rsAutoPlanarSrf",
     "rsLoftCurvesPairs",
     "rsSectionSweep",
     "rsRandomOffsetSrf",
+    "rsSurfaceGap",
     "rsMeshWindow",
     "rsRandomOffsetMesh",
     "rsTriRemesh",
@@ -146,6 +157,7 @@
     "rsSelectSubDEdgeDirection",
     "rsCircularizeSubD",
     "rsSendToSU",
+    "rsSendToMax",
     "rsSendToCAD",
     "rsMayaTransferSettings",
     "rsSendToMaya",
@@ -155,6 +167,7 @@
     "rsVisibilityAnalysis",
     "rsViewshedAnalysis",
     "rsWindAnalysis",
+    "rsIndoorWindAnalysis",
     "rsNoiseAnalysis",
     "rsMembrane",
     "rsMeshRelax",
@@ -173,6 +186,11 @@
     "rsDoubleFlightStairs",
     "rsMultiFlightStairs",
     "rsEscalator",
+    "rsColumn",
+    "rsColumnMake2D",
+    "rsColumnDupEdge",
+    "rsColumnReadQueued",
+    "rsColumnToGeometry",
     "rsZigZagRamp",
     "rsFadingStair",
     "rsFadingStairVertical",
@@ -184,6 +202,8 @@
     "rsCityGenerator",
     "rsSpaceTruss",
     "rsRailing",
+    "rsStairRailing",
+    "rsRailingConnect",
     "rsRailingRead",
     "rsRailingMake2D",
     "rsRailingDupEdge",
@@ -196,6 +216,9 @@
     "rsStairDupEdge",
     "rsWall2D",
     "rsWall2DProperties",
+    "rsWallAttach",
+    "rsWallDetach",
+    "rsEditProfile",
     "rsWall",
     "rsWallBoolean",
     "rsWallRemoveHole",
@@ -214,8 +237,10 @@
     "rsElevator",
     "rsHeightDot",
     "rsHatchPlanarSurfaces",
+    "rsWipeout",
     "rsSectionBox",
     "rsSectionBoxToggle",
+    "rsCadXref",
     "rsDiagramArrow",
     "rsDiagramArrowEdit",
     "rsDiagramArrowMatch",
@@ -386,16 +411,16 @@
       "en": "Sign in and authorize the device in the RSTool client. Version 2.0 no longer uses the old standalone activation command."
     },
     "rsAiRender": {
-      "status": "unavailable",
+      "status": "client",
       "replacements": [],
-      "zh": "当前 2.0 未注册这个 Rhino 命令。客户端中的 AI 渲染页面不等于保留了旧命令入口。",
-      "en": "This Rhino command is not registered in the reviewed 2.0 source. The client AI rendering page does not preserve the old command entry."
+      "zh": "AI 渲染从客户端打开。支持快捷入口的插件也可以使用 rsAiRender。",
+      "en": "Open AI Rendering in the client. Rhino plug-in versions with the shortcut also accept rsAiRender."
     },
     "rsAiRenderOld": {
-      "status": "unavailable",
-      "replacements": [],
-      "zh": "旧版 AI 渲染入口不再保留；请从客户端进入 AI 渲染，不要将 rsAiRender 当作已可用的替代命令。",
-      "en": "The legacy AI-rendering entry is no longer exposed. Open AI rendering in the client; rsAiRender is not an available replacement command."
+      "status": "merged",
+      "replacements": ["rsAiRender"],
+      "zh": "旧命令的功能已归入客户端 AI 渲染。新版快捷入口需要相应的 Rhino 插件版本。",
+      "en": "The old workflow now lives in AI Rendering in the client. The newer Rhino shortcut requires a plug-in version that includes it."
     },
     "rsAIModeler": {
       "status": "unavailable",
@@ -416,16 +441,16 @@
       "en": "This Rhino animation command is not registered in the reviewed 2.0 source. Client video generation is not equivalent to the legacy camera-animation workflow."
     },
     "rsModelingCompanion": {
-      "status": "unavailable",
+      "status": "client",
       "replacements": [],
-      "zh": "当前 2.0 未注册这个命令，暂保留旧版参考。",
-      "en": "This command is not registered in the reviewed 2.0 source. Its legacy reference is retained."
+      "zh": "快捷入口已恢复，可从 Rhino 打开客户端建模陪伴并关联文档。",
+      "en": "The shortcut opens Modeling Companion in the client and links the Rhino document."
     },
     "rsModelingCompanionSettings": {
-      "status": "unavailable",
+      "status": "client",
       "replacements": [],
-      "zh": "当前 2.0 未注册这个设置入口，暂保留旧版参考。",
-      "en": "This settings command is not registered in the reviewed 2.0 source. Its legacy reference is retained."
+      "zh": "快捷入口已恢复，用于打开客户端中的建模陪伴设置。",
+      "en": "The shortcut opens the Modeling Companion settings in the client."
     },
     "rsConvertWallToNormalBrep": {
       "status": "unavailable",
@@ -550,8 +575,8 @@
     "rsProfileDirector": {
       "status": "updated",
       "replacements": [],
-      "zh": "Rhino 参数主面板保留；样式库、组件库和截面库合并到客户端的同一工具页。",
-      "en": "The Rhino parameter panel is retained. Style, component, and profile libraries share one client tool page."
+      "zh": "要套用整套样式，在 Rhino 输入 `rsProfileDirector`，点 **打开样式库**。在客户端选好素材，点 **使用样式**，再回 Rhino 预览和生成。",
+      "en": "To apply a complete style, run `rsProfileDirector` in Rhino and click **Open style library**. Select an item in the client, click **Use style**, then preview and generate in Rhino."
     },
     "rsMindMap": {
       "status": "client",
@@ -588,6 +613,383 @@
       "replacements": [],
       "zh": "与 rsPdfTools 打开同一个客户端 PDF 工具页面，两个名称都保留。",
       "en": "Opens the same client PDF Tools page as rsPdfTools. Both command names are retained."
+    },
+    "rsLayoutStudio": {
+      "status": "client",
+      "replacements": [],
+      "zh": "客户端提供排版工作室预览。支持快捷入口的 Rhino 插件也可以使用 rsLayoutStudio。",
+      "en": "Layout Studio is available as a client preview. Rhino plug-in versions with the shortcut also accept rsLayoutStudio."
     }
-  }
+  },
+  "hiddenCommands": [
+    "rsNurbsFacadeReadQueued",
+    "rsMeshFacadeReadQueued",
+    "rsColumnReadQueued",
+    "rsRailingRead",
+    "rsRailingMake2D",
+    "rsRailingDupEdge",
+    "rsRailingDupBorder",
+    "rsRailingReadQueued",
+    "rsStairReadQueued"
+  ],
+  "grasshopperComponents": {
+    "2dTextToScreen": {
+      "file": "src/RSTool.Grasshopper/Display/2dTextToScreen.cs",
+      "guid": "061CE492-C618-4FC4-8F23-E8071EE4E972"
+    },
+    "ABC Timeline": {
+      "file": "src/RSTool.Grasshopper/Animation/Alembic/MeshAbcTimelineComponent.cs",
+      "guid": "588CD729-1042-4652-9382-54C2735DF40F"
+    },
+    "AddPointLights": {
+      "file": "src/RSTool.Grasshopper/Light/AddPointLights.cs",
+      "guid": "C43AE0BA-A91B-4EBB-ABF3-14E7C2B92066"
+    },
+    "AddRectangularLights": {
+      "file": "src/RSTool.Grasshopper/Light/AddRectangularLights.cs",
+      "guid": "8814CA3B-EE26-440C-AEA0-B0B1DCDB50EA"
+    },
+    "AddSpotLight": {
+      "file": "src/RSTool.Grasshopper/Light/AddSpotLight.cs",
+      "guid": "744F7CB2-017E-4033-8EC5-F97DF47D42A5"
+    },
+    "ApplyBoxMapping": {
+      "file": "src/RSTool.Grasshopper/TextureMapping/ApplyBoxMapping.cs",
+      "guid": "ACB83A13-FE4A-4432-877E-208465C6AACD"
+    },
+    "ApplyPlanarMapping": {
+      "file": "src/RSTool.Grasshopper/TextureMapping/ApplyPlanarMapping.cs",
+      "guid": "79FF94B6-94A5-4A53-B07F-6EED6D2D2E19"
+    },
+    "ArcBlend": {
+      "file": "src/RSTool.Grasshopper/Crv/ArcBlend.cs",
+      "guid": "C201794F-1AD8-4B26-93EE-5AD177FB974D"
+    },
+    "Bake Vertex Color Texture": {
+      "file": "src/RSTool.Grasshopper/MeshSolutions/BakeVertexColorTexture.cs",
+      "guid": "7C6BF754-8D5F-44DC-BD59-294BE67D78C6"
+    },
+    "BrepSmoothEdge": {
+      "file": "src/RSTool.Grasshopper/Crv/BrepSmoothEdge.cs",
+      "guid": "B0F544EA-411C-4821-8CE2-A582F68F3C7E"
+    },
+    "CanvasTransparent": {
+      "file": "src/RSTool.Grasshopper/Util/CanvasTrasnprant.cs",
+      "guid": "B536CCF1-A3FA-4D2A-B9B6-42E27E32F4EB"
+    },
+    "ChangeGui": {
+      "file": "src/RSTool.Grasshopper/Util/ChangeGui.cs",
+      "guid": "70A0BB38-FB6F-4934-A83C-B2FE21B847C5"
+    },
+    "CloseAllGHDocuments": {
+      "file": "src/RSTool.Grasshopper/Util/CloseAllGhDocument.cs",
+      "guid": "57014D79-052D-47C0-ACAC-4AD8D4EBBC18"
+    },
+    "CloseGH": {
+      "file": "src/RSTool.Grasshopper/Util/CloseGh.cs",
+      "guid": "04A2ED4F-6779-456E-8913-31092906A4F8"
+    },
+    "ClosestOddEvenNumber": {
+      "file": "src/RSTool.Grasshopper/Math/ClosestOddEvenNumber.cs",
+      "guid": "309DFB89-8388-4542-8268-3A71E5F67B92"
+    },
+    "Component Labels": {
+      "file": "src/RSTool.Grasshopper/Util/ComponentLabels.cs",
+      "guid": "8E0AF5A6-DC63-4C29-A5F1-87B889E7EBA2"
+    },
+    "Counter": {
+      "file": "src/RSTool.Grasshopper/Animation/Counter.cs",
+      "guid": "0708B39D-59CC-40B1-9668-AA415B54E157"
+    },
+    "CreaseVertex": {
+      "file": "src/RSTool.Grasshopper/SubDTool/CreaseVertex.cs",
+      "guid": "1BF30753-A0D6-468A-B7E7-464A1B61472B"
+    },
+    "CurveBooleanRegions": {
+      "file": "src/RSTool.Grasshopper/Crv/CurveBooleanRegions.cs",
+      "guid": "2EE7BB08-FCFF-4B77-8D60-548CEE3C93F3"
+    },
+    "CurveProjectToMesh": {
+      "file": "src/RSTool.Grasshopper/MeshSolutions/CurveProjectToMesh.cs",
+      "guid": "0205B314-541F-40B2-9F66-85F4F0043FEA"
+    },
+    "CurveRegion": {
+      "file": "src/RSTool.Grasshopper/Crv/CurveRegion.cs",
+      "guid": "FB53AD89-7E91-47FA-9A30-9B17F2A1AC37"
+    },
+    "CurvesSplitAtIntersections": {
+      "file": "src/RSTool.Grasshopper/Crv/CurvsSplitAtIntersection.cs",
+      "guid": "3966B32B-091C-47FE-A4E6-21504046CDA7"
+    },
+    "DeletePlaceholder": {
+      "file": "src/RSTool.Grasshopper/Util/DeletePlaceholder.cs",
+      "guid": "BACC1FA8-01A7-49F3-AFD8-E2A907122580"
+    },
+    "DivideCrvByDistanceList": {
+      "file": "src/RSTool.Grasshopper/Crv/DivideCrvByDistanceList.cs",
+      "guid": "60F1DD29-9FA1-488E-8E28-80D538D0846A"
+    },
+    "EventOperation": {
+      "file": "src/RSTool.Grasshopper/Animation/EventOperation.cs",
+      "guid": "3DC9DBD0-1B6C-47ED-9A3B-8528B9C9C37A"
+    },
+    "Export Mesh Alembic": {
+      "file": "src/RSTool.Grasshopper/Animation/Alembic/ExportMeshAlembicComponent.cs",
+      "guid": "3C18F2D7-6B94-4E0A-9A65-42D8C7F153BE"
+    },
+    "ExtendCrvOnSrf": {
+      "file": "src/RSTool.Grasshopper/Crv/ExtendCrvOnSrf.cs",
+      "guid": "B9F5E2C4-6706-45A7-A645-D302C189AAC4"
+    },
+    "ExtendSrf": {
+      "file": "src/RSTool.Grasshopper/Surface/ExtendSrf.cs",
+      "guid": "06244E33-59C1-4508-AF14-5D46B7DB4D26"
+    },
+    "FilletMultipleRadii": {
+      "file": "src/RSTool.Grasshopper/Crv/FilletsMutipleRadius.cs",
+      "guid": "C499322B-EC1F-499D-95FD-F413D07CBEE5"
+    },
+    "FilterTextAndNumbers": {
+      "file": "src/RSTool.Grasshopper/Text/FilterTextAndNumbers.cs",
+      "guid": "7D393BAE-1B33-4E2D-9E98-5B693C3D929C"
+    },
+    "FitPolyline": {
+      "file": "src/RSTool.Grasshopper/Crv/FitPolyline.cs",
+      "guid": "45483BDD-A69E-4B00-953F-0132F860D281"
+    },
+    "FontTable": {
+      "file": "src/RSTool.Grasshopper/Text/FontTable.cs",
+      "guid": "EF6BB045-37F4-478B-A8BE-36EB695BC824"
+    },
+    "GetCamera": {
+      "file": "src/RSTool.Grasshopper/Animation/GetCamera.cs",
+      "guid": "43EE1D63-3B05-4842-876E-AC49BD0106FB"
+    },
+    "GetGraphMapperDomain": {
+      "file": "src/RSTool.Grasshopper/Animation/GetGraphMapperDomain.cs",
+      "guid": "6C9F08A3-418C-46F0-B931-374E2ABAF093"
+    },
+    "Helix": {
+      "file": "src/RSTool.Grasshopper/Crv/HelixCrv.cs",
+      "guid": "FA5E5744-F1C7-43AD-93A0-350B0C8733C9"
+    },
+    "Linked C#": {
+      "file": "src/RSTool.Grasshopper/LinkedScripts/LinkedCSharpComponent.cs",
+      "guid": "7F42A5B9-7B6D-4A2E-A7E5-3B34A91C9E71"
+    },
+    "LockGroupByName": {
+      "file": "src/RSTool.Grasshopper/Animation/LockGroupByName.cs",
+      "guid": "69F78B36-7488-42F1-81A1-A1B356ECB2A7"
+    },
+    "Loop End": {
+      "file": "src/RSTool.Grasshopper/Loop/LoopEndComponent.cs",
+      "guid": "A899A211-86BB-4098-87A8-2F80A1ECABA5"
+    },
+    "Loop History": {
+      "file": "src/RSTool.Grasshopper/Loop/LoopHistoryComponent.cs",
+      "guid": "D84A13B7-B242-490E-BC6B-FF9CD5B92406"
+    },
+    "Loop Offset Curve On Surface": {
+      "file": "src/RSTool.Grasshopper/Crv/LoopOffsetCrvOnSrf.cs",
+      "guid": "F350A629-FF09-4B34-81F6-9F8F3CC3A64A"
+    },
+    "Loop Start": {
+      "file": "src/RSTool.Grasshopper/Loop/LoopStartComponent.cs",
+      "guid": "B8CFF0A2-91B4-491E-8DD8-A307B17D7906"
+    },
+    "MaterialPlus": {
+      "file": "src/RSTool.Grasshopper/Display/MaterialPlus.cs",
+      "guid": "24B162A0-89B9-4A59-81CF-149CFD4C76CF"
+    },
+    "MeshEdgeSelect": {
+      "file": "src/RSTool.Grasshopper/MeshSolutions/MeshEdgeSelect.cs",
+      "guid": "ED6F15DC-DE7C-4AB7-9001-4E7A2E4FC2BB"
+    },
+    "MeshExplode": {
+      "file": "src/RSTool.Grasshopper/MeshSolutions/MeshExplodeByAngle.cs",
+      "guid": "973BC63E-2F9C-4E10-9862-0BC517F5D639"
+    },
+    "MeshLoft": {
+      "file": "src/RSTool.Grasshopper/MeshSolutions/MeshLoft.cs",
+      "guid": "F5B5D2FE-83B9-4533-A69C-D32DB05BC4D7"
+    },
+    "MeshPipe": {
+      "file": "src/RSTool.Grasshopper/MeshSolutions/MeshPipe.cs",
+      "guid": "AA60DE09-9AF2-4DF5-9318-B485F1510965"
+    },
+    "MinBoundingRec": {
+      "file": "src/RSTool.Grasshopper/Crv/MinBoundingRec.cs",
+      "guid": "A2D135B2-70A1-42D5-BDBD-105D34B14595"
+    },
+    "NamedView": {
+      "file": "src/RSTool.Grasshopper/Util/NamedView.cs",
+      "guid": "76831979-BF00-4840-A254-B304AFA54449"
+    },
+    "ObjectsExport": {
+      "file": "src/RSTool.Grasshopper/Util/ObjectsExport.cs",
+      "guid": "AF72A50D-B267-40ED-950C-3D4BBB0FE108"
+    },
+    "OffsetBrep": {
+      "file": "src/RSTool.Grasshopper/Surface/OffsetBrep.cs",
+      "guid": "913C0BA4-6D2F-4889-B81F-B093037B840C"
+    },
+    "OffsetCrv": {
+      "file": "src/RSTool.Grasshopper/Crv/OffsetCrv.cs",
+      "guid": "07EB6F22-8884-4594-B481-4B75038E436B"
+    },
+    "OffsetCrvOnSrfThroughPt": {
+      "file": "src/RSTool.Grasshopper/Crv/OffsetCrvOnSrfThoughPt.cs",
+      "guid": "04FEE805-D1E5-4E27-93D5-4CE85313C81E"
+    },
+    "OffsetMesh": {
+      "file": "src/RSTool.Grasshopper/MeshSolutions/OffsetMesh.cs",
+      "guid": "1A9B7A26-8DF8-491A-896A-5FA968D97C62"
+    },
+    "PointGroup": {
+      "file": "src/RSTool.Grasshopper/Point/PointsGroup.cs",
+      "guid": "87A73052-DB7B-4BBB-802C-9010CDEF1630"
+    },
+    "PolyCrv to Arc": {
+      "file": "src/RSTool.Grasshopper/Crv/PolyCrvtoArc.cs",
+      "guid": "07B8940E-E605-4EAF-83D4-C2BA5144BB5F"
+    },
+    "PolylineMaxDistance": {
+      "file": "src/RSTool.Grasshopper/Crv/PolylineMaxDistance.cs",
+      "guid": "6AA7D28F-3EC2-477A-8F68-87DBF92AE3A2"
+    },
+    "Preview Materials": {
+      "file": "src/RSTool.Grasshopper/Display/Preview Materials.cs",
+      "guid": "B44F5CA2-A77C-4817-AB75-59A104248830"
+    },
+    "RandomFlash": {
+      "file": "src/RSTool.Grasshopper/Animation/RandomFlash.cs",
+      "guid": "FB7D3671-78FC-43CB-8071-EC0C100E98DB"
+    },
+    "RhinoRandomSelect": {
+      "file": "src/RSTool.Grasshopper/Util/RhinoRandomSelect.cs",
+      "guid": "7B170501-FFC3-42F5-ADE0-26979A345646"
+    },
+    "RhinoViewCaptureToFile": {
+      "file": "src/RSTool.Grasshopper/Util/RhinoViewCaptureToFile.cs",
+      "guid": "DF69A3CE-EF31-4085-8EA2-FC152CC9AFDB"
+    },
+    "Rich Graph Mapper": {
+      "file": "src/RSTool.Grasshopper/Util/RichGraphMapper.cs",
+      "guid": "3BD15A88-0D0B-459E-962C-C7BC60D8362C"
+    },
+    "Sequential Closest Projection": {
+      "file": "src/RSTool.Grasshopper/Point/SequentialClosestProjection.cs",
+      "guid": "DBA7D8B2-17B7-40B5-B011-29A01F3ABC18"
+    },
+    "SetCamera": {
+      "file": "src/RSTool.Grasshopper/Animation/SetCamera.cs",
+      "guid": "10A4A374-6A72-49FA-81CD-DD3F874DB9F1"
+    },
+    "ShrinkTrimmedSrf": {
+      "file": "src/RSTool.Grasshopper/Surface/ShrinkTrimmedSrf.cs",
+      "guid": "EEF1CF49-4D06-4843-93EA-603E5827412C"
+    },
+    "SplitBrepByCrvs": {
+      "file": "src/RSTool.Grasshopper/Surface/SpitBrepByCrvs.cs",
+      "guid": "BBD2AAF1-1B94-4811-8E6D-23C8088A6435"
+    },
+    "SplitMeshWithProjectedPolylines": {
+      "file": "src/RSTool.Grasshopper/MeshSolutions/SplitMeshWithProjectedPolylines.cs",
+      "guid": "E0D0F4FE-6D2C-4128-BC41-42F99A9F675E"
+    },
+    "SubDToBrep": {
+      "file": "src/RSTool.Grasshopper/SubDTool/SubDToBrep.cs",
+      "guid": "EF4E7F30-00CF-4F17-BF7A-1EFF4BBF2C3D"
+    },
+    "SurfaceMapping": {
+      "file": "src/RSTool.Grasshopper/TextureMapping/ApplySurfaceMapping.cs",
+      "guid": "B631707A-C308-4853-8C61-12C78533DCAA"
+    },
+    "Tessellate NURBS": {
+      "file": "src/RSTool.Grasshopper/Surface/TessellateNurbs.cs",
+      "guid": "5C57DCD5-0F33-4F26-B5A3-9A412EE4312F"
+    },
+    "Text curve": {
+      "file": "src/RSTool.Grasshopper/Crv/TextCurve.cs",
+      "guid": "916853C9-44A7-4D22-B95D-45D51041F594"
+    },
+    "TextDisplay": {
+      "file": "src/RSTool.Grasshopper/Display/TextDisplay.cs",
+      "guid": "38580493-532C-4CC9-AE7E-2335A1603A2B"
+    },
+    "Tween Mesh": {
+      "file": "src/RSTool.Grasshopper/MeshSolutions/TweenMesh.cs",
+      "guid": "6BCDF6B7-29C6-4F4A-BA8B-11BB0E02D2E8"
+    },
+    "Tween SubD": {
+      "file": "src/RSTool.Grasshopper/SubDTool/TweenSubD.cs",
+      "guid": "35BB8844-72C2-4B24-8623-E07B8C35BF26"
+    },
+    "Tween Surface": {
+      "file": "src/RSTool.Grasshopper/Surface/TweenSrf.cs",
+      "guid": "A4E733D0-72F9-45C5-92D9-18D6C872BCE2"
+    },
+    "TweenColor": {
+      "file": "src/RSTool.Grasshopper/ColorOperations/TweenColor.cs",
+      "guid": "ECA09E87-1055-4095-98E3-E44DF91B7632"
+    },
+    "Unroller": {
+      "file": "src/RSTool.Grasshopper/Surface/Unroller.cs",
+      "guid": "0068D77B-D0B1-424B-A106-9E8DF015F89A"
+    },
+    "Value Quantization": {
+      "file": "src/RSTool.Grasshopper/Math/ValueQuantization.cs",
+      "guid": "8FD45565-A5D7-436F-8507-802C85E9E9F6"
+    },
+    "ViewCaptureToFile": {
+      "file": "src/RSTool.Grasshopper/Util/ViewCaptureToFile.cs",
+      "guid": "176F107E-1CE4-4DFE-93FB-5388D91D8E11"
+    },
+    "ZigzagRamp": {
+      "file": "src/RSTool.Grasshopper/Architectrue/ZigzagRamp.cs",
+      "guid": "00F0F511-D92E-4F80-ACD1-45337918077F"
+    }
+  },
+  "addedEntries": [
+    "rsCurveSlope",
+    "rsAutoPlanarSrf",
+    "rsSurfaceGap",
+    "rsWipeout",
+    "rsCadXref",
+    "rs2DocumentSummary",
+    "rs2Connect",
+    "rs2Status",
+    "rsSendToMax",
+    "rsImportDynamicDwg",
+    "rsCreateDynamicComponentSamples",
+    "ABC Timeline",
+    "Loop Start",
+    "Loop End",
+    "Loop History",
+    "Tween SubD",
+    "rsStairMake2D",
+    "rsStairDupEdge",
+    "rsNurbsFacadeMake2D",
+    "rsNurbsFacadeDupEdge",
+    "rsNurbsFacadeRead",
+    "rsNurbsFacadeDupBorder",
+    "rsMeshFacadeMake2D",
+    "rsMeshFacadeDupEdge",
+    "rsMeshFacadeRead",
+    "rsMeshFacadeDupBorder",
+    "rsColumn",
+    "rsColumnMake2D",
+    "rsColumnDupEdge",
+    "rsColumnToGeometry",
+    "rsSlabToGeometry",
+    "rsWall2DProperties",
+    "rsWallAttach",
+    "rsWallDetach",
+    "rsEditProfile",
+    "rsStairRailing",
+    "rsRailingConnect",
+    "rsTerrainRoad",
+    "rsTerrainBalance",
+    "rsIndoorWindAnalysis"
+  ]
 }

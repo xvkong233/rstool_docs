@@ -49,3 +49,5 @@ Supports persistent editing of parametric objects in their Properties page. Use 
 Run Make2D, Duplicate Edges, or Duplicate Borders from the railing Properties page to retain parameters without conversion. Direct preselection with Rhino commands is not guaranteed to recognize this custom object. For booleans and other ordinary solid edits, use Convert to Ordinary Objects or rsRailingToGeometry. It outputs all exact members of the currently applied design as ordinary closed Breps and removes the parametric source; one Undo restores it.
 
 Current-version 3dm files preserve railing parameters, exact geometry, and appearance. Convert to ordinary geometry before cross-document clipboard operations, import or insertion, older-version output, or third-party exchange. Restore matching model units before parameter editing.
+
+Select multiple parametric railings to update shared dimensions such as height while preserving each style and position. To join railings with matching settings, use [rsRailingConnect](/en/commands/rsRailingConnect). Use [rsStairRailing](/en/commands/rsStairRailing) for railings associated with a stair.

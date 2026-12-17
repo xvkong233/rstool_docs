@@ -2,29 +2,26 @@
 
 > 模块：GH组件 / Display
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
 **功能**：在 Grasshopper 预览中显示输入材质。
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「Display」分组下找到该组件并拖入
-2. 按参数表连接各输入端口（标注「可选」的为可空端口）
-3. 每次画布求解时执行一次，从输出端口读取结果
+1. 在 Grasshopper 中从 RSTool → Display 分组拖入此组件。
+2. 连接带 UV 的 Mesh，再选择颜色或 Diffuse 贴图，直接在 Rhino 视口看效果。检查贴图自身颜色时，可以用白色底色和 0 透明度。
 
-**参数**：
+## 输入端口
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 待显示材质用的Mesh物件 | Mesh | 网格 |  | 列表 |  |
-| 默认颜色 | Color | 颜色 |  | 列表（可选） |  |
-| 透明度 0-1 | Transparency | 数值 |  | 列表 |  |
-| 漫反射贴图文件 | Diffuse | 文字 |  | 列表（可选） |  |
-| 透明通道贴图文件 | Transparency Map | 文字 |  | 列表（可选） |  |
-| HDR 贴图文件 | HDR Map | 文字 |  | 列表（可选） |  |
-| 凹凸贴图文件 | Bump Map | 文字 |  | 列表（可选） |  |
-| 高光强度 0-1 | Shininess | 数值 |  | 列表（可选） |  |
+| Mesh | Mesh | 网格列表 |  |  | 待显示材质用的Mesh物件 |
+| Color | Color | 颜色列表 | 可留空 |  | 默认颜色 |
+| Transparency | Transparency | 数值列表 |  |  | 透明度 0-1 |
+| Diffuse | Diffuse | 文本列表 | 可留空 |  | 漫反射贴图文件 |
+| Transparency Map | Transparency Map | 文本列表 | 可留空 |  | 透明通道贴图文件 |
+| HDR Map | HDR Map | 文本列表 | 可留空 |  | HDR 贴图文件 |
+| Bump Map | Bump Map | 文本列表 | 可留空 |  | 凹凸贴图文件 |
+| Shininess | Shininess | 数值列表 | 可留空 |  | 高光强度 0-1 |
 
-**备注**：该运算器在 Grasshopper 画布中运行，输入与输出通过组件端口连接；每次画布求解时执行一次。
-
-所属 GH 分组：RSTool / Display
+该组件没有输出端口。

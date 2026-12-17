@@ -2,28 +2,24 @@
 
 > Module: Grasshopper Components / Curve
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Use multiple radii to sequentially fillet the corners of a curve.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Curve" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Curve in Grasshopper.
+2. Order RadiusList by the curve direction. Use 0 to skip a corner. For example, 1, 0, 2 leaves the second corner unchanged.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Curve to fillet | Curve | Curve |  | single value |  |
-| Fillet radius list | RadiusList | numerical value |  | list |  |
+| Curve | C | Curve |  |  | Curve to fillet |
+| RadiusList | RL | Number list |  |  | Fillet radius list |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| FilletCrv | Curve | Filleted curve |
-
-Belongs to GH group: RsTool / Curve
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| FilletCrv | FC | Curve | Filleted curve |

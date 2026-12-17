@@ -43,3 +43,5 @@ The command copies material assignment, not the source object's texture mapping 
 Enter and Esc both end the painting session without reverting completed changes. Rhino Undo can restore the paint operations from the command together.
 
 Locked or read-only objects, objects on locked layers, and linked or reference blocks cannot be painted. If painting fails, check the command-line message, object state, or sample the material again.
+
+Check the stroke count in the command line and review the instance scope when painting shared block definitions.

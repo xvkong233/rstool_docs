@@ -42,3 +42,5 @@
 | Initial default | Preset | list | Figure8 | Figure8/Lagrange/Random | Initial condition preset |
 
 **Notes**: Use RK4 integration; classic default (figure 8/equilateral triangle) is a stable solution
+
+Step count shows simulation progress. Check the separate creation message to confirm that paths were written.

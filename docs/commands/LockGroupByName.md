@@ -2,24 +2,23 @@
 
 > 模块：GH组件 / Animation
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
 **功能**：根据名称锁定或解锁 Grasshopper 分组中的对象。
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「Animation」分组下找到该组件并拖入
-2. 按参数表连接各输入端口（标注「可选」的为可空端口）
-3. 每次画布求解时执行一次，从输出端口读取结果
+1. 在 Grasshopper 中从 RSTool → Animation 分组拖入此组件。
+2. 输入 GroupName。如果当前定义中有多个同名分组，用 GroupIndex 指定第几个匹配项，从 1 开始。
+3. Unlock=False 时锁定分组成员，Unlock=True 时解锁；将 Active 设为 True 应用更改。
 
-**参数**：
+## 输入端口
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 是否锁定gh中指定名称的Group | Active | 布尔 |  | 单值 |  |
-| GHGroup名称 | GroupName | 文字 |  | 单值 |  |
-| 为 true 时解锁组内对象，为 false 时锁定 | Unlock | 布尔 |  | 单值 |  |
+| Active | Active | 布尔 |  |  | 是否锁定gh中指定名称的Group |
+| GroupName | GroupName | 文本 |  |  | GHGroup名称 |
+| Unlock | Unlock | 布尔 |  |  | 为 true 时解锁组内对象，为 false 时锁定 |
+| GroupIndex | Index | 整数 | 0 |  | 同名组按画布顺序从 1 编号，0 仅接受唯一匹配 |
 
-**备注**：该运算器在 Grasshopper 画布中运行，输入与输出通过组件端口连接；每次画布求解时执行一次。
-
-所属 GH 分组：RSTool / Animation
+该组件没有输出端口。

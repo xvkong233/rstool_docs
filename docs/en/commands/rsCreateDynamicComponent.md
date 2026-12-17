@@ -17,10 +17,6 @@
 3. Generate dynamic components after confirmation (can be reversed by Rhino Ctrl+Z).
 4. Automatically open the "Dynamic Components" panel and edit parameters, bindings and position relationships in the node tree.
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**:
 
 ## Dynamic component asset library
@@ -32,6 +28,8 @@ If you are new to dynamic components, start with the [getting started guide](/en
 ## Getting started
 
 Key points for getting started (see the rsDynamicComponentGuide Getting Started Guide for details): ① Two creation methods - ordinary geometric integration (parts such as a door, cabinet, etc. that are not reused separately) and dynamic component assembly (door frames/door leaves/hardware, etc. need to be reused independently, first make dynamic components separately and then create the outer assembly together); ②Five steps to complete: Name the placement → Select the run command → Select CPlane Direction and specify the origin → Confirm the blue box and "Component Identity" in the node tree and set parameters/binding → "Save template" after the preview is correct; ③$Parameter name represents the parameter, Parent is the parent node, Root is the root node, determine the driver first and then let other nodes follow one-way to avoid mutual reference; ④ Select the component individually and use Rhino Scale/Gumball For scaling, size parameters can be automatically written back (template default values remain unchanged), mirroring/cutting/zero scale/scaling copying will not be written back; ⑤ The formula can be used directly as 20mm/5cm/1.2m, and the angle is the default cost; ⑥ Save the template to form a Rhino undo record, and the undo will restore the template and all instances simultaneously.
+
+Start with [the sample set](./rsCreateDynamicComponentSamples), or [import dynamic DWG blocks](./rsImportDynamicDwg) from an existing drawing.
 
 **Tutorial videos**:
 

@@ -14,8 +14,8 @@ Supports 2D and 3D parametric stairs with switching in Properties. Baseline cont
 
 **Function**: Create a spiral stair from a placement line and dimensions. Parametric 3D results support property editing and conversion to a dedicated 2D spiral representation.
 
-![Schematic diagram of spiral staircase](../../assets/rsSpiralStair/image1.png)
-*Select the base point of the spiral staircase to generate a spiral staircase. It supports two tread types: standard/hollow. The number of turns/radius/tread width, etc. are adjustable.*
+![A spiral stair model in 3D](../../assets/rsSpiralStair/image1.png)
+*A spiral stair example. Use a placement line for positioning and set the treads, revolution count and radius in the panel.*
 
 > Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
 
@@ -52,3 +52,7 @@ The creation panel builds 3D stairs; switch to 2D from a parametric object in Pr
 Spiral stairs do not currently provide baseline grips through `PointsOn`.
 
 Images or videos may show the old interface. For 2.0, follow the entries, modes, and parameter descriptions on this page.
+
+To switch an existing stair between 2D and 3D, choose the target representation in Stair Parameters and click the corresponding conversion button. Apply or cancel pending dimension edits first. Use [rsStairRailing](/en/commands/rsStairRailing) when a parametric 3D stair needs separate railings that follow its shape.
+
+Use [Make2D](./rsStairMake2D) or [DupEdge](./rsStairDupEdge) to get linework while retaining the parametric object.

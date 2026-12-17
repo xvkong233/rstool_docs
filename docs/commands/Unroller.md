@@ -2,31 +2,27 @@
 
 > 模块：GH组件 / Surface
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
 **功能**：展开单曲面或多重曲面，并输出对应的展开几何。
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「Surface」分组下找到该组件并拖入
-2. 按参数表连接各输入端口（标注「可选」的为可空端口）
-3. 每次画布求解时执行一次，从输出端口读取结果
+1. 在 Grasshopper 中从 RSTool → Surface 分组拖入此组件。
+2. 把待展开的可展曲面或多重曲面接到 brep。如果要带上一条拼缝或标记曲线，把它接到 crv，再从 UnrolledCrv 获取展开后的线。
 
-**参数**：
+## 输入端口
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 待展开曲面或多重曲面 | brep | 多重曲面 |  | 单值 |  |
-| 随同展开的曲线 | crv | 曲线 |  | 单值（可选） |  |
-| 展开时是否炸开 | explode | 布尔 | 是 | 单值 |  |
-| 炸开间距 | ExplodeSpacing | 数值 | 1.0 | 单值 |  |
+| brep | brep | Brep |  |  | 待展开曲面或多重曲面 |
+| crv | crv | 曲线 | 可留空 |  | 随同展开的曲线 |
+| explode | explode | 布尔 | True |  | 展开时是否炸开 |
+| ExplodeSpacing | ExplodeSpacing | 数值 | 1 |  | 炸开间距 |
 
-**备注**：该运算器在 Grasshopper 画布中运行，输入与输出通过组件端口连接；每次画布求解时执行一次。
+## 输出端口
 
-输出参数：
-| 名称 | 类型 | 说明 |
-| --- | --- | --- |
-| UnrolledBrep | 多重曲面 | 展开后曲面 |
-| UnrolledCrv | 曲线 | 展开后曲线 |
-
-所属 GH 分组：RSTool / Surface
+| 名称 | 简写 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| UnrolledBrep | UnrolledBrep | Brep列表 | 展开后曲面 |
+| UnrolledCrv | UnrolledCrv | 曲线列表 | 展开后曲线 |

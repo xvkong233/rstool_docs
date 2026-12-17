@@ -2,32 +2,28 @@
 
 > Module: Grasshopper Components / Mesh
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Generate meshed circular tubes along curves.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Mesh" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Mesh in Grasshopper.
+2. Connect a centerline and set radius. Use segments to set the number of sides per cross-section. If the pipe looks faceted along bends, reduce angleTol in radians.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Generate mesh tube curves | Curve | Curve |  | single value |  |
-| Angle tolerance | angleTol | numerical value | 0.25 | single value |  |
-| Radius of round tube | radius | numerical value | 1.0 | single value |  |
-| Number of mesh segments | segments | integer | 8 | single value |  |
-| Round tube rotation angle | rotation | numerical value | 0 | single value |  |
-| Capping type 0 = No capping 1 = Flat head 2 = Round head | cap | integer | 1 | single value |  |
+| Curve | Curve | Curve |  |  | Path curve for the mesh pipe |
+| angleTol | angleTol | Number | 0.25 |  | Curve tessellation angle tolerance in radians, NOT degrees. Default 0.25 rad; larger values produce coarser polygonal rings. |
+| radius | radius | Number | 1 |  | Pipe radius |
+| segments | segments | Integer | 8 |  | Number of mesh segments |
+| rotation | rotation | Number | 0 |  | Pipe cross-section rotation in radians. |
+| cap | cap | Integer | 1 |  | End cap type · open · flat · round |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| meshPipe | mesh | meshPipe |
-
-Belongs to GH group: RsTool / Mesh
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| meshPipe | meshPipe | Mesh | Generated mesh pipe |

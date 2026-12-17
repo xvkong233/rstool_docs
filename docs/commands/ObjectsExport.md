@@ -2,24 +2,32 @@
 
 > 模块：GH组件 / Util
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
-**功能**：将指定对象导出为选定的文件格式。
+**功能**：将指定的曲线、多重曲面和网格保存到单独的 Rhino 3DM 文件，输出路径、数量和写入状态。
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「Util」分组下找到该组件并拖入
-2. 按参数表连接各输入端口（标注「可选」的为可空端口）
-3. 每次画布求解时执行一次，从输出端口读取结果
+1. 在 Grasshopper 中从 RSTool → Util 分组拖入此组件。
+2. 把要保存的曲线、多重曲面和网格接到 Objects，FilePath 填写 .3dm 文件路径。先保持 On=False 查看 Status。
+3. 需要跳过无效对象、保存其余对象时打开 AllowPartial。确认后把 On 从 False 切到 True，检查 Written、Skipped 和 Status。
 
-**参数**：
+## 输入端口
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 是否导出 | On | 布尔 | 否 | 单值 |  |
-| 待导出物体 | Objects | 几何 |  | 列表 |  |
-| 文件路径 | FilePath | 文字 |  | 单值 |  |
+| On | On | 布尔 | False |  | 从 False 切到 True 导出一次，重开与重算仅预览 |
+| Objects | Objects | 几何列表 |  |  | 待导出物体 |
+| FilePath | FilePath | 文本 |  |  | 目标 3DM 文件完整路径，不覆盖旧文件 |
+| AllowPartial | Partial | 布尔 | False |  | 明确允许跳过无效或不支持的对象 |
 
-**备注**：该运算器在 Grasshopper 画布中运行，输入与输出通过组件端口连接；每次画布求解时执行一次。
+已有同名文件时，改用新的路径。
 
-所属 GH 分组：RSTool / Util
+## 输出端口
+
+| 名称 | 简写 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| Path | Path | 文本 | 目标或实际输出路径 |
+| Written | Written | 整数 | 本次实际写入数 |
+| Skipped | Skipped | 整数 | 无效或不支持的对象数量 |
+| Status | Status | 文本 | 预览、完成或跳过原因 |

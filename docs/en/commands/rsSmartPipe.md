@@ -36,3 +36,7 @@ Connections use actual 3D intersections, not projected crossings. Elbows, reduce
 | Bend radius / maximum outer diameter | bendRadiusRatio | double | 1.5 | 1–20 | Larger ratios make gentler bends but require longer centerline segments. |
 
 **Notes**: If lines are too short, angles too tight, or dimensions too close to model tolerance, adjust the centerlines or reduce pipe size/bend radius and preview again. Generated objects carry RSTool.Pipe data for [rsPipeSchedule](./rsPipeSchedule). Later scaling or direct geometry edits do not automatically update those recorded values.
+
+## Start a new network or join an existing one
+
+The status area distinguishes the network you loaded, the centerlines you picked, and existing groups discovered for automatic joining. Turning off auto-join removes those discovered groups from the current scope and keeps explicitly loaded objects and selected lines. If the scope expands just before generation, review the updated preview and confirm again.

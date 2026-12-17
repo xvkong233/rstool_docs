@@ -14,8 +14,6 @@
 2. Use the left mouse button to directly click on the model (automatically penetrate the block) to absorb the material
 3. The program opens the material panel and locates the material
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: Prompt to use left click instead of box selection; if using default material or no material, prompt will be given
+
+Picking clears temporary selections while preserving the previous selection.

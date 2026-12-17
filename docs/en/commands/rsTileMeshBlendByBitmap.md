@@ -31,6 +31,8 @@
 
 **Notes**: By default, white is close to TypeA and black is close to TypeB; the reference object must be Mesh or Brep with color map
 
+Check for a fresh preview after input or setting changes. Correct missing inputs and click Retry preview. Apply becomes available with a valid result.
+
 **Tutorial videos**:
 
 <iframe class="rstool-video" src="https://player.bilibili.com/player.html?isOutside=true&aid=116754609083797&bvid=BV1SqjN6gEDP&cid=39142819268&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy" title="rsTileMeshBlendByBitmap Tutorial video on generating gradient epidermis according to texture"></iframe>

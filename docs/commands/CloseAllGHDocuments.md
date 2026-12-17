@@ -2,22 +2,19 @@
 
 > 模块：GH组件 / Util
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
-**功能**：关闭当前 Grasshopper 会话中打开的全部文档。
+**功能**：确认后关闭 Grasshopper 中打开的文档。
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「Util」分组下找到该组件并拖入
-2. 按参数表连接各输入端口（标注「可选」的为可空端口）
-3. 每次画布求解时执行一次，从输出端口读取结果
+1. 在 Grasshopper 中从 RSTool → Util 分组拖入此组件。
+2. 点击组件上的关闭按钮并确认，按 Grasshopper 的提示处理未保存的修改。输入 True 只显示确认提示。
 
-**参数**：
+## 输入端口
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 是否关闭所有 Grasshopper 文档 | CloseAllGHDocuments | 布尔 | 否 | 单值 |  |
+| CloseAllGHDocuments | CloseAllGHDocs | 布尔 | False |  | 仅提示，请点击组件确认关闭全部 GH 文档 |
 
-**备注**：该运算器在 Grasshopper 画布中运行，输入与输出通过组件端口连接；每次画布求解时执行一次。
-
-所属 GH 分组：RSTool / Util
+该组件没有输出端口。

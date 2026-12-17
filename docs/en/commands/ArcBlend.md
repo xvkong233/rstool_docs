@@ -2,20 +2,25 @@
 
 > Module: Grasshopper Components / Curve
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Use arcs to create transitional connections between curves.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Curve" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Curve in Grasshopper.
+2. The component blends the end points of both curves. To use a start point, reverse that curve before adjusting ratio to inspect the arc blend.
 
-**Parameters**:
+## Input ports
 
-> This component has no input parameters and runs automatically whenever the Grasshopper solution is evaluated.
+| Port | Nickname | Type | Default | Range | Description |
+| --- | --- | --- | --- | --- | --- |
+| CurveA | CurveA | Curve |  |  | First curve |
+| CurveB | CurveB | Curve |  |  | Second curve |
+| ratio | ratio | Number |  |  | Blend ratio |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Belongs to GH group: RsTool / Curve
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| ArcCrv | ArcCrv | Curve | Blending arc |

@@ -2,23 +2,28 @@
 
 > Module: Grasshopper Components / Util
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
-**Function**: Randomly selects Rhino document objects according to a specified proportion.
+**Function**: Use a seed to randomly keep or deselect a percentage of the objects currently selected in Rhino.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "Util" group of the RsTool tag and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Util in Grasshopper.
+2. Select the candidate objects in Rhino. Set Percent and Seed, then choose whether the percentage applies to deselection or, with Keep enabled, retention.
+3. Review Kept and Removed, then switch On from False to True to apply the result.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Whether to turn on | On | Boolean | No | single value |  |
-| Percentage to deselect objects | Percent | numerical value | 50 | single value |  |
+| On | On | Boolean | False |  | Preselect Rhino objects, then switch from off to on to run once. |
+| Percent | Percent | Number | 50 | 0–100% | Deselect 0–100%. Enable Keep to retain this percentage. |
+| Seed | Seed | Integer | 1 |  | Use the same selection and seed to repeat the result. |
+| Keep | Keep | Boolean | False |  | Use the percentage to keep objects selected |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Belongs to GH group: RsTool / Util
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Kept | Kept | Integer | Number of objects still selected |
+| Removed | Removed | Integer | Number of objects deselected |

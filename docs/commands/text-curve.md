@@ -2,32 +2,28 @@
 
 > 模块：GH组件 / Curve
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
 **功能**：根据文字内容与字体创建文字轮廓曲线。
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「Curve」分组下找到该组件并拖入
-2. 按参数表连接各输入端口（标注「可选」的为可空端口）
-3. 每次画布求解时执行一次，从输出端口读取结果
+1. 在 Grasshopper 中从 RSTool → Curve 分组拖入此组件。
+2. 设置文字、字体和大小，用 Plane 控制落位与方向。需要标签外框时开启 CrvOn，再用 OffDistance 调整留边。
 
-**参数**：
+## 输入端口
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 文字平面 | Plane | 平面 | 平面 XY | 单值 |  |
-| 待创建文字 RhinoStudio.cn | Text | 文字 | "RhinoStudio.cn" | 单值 |  |
-| 字体 黑体 | Font | 文字 | "黑体" | 单值 |  |
-| 文字大小 | Size | 数值 | 1.0 | 单值 |  |
-| 是否添加外框矩形 | CrvOn | 布尔 | 否 | 单值 |  |
-| 外框偏移距离 | OffDistance | 数值 | 0.1 | 单值 |  |
+| Plane | Plane | 平面 | 世界 XY 平面 |  | 文字平面 |
+| Text | Text | 文本 | RhinoStudio.cn |  | 待创建文字 |
+| Font | Font | 文本 | 黑体 |  | 字体 |
+| Size | Size | 数值 | 1 |  | 文字大小 |
+| CrvOn | CrvOn | 布尔 | False |  | 是否添加外框矩形 |
+| OffDistance | OffDistance | 数值 | 0.1 |  | 外框偏移距离 |
 
-**备注**：该运算器在 Grasshopper 画布中运行，输入与输出通过组件端口连接；每次画布求解时执行一次。
+## 输出端口
 
-输出参数：
-| 名称 | 类型 | 说明 |
-| --- | --- | --- |
-| TextCurve | 曲线 | 文字曲线 |
-
-所属 GH 分组：RSTool / Curve
+| 名称 | 简写 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| TextCurve | TextCurve | 曲线列表 | 文字曲线 |

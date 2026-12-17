@@ -2,28 +2,24 @@
 
 > Module: Grasshopper Components / SubD
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Sets the specified SubD vertex to an acute vertex.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "SubD" group of the RsTool tag and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → SubD in Grasshopper.
+2. Take the vertices to sharpen from the SubD control net and connect them to CreasePt. The positions must match the control vertices exactly.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| SubD object to be modified | SubD | SubD |  | single value |  |
-| Points that need to be designated as sharp edges | CreasePt | point |  | list |  |
+| SubD | SubD | SubD |  |  | SubD object to modify |
+| CreasePt | CreasePt | Point list |  |  | Points identifying creases |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| SubD | SubD | Modified SubD |
-
-Belongs to GH group: RsTool / SubD
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| SubD | SubD | SubD | Modified SubD surface |

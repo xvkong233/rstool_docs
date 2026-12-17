@@ -2,28 +2,27 @@
 
 > Module: Grasshopper Components / Animation
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
-**Function**: Handle events and time intervals in the Grasshopper timeline.
+**Function**: Switch events at their start times using explicit time domains or the Graph Mapper domains from an existing definition.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "Animation" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Animation in Grasshopper.
+2. Connect the event values to events, provide one corresponding Intervals domain per value, and wire time. The component orders events by their start times and switches at the next start.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| event | events | numerical value |  | list |  |
-| time | time | numerical value |  | single value |  |
+| events | events | Number list |  |  | Pair event values with intervals or connect each remapped Graph Mapper output. |
+| time | time | Number |  |  | Time value |
+| Intervals | Intervals | Domain list | Optional |  | One domain per event. Switching uses the start of each domain. |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+When Intervals is empty, connect each event separately from a Remap Numbers component driven by a Graph Mapper. Each event starts at the beginning of its mapper’s input domain.
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| OutValue | Numeric value | Output value |
+## Output ports
 
-Belongs to GH group: RsTool / Animation
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| OutValue | OutValue | Number | Output value |

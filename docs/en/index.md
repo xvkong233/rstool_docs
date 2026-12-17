@@ -2,40 +2,42 @@
 layout: home
 
 hero:
-  name: RsTool
-  text: RSTool 2.0 Command Reference
-  tagline: Unified panels, current entries, and a guide to finding familiar tools after upgrading
+  name: RSTool 2.0
+  text: User Guide
+  tagline: Model in Rhino and use the desktop client to manage assets, edit images, and work with documents.
   image:
     src: /logo.png
-    alt: RsTool
+    alt: RSTool
   actions:
     - theme: brand
-      text: Browse Commands
+      text: Browse Client Tools
+      link: /en/client/
+    - theme: alt
+      text: Find Rhino Commands
       link: /en/commands/
     - theme: alt
-      text: What Changed in 2.0
-      link: /en/commands/v2
-    - theme: alt
-      text: GitHub
-      link: https://github.com/xvkong233/rstool_docs
+      text: Install and Connect
+      link: /en/commands/installation/
 
 features:
-  - icon: 📖
-    title: Version 2.0 Reference
-    details: Find current commands, parameters, and workflows. Merged tools are explained together, and legacy pages point to their replacements.
-  - icon: 🗂️
-    title: Category Navigation
-    details: Browse Architecture, Geometry, Terrain, Documentation, Grasshopper Components, and more. Main navigation prioritizes current entries.
-  - icon: 🔍
-    title: Full-text Search
-    details: Find commands instantly by command name, display name, or description with the built-in local search engine.
-  - icon: ⚙️
-    title: Parameters and Workflows
-    details: Understand available options, accepted values, and interaction steps, then move between related commands from the sidebar.
-  - icon: 🎬
-    title: Images and Tutorials
-    details: View result images and embedded tutorials directly on command pages to see how each tool works.
-  - icon: 🔄
-    title: Find an Old Command
-    details: The 2.0 changes guide maps merged 2D/3D entries, client tools, and editing actions to their current workflows.
+  - title: Install and Connect
+    details: Install RSTool, sign in to the desktop client, and connect to Rhino.
+    link: /en/commands/installation/
+    linkText: Read the installation guide
+  - title: Client Tools
+    details: Compare designs in Infinite Canvas, browse models and materials, and prepare drawings in the studios.
+    link: /en/client/
+    linkText: Browse client tools
+  - title: Rhino Commands
+    details: Look up commands by category or toolbar icon, and learn how to use unified panels and their settings.
+    link: /en/commands/
+    linkText: Open the command index
+  - title: Grasshopper
+    details: Browse Grasshopper components for geometry, animation, display, and more.
+    link: /en/commands/grasshopper
+    linkText: Browse components
+  - title: Upgrade to 2.0
+    details: Look up an old command name to find its current entry point and workflow.
+    link: /en/commands/v2
+    linkText: Find a replacement
 ---

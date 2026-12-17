@@ -2,28 +2,24 @@
 
 > Module: Grasshopper Components / Mesh
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Filter mesh edges based on the angle between adjacent mesh faces.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Mesh" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Mesh in Grasshopper.
+2. Set AngleLimit in degrees. Raising it filters out more interior edges while keeping boundary edges. Start at 15° and inspect outLine.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Mesh whose edges will be selected | Mesh | mesh |  | single value |  |
-| Maximum edge angle in degrees | AngleLimit | numerical value | 15 | single value |  |
+| Mesh | Mesh | Mesh |  |  | Mesh whose edges will be selected |
+| AngleLimit | AngleLimit | Number | 15 |  | In degrees. Keep an edge between two faces when the angle between their normals exceeds this threshold. Edges without exactly two adjacent faces are kept. |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| outLine | straight line | mesh edge line |
-
-Belongs to GH group: RsTool / Mesh
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| outLine | outLine | Line list | Mesh edges |

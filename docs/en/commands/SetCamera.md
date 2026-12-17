@@ -2,35 +2,34 @@
 
 > Module: Grasshopper Components / Animation
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
-**Function**: Sets the camera position and direction of the current Rhino viewport.
+**Function**: Set the camera for a Rhino viewport from Grasshopper and optionally extract mesh outlines from that camera.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "Animation" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Animation in Grasshopper.
+2. Connect Location and Target, then set Len, Bias, Up, and the IsParallel projection mode as needed.
+3. By default, the camera remains pinned to the viewport where you first enable it. Enable Follow to control whichever viewport is active, or switch On off to release the binding.
+4. Connect meshes to Mesh if you need outlines from the controlled camera.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Whether to control the camera | On | Boolean | No | single value |  |
-| camera position | Location | point |  | single value |  |
-| camera target point | Target | point |  | single value |  |
-| lens focal length | Len | numerical value | 30 | single value |  |
-| Camera rotation angle | Bias | numerical value | 0 | single value |  |
-| Up | Up | vector | Vector3d.ZAxis | single value |  |
-| Mesh object used to find mesh outlines | Mesh | grid |  | list (optional) |  |
-| IsParallel | IsParallel | Boolean | No | single value |  |
+| On | On | Boolean | False |  | Enable camera control |
+| Location | Location | Point |  |  | Camera location |
+| Target | Target | Point |  |  | Camera target |
+| Len | Len | Number | 30 |  | Lens length |
+| Bias | Bias | Number | 0 |  | Camera rotation angle |
+| Up | Up | Vector | Z axis |  | Camera up vector |
+| Mesh | Mesh | Mesh list | Optional |  | Mesh to outline |
+| IsParallel | IsParallel | Boolean | False |  | Use parallel projection |
+| Follow | Follow | Boolean | False |  | Follow the active viewport or pin the initial one. Switch On to False to release. |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| cameraPlane | Plane | cameraPlane |
-| meshOutLines | Curves | Mesh outlines |
-
-Belongs to GH group: RsTool / Animation
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| cameraPlane | cameraPlane | Plane | Camera plane |
+| meshOutLines | meshOutLines | Curve list | Mesh outlines |

@@ -14,7 +14,3 @@
 2. Read rsCopy clipboard data
 3. Specify paste placement point (dynamic preview)
 4. Place objects offset by reference point (automatically handles units, blocks, layers)
-
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.

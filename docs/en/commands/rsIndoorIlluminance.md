@@ -60,3 +60,5 @@ Inspect overall distribution before enabling labels. Bake commits the preview to
 | Show cell values | showLabels | bool | Off | On / Off | Labels can overlap on dense grids; inspect the color map first. |
 
 **Notes**: Intended for daylight scheme comparisons, not luminaire design or compliance certification. Point-in-time illuminance, DF, and daily accumulation have different units and are not directly interchangeable. Recalculate after changing grid, glazing, or sky inputs. Dense grids are expensive and sampling may be adjusted to the grid budget; read status messages. Getting Rhino Sun settings enables Rhino Sun.
+
+Viewport values and written annotations are separate options. Above 500 cells, disable numeric annotations to keep the current result and write the color map, or increase grid spacing and recalculate.

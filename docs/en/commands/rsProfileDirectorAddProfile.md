@@ -14,10 +14,6 @@
 2. Pick the profile reference point and enter a name.
 3. Save it to the current ProfileDirector library; the client opens the corresponding profile library afterward.
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Output**: Save selected closed planar curves as sections to the ProfileDirector user section library
 
 **Notes**: The curve must be closed and planar. Its reference point controls later path placement. Version 2.0 opens the saved library in the client, while the Add Profile command remains a separate entry.

@@ -16,10 +16,6 @@
 2. Click portions to remove from other walls of the same dimension.
 3. Enter commits the batch together.
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Output**: Updated smart walls and associated objects.
 
 **Notes**: Cuts cannot remove or cross the full occupancy of hosted openings. Missing or ambiguous intersections are rejected.

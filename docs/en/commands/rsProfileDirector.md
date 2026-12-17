@@ -6,11 +6,13 @@
 
 ::: info Version 2.0
 
-The Rhino parameter panel is retained. Style, component, and profile libraries share one client tool page.
+To apply a complete style, run `rsProfileDirector` in Rhino and click **Open style library**. Select an item in the client, click **Use style**, then preview and generate in Rhino.
 
 [View the 2.0 command changes](/en/commands/v2)
 
 :::
+
+For asset downloads and library management, see [Profile Director Libraries](/en/client/profile-director).
 
 **Function**: Generate profiles, components, and spans along paths. Version 2.0 retains the Rhino parameter panel and unifies the style, component, and profile libraries in the client.
 
@@ -23,32 +25,27 @@ The Rhino parameter panel is retained. Style, component, and profile libraries s
 
 **Workflow**:
 
-1. Run rsProfileDirector in Rhino to open the native parameter panel.
-2. Pick or draw the path curves.
-3. Open the style, component, or profile library to enter Creative Tools → rsProfileDirector Tools in the client. Apply an asset back to the main tool in the source document.
+1. Run rsProfileDirector in the target Rhino file and click Open style library near the top of the panel.
+2. Select a style in the client and click Use style. To replace a single component or profile, select its entry in Rhino first, then open the corresponding library.
+3. In Rhino, click Pick curve path to select an existing curve or Draw path to create one.
 4. Select an item first, then edit its profile, component, span, corner, and distribution settings in the corresponding panel.
-5. Preview the result and Generate when ready. Libraries can also be browsed directly from the client.
+5. Click Preview to check direction and spacing, then click Generate to add the geometry to the model.
 
 **Output**: Generated section sweeps and component/span instances along path array (can be baked as blocks or independent geometries)
 
-**Notes**: Version 2.0 keeps the Rhino parameter panel and unifies the style, component, and profile libraries under rsProfileDirector Tools in the client. Switch between the three libraries in that page. Parameters for profiles, components, and spans remain grouped by panel at the end of this page.
+**Notes**:
 
 ## Downloading and using the asset library
 
-Download the library from [Baidu Netdisk](https://pan.baidu.com/s/5zLhuX4hCtyEUVvoC1rHkmA) or [Google Drive](https://drive.google.com/file/d/14BEQIffkTACkzKiMitR35b6zeuNCczRn/view?usp=sharing). Google Drive is convenient for users outside China. Extract the archive and retain its folder structure.
-
-1. Open the style, component, or profile library from the main tool.
-2. In the client library settings, choose the extracted rsProfileDirector base folder and apply it. If it contains Chinese / English subfolders, the tool selects the matching client language.
-3. Select an asset and apply it, then return to Rhino to preview and generate. You can browse local assets directly in the client, then connect Rhino and open the profile tool before applying them.
-
-![Earlier Profile Director library-folder settings](../../assets/rsProfileDirector/style-library-folder.png)
-*This image illustrates the earlier folder settings. In 2.0, select the actual asset folder in the client library settings; the example desktop path is not required.*
+For downloads, folder setup, and applying assets, see [Profile Director Libraries](/en/client/profile-director#download-and-set-up-the-local-library).
 
 ## How the libraries work together
 
-Styles store complete combinations, while components and profiles provide individual assets. Configure spans in the main tool. Local libraries support categories, search, sorting, preview, and management, plus ZIP import/export. Style packages include their profile and component dependencies; components and profiles also accept individual 3dm files.
+The style library stores complete setups. The component and profile libraries store individual assets. Use the Span panel below to configure spans.
 
-Store libraries wherever convenient. Same-name assets with identical content are reused; different content is not overwritten. Organize the existing library or choose an empty folder when needed. The online resource entry is currently pending integration, so use local libraries.
+### Client libraries: styles, components, and profiles in one page
+
+See the [client library guide](/en/client/profile-director) for searching, previewing, applying, importing, and exporting assets.
 
 **Tutorial videos**:
 
@@ -170,17 +167,3 @@ These controls remain in Span and are mostly shared, but dimensions differ by ty
 | Rotation mode / Rotation value | Span.RotationMode / Span.RotationValue | Option / Angle | Fixed rotation / 0° | Signed fixed angle; random amplitude ≥ 0 | Fixed uses the angle; Random varies within the signed input amplitude. |
 | Random offset | Span.RandomPlaneOffset | Length | 0 | ≥ 0 | Add signed random lateral variation to Plane offset; 0 disables it. |
 | Material | Span.MaterialId | Action | Not assigned | Document materials | Assign a material to this span item. |
-
-### Client libraries: styles, components, and profiles in one page
-
-The main parameter panel remains in Rhino. Any library button opens Creative Tools → rsProfileDirector Tools in the client, where you switch between styles, components, and profiles. Styles store a complete setup; components and profiles store individual assets, while spans remain configured in the main panel. Browse local assets independently, then connect the correct Rhino document and open the appropriate tool before applying, saving the current style, or adding/replacing Rhino geometry.
-
-| Display name | Parameter | Type | Default | Range | Description |
-| --- | --- | --- | --- | --- | --- |
-| Search / Category / Sort | Library.SearchCategory | Client controls | Current library | Names or categories / all categories / by category or name | Filter the current library in the client, switch grid/list views, and select an asset to inspect its preview and editable information. |
-| Local library folder / Browse / Apply folder | Library.Folder | Client path settings | Current library root | Local folder | Type a path or browse to a folder, then Apply folder. A root containing Chinese / English uses the matching client language; other custom folders are used directly. |
-| Save current style / Replace with current settings | Library.SaveStyle | Client actions | — | Style library | Connect Rhino and open the profile tool to save its complete current setup as a new style or replace the selected style. Save name and category changes metadata without replacing geometry settings. |
-| Custom preview / Use style, profile, or component | Library.PreviewUse | Client actions | From the asset | Image / selected asset | Custom previews appear in the client library. Use or double-click applies the selected asset to the profile tool in the source Rhino document. Check the current document and tool state if applying fails. |
-| Resource source | Library.Source | Client option | Local | Local / Online | Use local assets in the current version. Online is a reserved entry with no connected server resources yet; switch back to Local to use existing folders. |
-| Add from Rhino / Replace geometry | Library.AddReplace | Client actions | — | Component / profile libraries | Pick components or closed planar profiles from the connected Rhino document to create assets, or replace selected asset geometry in Preview and edit. |
-| Import / Export library | Library.ImportExport | Client actions | — | ZIP; component/profile libraries also import 3dm | Use More actions to import packages or export the library. Style packages include component and profile dependencies. Identical same-name content is reused; different content is not overwritten. |

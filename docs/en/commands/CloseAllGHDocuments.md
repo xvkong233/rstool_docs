@@ -2,22 +2,19 @@
 
 > Module: Grasshopper Components / Util
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
-**Function**: Closes all documents open in the current Grasshopper session.
+**Function**: Close the open Grasshopper documents after confirmation.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "Util" group of the RsTool tag and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Util in Grasshopper.
+2. Click the close button on the component and confirm, then handle any unsaved changes when Grasshopper prompts you. A True input displays a reminder.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Whether to close all Grasshopper documents | CloseAllGHDocuments | Boolean | No | single value |  |
+| CloseAllGHDocuments | CloseAllGHDocs | Boolean | False |  | This input only shows a reminder. Click the component to confirm closing all GH documents. |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
-
-Belongs to GH group: RsTool / Util
+This component has no output ports.

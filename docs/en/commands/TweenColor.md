@@ -2,20 +2,25 @@
 
 > Module: Grasshopper Components / Color
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Linearly interpolates between two colors.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Color" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Color in Grasshopper.
+2. Connect two colors to ColorA and ColorB, then adjust t with a 0–1 slider. For a gradient, feed a list of evenly spaced values into t.
 
-**Parameters**:
+## Input ports
 
-> This component has no input parameters and runs automatically whenever the Grasshopper solution is evaluated.
+| Port | Nickname | Type | Default | Range | Description |
+| --- | --- | --- | --- | --- | --- |
+| ColorA | ColorA | Color | White |  | Starting color |
+| ColorB | ColorB | Color | Orange |  | Ending color |
+| t | t | Number | 0.5 |  | Interpolation factor |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Belongs to GH group: RsTool / Color
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| ColorOut | ColorOut | Color | Interpolated color |

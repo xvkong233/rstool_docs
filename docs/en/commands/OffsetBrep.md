@@ -2,31 +2,27 @@
 
 > Module: Grasshopper Components / Surface
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Offset Breps or polysurfaces and produce solid results.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Surface" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Surface in Grasshopper.
+2. Check the distance direction with a single-sided offset. For a two-sided thickness of 20 model units, enable bothside and set distance to 10. Enable solid if you need a closed result.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| polysurface | brep | polysurface |  | single value |  |
-| offset distance | distance | numerical value | 1.0 | single value |  |
-| Whether entity | solid | Boolean | Yes | single value |  |
-| Whether to extend | extend | Boolean | Yes | single value |  |
-| Offset on both sides | bothside | Boolean | No | single value |  |
+| brep | brep | Brep |  |  | Input polysurface |
+| distance | distance | Number | 1 |  | Signed distance in document units; half-thickness in bothside mode. |
+| solid | solid | Boolean | True |  | Create solid geometry |
+| extend | extend | Boolean | True |  | Extend the faces |
+| bothside | bothside | Boolean | False |  | Offset on both sides |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| OffsetBrep | Polysurface | Offset polysurface |
-
-Belongs to GH group: RsTool / Surface
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| OffsetBrep | OffsetBrep | Brep list | Offset polysurface |

@@ -2,24 +2,32 @@
 
 > Module: Grasshopper Components / Util
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
-**Function**: Exports the specified objects to the selected file format.
+**Function**: Save selected types of input geometry (curves, Breps, and meshes) to a separate Rhino 3DM file and report the path, counts, and write status.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "Util" group of the RsTool tag and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Util in Grasshopper.
+2. Connect curves, Breps, and meshes to Objects and enter a .3dm path in FilePath. Leave On false to inspect Status first.
+3. Enable AllowPartial if you want to skip invalid objects and save the rest. Switch On from False to True, then check Written, Skipped, and Status.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Whether to export | On | Boolean | No | single value |  |
-| Object to be exported | Objects | Geometry |  | list |  |
-| file path | FilePath | text |  | single value |  |
+| On | On | Boolean | False |  | Switch from False to True to export once. |
+| Objects | Objects | Geometry list |  |  | Brep, Mesh or Curve |
+| FilePath | FilePath | Text |  |  | Full 3DM path. Existing files are preserved. |
+| AllowPartial | Partial | Boolean | False |  | Allow unsupported objects to be skipped. |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+Use a new path if a file already exists at the destination.
 
-Belongs to GH group: RsTool / Util
+## Output ports
+
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Path | Path | Text | Requested or actual output path |
+| Written | Written | Integer | Objects written in this run |
+| Skipped | Skipped | Integer | Number of invalid or unsupported objects |
+| Status | Status | Text | Preview, result or reason skipped. |

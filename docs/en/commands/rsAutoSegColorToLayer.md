@@ -4,17 +4,13 @@
 
 [← Back to command index](/en/commands/)
 
-**Function**: According to the built-in 150 semantic segmentation keywords→color mapping table, the corresponding display color is automatically set for the layer matching the layer name (including Chinese and English keywords)
+**Function**: Match Chinese and English layer-name keywords to assign colors for semantic segmentation.
 
 **Run**: Enter `rsAutoSegColorToLayer` in the Rhino command line (command-line interaction).
 
 **Workflow**:
 
-1. Command line input rsAutoSegColorToLayer
-2. The program matches layer names and assigns colors based on built-in semantic segmentation keyword rules.
+1. Compare existing and proposed colors, ten layers per page.
+2. Nonblack colors are preserved by default. Choose Overwrite colors to include them, review the scope and apply.
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
-**Notes**: The color table is built into SegRulesParser (150 rules, keywords include Chinese and English); batch processing is performed directly without any interaction; the layer name contains keywords and is matched (priority according to rule order)
+**Notes**: Black is treated as unassigned. Check intentionally black layers carefully.

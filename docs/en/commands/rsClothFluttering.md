@@ -40,6 +40,8 @@
 
 **Notes**: Supports multiple pieces of cloth colliding with each other; automatically hides the original mesh after starting the simulation.
 
+If an anchor changes externally, the simulation pauses. Reselect the anchors or remove invalid ones before continuing.
+
 **Tutorial videos**:
 
 <iframe class="rstool-video" src="https://player.bilibili.com/player.html?isOutside=true&aid=116749827577150&bvid=BV16HJN6wEJt&cid=39121259158&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy" title="RsTool · Cloth Fluttering Demonstration Teaching (Bilibili)"></iframe>

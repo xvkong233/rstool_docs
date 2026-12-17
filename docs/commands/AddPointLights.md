@@ -2,23 +2,25 @@
 
 > 模块：GH组件 / Light
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
 **功能**：根据输入点批量向 Rhino 文档添加点光源。
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「Light」分组下找到该组件并拖入
-2. 按参数表连接各输入端口（标注「可选」的为可空端口）
-3. 每次画布求解时执行一次，从输出端口读取结果
+1. 在 Grasshopper 中从 RSTool → Light 分组拖入此组件。
+2. 把灯光位置点接入 LocationPt。
+3. 先保持 Run=False 检查 Preview，再从 False 切到 True，在活动 Rhino 文档中创建一批灯光。
 
-**参数**：
+## 输入端口
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 是否生成点光源 | Run | 布尔 |  | 单值 |  |
-| 点光源位置点 | LocationPt | 点 |  | 列表 |  |
+| Run | Run | 布尔 | False |  | 预览位置。由 False 切至 True，在当前文档创建一次。 |
+| LocationPt | LocationPt | 点列表 |  |  | 点光源位置点 |
 
-**备注**：该运算器在 Grasshopper 画布中运行，输入与输出通过组件端口连接；每次画布求解时执行一次。
+## 输出端口
 
-所属 GH 分组：RSTool / Light
+| 名称 | 简写 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| Preview | P | 点列表 | 点光源的位置 |

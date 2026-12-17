@@ -2,7 +2,7 @@
 
 > Module: Grasshopper Components / Util
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Adjust the transparency of the Grasshopper canvas background.
 
@@ -13,17 +13,14 @@
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "Util" group of the RsTool tag and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Util in Grasshopper.
+2. Enable Active and set the transparent area’s Width from 0 to 1. For example, 0.4 sets the width fraction to 40%. Turn Active off when you finish recording.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Whether to activate background transparency display | Active | Boolean | No | single value |  |
-| Transparent area width percentage | Width | numerical value | 0.4 | single value |  |
+| Active | Active | Boolean | False |  | Enable a transparent background |
+| Width | Width | Number | 0.4 |  | Width of the transparent region as a percentage |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
-
-Belongs to GH group: RsTool / Util
+This component has no output ports.

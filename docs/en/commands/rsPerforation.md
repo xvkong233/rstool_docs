@@ -108,6 +108,8 @@ There is a limit of 50,000 candidates. Reduce counts or increase spacing if exce
 
 Settings are remembered, with lengths stored separately by document units. Influence curves, images, and placement frames must be selected or set again. Close and rerun after changing document units or tolerance.
 
+Cancel keeps the last successful settings. Save a draft to resume in the same session and document with the same units.
+
 **Tutorial videos**:
 
 <iframe class="rstool-video" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1banN6EEto&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy" title="RsTool · rsPerforation Perforation Overview (Bilibili)"></iframe>

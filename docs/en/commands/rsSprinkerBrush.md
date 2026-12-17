@@ -48,3 +48,5 @@ Painting shows a preview; objects are created only on confirmation. Detailed pre
 | Preview mode | previewMode | list | Previous settings | Box wireframe / Object wireframe / Shaded preview | Box previews are lighter for large models. |
 
 **Notes**: The command name is intentionally documented as rsSprinkerBrush, matching the plugin spelling. Targets are read when selected; reselect after editing them. Settings are saved after a successful commit and the created result can be undone in one operation.
+
+Ctrl+Z undoes a paint or erase stroke. New spacing affects future strokes. Use the cleanup action to apply spacing to the current preview and undo cleanup if needed.

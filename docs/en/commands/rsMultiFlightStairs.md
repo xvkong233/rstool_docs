@@ -14,8 +14,8 @@ Now includes the former rsPolylineStair2D workflow, sharing a path for 2D and 3D
 
 **Function**: Draw multi-flight stairs along a polyline with explicit flights/platforms, center or side alignment, fixed treads or target rise, and 2D/3D output.
 
-![Schematic diagram of running multiple stairs](../../assets/rsMultiFlightStairs/image1.png)
-*Generate multi-run stairs after picking along the turning path point, automatically set the landing and ladder, support overall flipping and left-right flipping*
+![A 3D multi-flight stair along a jogged path](../../assets/rsMultiFlightStairs/image1.png)
+*A multi-flight stair in 3D. Use the segment options to designate flights and landings along its path.*
 
 > Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
 
@@ -54,3 +54,7 @@ Use `rsStairMake2D` for linework and `rsStairDupEdge` for edges. Use `rsStairToG
 `PointsOn` on 3D parametric objects edits the actual flight/platform path. Self-intersections, reversals, footprint overlaps, or segments too short for landings are rejected.
 
 Images or videos may show the old interface. For 2.0, follow the entries, modes, and parameter descriptions on this page.
+
+To switch an existing stair between 2D and 3D, choose the target representation in Stair Parameters and click the corresponding conversion button. Apply or cancel pending dimension edits first. Use [rsStairRailing](/en/commands/rsStairRailing) when a parametric 3D stair needs separate railings that follow its shape.
+
+Use [Make2D](./rsStairMake2D) or [DupEdge](./rsStairDupEdge) to get linework while retaining the parametric object.

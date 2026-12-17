@@ -30,4 +30,4 @@
 | Damping | Damping | double | 0.85 | 0.0–0.99 | Speed damping, the larger the value, the more inertia is retained. |
 | steps per frame | Steps per frame | integer | 3 | 1–30 | The number of solution steps advanced each time the interface is refreshed |
 
-**Notes**: Use DisplayConduit for real-time preview; remember last settings. Note: help only points to the website root domain name, not the detail/NNN details page
+**Notes**: Check the boundary and mesh distribution with a few steps before baking.

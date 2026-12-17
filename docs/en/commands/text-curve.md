@@ -2,32 +2,28 @@
 
 > Module: Grasshopper Components / Curve
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Create text outline curves based on text content and font.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Curve" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Curve in Grasshopper.
+2. Set Text, Font, and Size, and use Plane for placement and orientation. Turn on CrvOn for a frame and set its margin with OffDistance.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| text plane | Plane | Plane | Plane XY | single value |  |
-| Text to be created RhinoStudio.cn | Text | text | "RhinoStudio.cn" | single value |  |
-| Font bold | Font | text | "black body" | single value |  |
-| text size | Size | numerical value | 1.0 | single value |  |
-| Whether to add an outer rectangle | CrvOn | Boolean | No | single value |  |
-| Frame offset distance | OffDistance | numerical value | 0.1 | single value |  |
+| Plane | Plane | Plane | World XY plane |  | Text plane |
+| Text | Text | Text | RhinoStudio.cn |  | Text to create |
+| Font | Font | Text | SimHei |  | Font family |
+| Size | Size | Number | 1 |  | Text size |
+| CrvOn | CrvOn | Boolean | False |  | Add a rectangular frame |
+| OffDistance | OffDistance | Number | 0.1 |  | Frame offset distance |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| TextCurve | Curve | Text Curve |
-
-Belongs to GH group: RsTool / Curve
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| TextCurve | TextCurve | Curve list | Text outline curves |

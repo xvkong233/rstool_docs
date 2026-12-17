@@ -2,26 +2,23 @@
 
 > Module: Grasshopper Components / Util
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Modify the display settings of the Grasshopper interface.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "Util" group of the RsTool tag and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Util in Grasshopper.
+2. Connect color swatches to the background, grid, wire, and wire shadow inputs, then set switcher to True. Turn it off to exit this canvas style.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Whether to switch display | switcher | Boolean |  | single value |  |
-| background color | canvas_back | Color |  | single value |  |
-| Grid color | canvas_grid | Color |  | single value |  |
-| Wire color | canvas_wire | Color |  | single value |  |
-| Wire shadow color | canvas_shadow | Color |  | single value |  |
+| switcher | switcher | Boolean |  |  | Toggle the display |
+| canvas_back | canvas_back | Color | RGB(38, 38, 38) |  | Background color |
+| canvas_grid | canvas_grid | Color | RGB(102, 102, 102) |  | Grid color |
+| canvas_wire | canvas_wire | Color | RGB(255, 255, 255) |  | Wire color |
+| canvas_shadow | canvas_shadow | Color | RGB(255, 170, 0) |  | Wire shadow color |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
-
-Belongs to GH group: RsTool / Util
+This component has no output ports.

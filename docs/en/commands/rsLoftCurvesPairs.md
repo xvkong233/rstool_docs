@@ -15,8 +15,4 @@
 3. Automatically loft adjacent curves in pairs
 4. Generate lofted surface
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: Loft in pairs in the order of selection (LoftType.Normal, closed=false); at least 2 curves required; no adjustable parameters.

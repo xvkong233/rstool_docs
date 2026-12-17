@@ -2,28 +2,24 @@
 
 > Module: Grasshopper Components / Curve
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Fits an approximately smooth portion of a polyline to a curve.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Curve" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Curve in Grasshopper.
+2. Connect a polyline made of straight segments. Raising anglelimit allows segments at greater turns to join a fitted run. Lower it to retain more breaks.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| polyline | polyline | Curve |  | single value |  |
-| Angle limit value | anglelimit | numerical value |  | single value |  |
+| polyline | pl | Curve |  |  | Input polyline |
+| anglelimit | a | Number |  |  | Angle threshold |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| Curve | Curve | Multiple curves |
-
-Belongs to GH group: RsTool / Curve
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Curve | crv | Curve | Input polycurve |

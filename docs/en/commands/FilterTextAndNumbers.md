@@ -2,28 +2,25 @@
 
 > Module: Grasshopper Components / Text
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
-**Function**: Filter and separate text content from digital content.
+**Function**: Retain the original text classification and extract numeric strings in the order they appear.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Text" group of the RsTool tag and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Text in Grasshopper.
+2. Connect text and use Values for the extracted strings. For example, A-12.5 / B=2e3 yields -12.5 and 2e3 in order. Convert the strings to numbers for arithmetic.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Text to be filtered | Text | text |  | single value |  |
+| Text | Text | Text |  |  | Preserves the original line classification. Values also extracts numeric text. |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| Text | Text | Text |
-| Number | Text | Number |
-
-Belongs to GH group: RsTool / Text
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Text | Text | Text | Returns the full input if it has no standalone number recognized by the legacy rule. |
+| Number | Number | Text | Returns the full input if it contains a standalone number recognized by the legacy rule. |
+| Values | Values | Text list | Number strings in order, including signs, decimals and scientific notation |

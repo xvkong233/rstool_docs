@@ -1,4 +1,4 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsPurgeDynamicComponentCache：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/c3d699de-a6c5-511b-a83e-12b3cd3fb454.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/c3d699de-a6c5-511b-a83e-12b3cd3fb454.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsPurgeDynamicComponentCache · 清理动态组件缓存
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsPurgeDynamicComponentCache：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/3a39e93d-72d3-5765-acfa-4615002de852.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/3a39e93d-72d3-5765-acfa-4615002de852.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsPurgeDynamicComponentCache · 清理动态组件缓存
 
 > 模块：动态组件 / 维护
 
@@ -13,8 +13,6 @@
 1. 命令行输入 rsPurgeDynamicComponentCache，清理动态组件中未被引用的派生块。
 2. 回显“已清理 N 个无引用动态组件派生块”。
 
-**参数**：
-
-> 此命令无命令行数值参数，相关设置在窗口中调整。
-
 **备注**：仅删除无引用派生块，不影响仍在使用中的组件实例。适合在大量增删组件尺寸/变体后瘦身文档。
+
+清理会保护当前会话暂存的草稿。

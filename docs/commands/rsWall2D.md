@@ -1,4 +1,4 @@
-# <span class="rstool-command-icon rstool-command-icon--heading rstool-command-icon--missing" title="当前工具栏中无对应图标" aria-hidden="true"></span> rsWall2D · 二维墙体快捷入口
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsWall2D：与 rsWall 共用菜单图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/5bdc5dd8-c655-5558-81ce-4212e1c6f673.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/5bdc5dd8-c655-5558-81ce-4212e1c6f673.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsWall2D · 二维墙体快捷入口
 
 > 模块：建筑 / 墙体与编辑
 
@@ -12,7 +12,7 @@
 
 :::
 
-> 当前工具栏中没有此命令的对应图标。横线仅表示暂无图标，不是实际按钮；请通过命令行调用。
+> 在 RSTool 菜单中打开此命令，或在 Rhino 里输入命令名。菜单中的图标与 [rsWall](./rsWall) 相同。
 
 **功能**：直接打开统一绘墙窗口的二维模式；厚度、基线和填充设置与 rsWall 共用，仍可在窗口中切换三维。
 

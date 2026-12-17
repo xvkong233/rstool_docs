@@ -24,3 +24,5 @@
 | Include cursor | includeCursor | bool | On | On / Off | Useful when viewers need to follow clicks and pointer movement. |
 
 **Notes**: This captures a screen region, not a Rhino render animation. Other windows, notifications, and sensitive content inside that region may also be recorded. Prepare the screen and keep clips short. GIF encoding can be cancelled.
+
+Check remaining time and whether the stop shortcut registered. Use the recording window to stop if the shortcut is unavailable.

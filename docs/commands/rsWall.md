@@ -46,6 +46,10 @@
 
 配图或视频可能来自旧版界面，2.0 请以本文的入口、模式和参数说明为准。
 
+## 墙顶、墙底和立面轮廓
+
+楼板、坡屋顶等已经建好时，可用 [rsWallAttach](/commands/rsWallAttach) 让三维墙的某一端贴到目标面。需要拱形、斜边等自绘轮廓，或要把幕墙嵌进异形洞口，用 [rsEditProfile](/commands/rsEditProfile)。只想统一一组二维墙的厚度时，可运行 [rsWall2DProperties](/commands/rsWall2DProperties)。
+
 **教学视频**：
 
 <iframe class="rstool-video" src="https://player.bilibili.com/player.html?isOutside=true&aid=115871892641774&bvid=BV1nw6QB5EBX&cid=35308962903&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy" title="RsTool · 智能墙体（Wall）演示教学（B 站）"></iframe>

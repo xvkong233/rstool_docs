@@ -2,20 +2,19 @@
 
 > Module: Grasshopper Components / Util
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
-**Function**: Close the Grasshopper window.
+**Function**: Close the Grasshopper window after confirmation.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "Util" group of the RsTool tag and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Util in Grasshopper.
+2. Click the close button on the component and confirm. Setting On to True displays a reminder on the component.
 
-**Parameters**:
+## Input ports
 
-> This component has no input parameters and runs automatically whenever the Grasshopper solution is evaluated.
+| Port | Nickname | Type | Default | Range | Description |
+| --- | --- | --- | --- | --- | --- |
+| On | On | Boolean | False |  | This input only shows a reminder. Click the component to confirm closing Grasshopper. |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
-
-Belongs to GH group: RsTool / Util
+This component has no output ports.

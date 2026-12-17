@@ -14,10 +14,6 @@
 2. Pick the break point on its axis.
 3. Confirm the result.
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Output**: Updated smart walls and associated objects.
 
 **Notes**: The break cannot cross hosted-opening occupancy. Legacy rsBreakWall2D is merged.

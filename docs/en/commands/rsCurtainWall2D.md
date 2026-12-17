@@ -1,4 +1,4 @@
-# <span class="rstool-command-icon rstool-command-icon--heading rstool-command-icon--missing" title="No icon in the current toolbar" aria-hidden="true"></span> rsCurtainWall2D · 2D Curtain Wall Shortcut
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsCurtainWall2D: menu icon shared with rsCurtain" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/9e93cb0b-0233-5f2c-a082-f16654cc9fb9.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/9e93cb0b-0233-5f2c-a082-f16654cc9fb9.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsCurtainWall2D · 2D Curtain Wall Shortcut
 
 > Module: Architecture / Building Elements
 
@@ -12,7 +12,7 @@ This shortcut is retained. It opens the unified curtain-wall panel initially in 
 
 :::
 
-> The current toolbar has no icon for this command. The dash is a placeholder, not a toolbar icon; run the command by name.
+> Open this command from the RSTool menu or enter its name in Rhino. The menu uses the same icon as [rsCurtain](./rsCurtain).
 
 **Function**: Open the unified simple curtain-wall panel in 2D mode, drawing mullion and glass symbols continuously, with a switch to 3D available.
 

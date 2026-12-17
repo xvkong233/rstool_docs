@@ -14,8 +14,4 @@
 2. Select the object to convert the PBR material to a custom material
 3. The program converts its PBR material to a Rhino custom material (reflections cleared, base color/base map/transparency preserved)
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: Only IsPhysicallyBased materials are processed; non-PBR objects are skipped

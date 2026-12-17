@@ -2,27 +2,24 @@
 
 > 模块：GH组件 / Display
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
 **功能**：在 Rhino 视口中显示文字标注。
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「Display」分组下找到该组件并拖入
-2. 按参数表连接各输入端口（标注「可选」的为可空端口）
-3. 每次画布求解时执行一次，从输出端口读取结果
+1. 在 Grasshopper 中从 RSTool → Display 分组拖入此组件。
+2. 用 Plane 定位视口标注，通过 Justification 调整它相对平面原点的对齐位置。只需屏幕固定标注时，可用 2dTextToScreen。
 
-**参数**：
+## 输入端口
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 文字平面 | Plane | 平面 |  | 列表 |  |
-| 待创建文字 | Text | 文字 |  | 列表 |  |
-| 文字大小 | Size | 数值 |  | 列表 |  |
-| 默认颜色 | Color | 颜色 |  | 列表 |  |
-| 字体 | Font | 文字 |  | 列表 |  |
-| Text justification | Justification | 整数 | 7 | 单值 |  |
+| Plane | Plane | 平面列表 |  |  | 文字平面 |
+| Text | Text | 文本列表 |  |  | 待创建文字 |
+| Size | Size | 数值列表 |  |  | 文字大小 |
+| Color | Color | 颜色列表 |  |  | 默认颜色 |
+| Font | Font | 文本列表 |  |  | 字体 |
+| Justification | J | 整数 | 7 |  | 文字对齐方式 |
 
-**备注**：该运算器在 Grasshopper 画布中运行，输入与输出通过组件端口连接；每次画布求解时执行一次。
-
-所属 GH 分组：RSTool / Display
+该组件没有输出端口。

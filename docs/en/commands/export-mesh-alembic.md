@@ -2,38 +2,48 @@
 
 > Module: Grasshopper Components / Animation
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
-**Function**: Success (whether the latest one was successful)/File Path (actual absolute path)/Progress (0~1, Path and Progress share the P name)/Frames Written (number of frames written)/Message (bilingual status, warning or error message in Chinese and English)
+**Function**: Write a mesh sequence or frame-by-frame Grasshopper results to Alembic (.abc), with support for changing mesh topology.
 
 ![The icons and prompts of the Export Mesh Alembic operator on the Grasshopper canvas (including running alarm status)](../../assets/ExportMeshAlembic/image1.jpg)
-*Figure 1: The Export Mesh Alembic (Mesh ABC) component on the Grasshopper canvas. The component is located under the RsTool / Animation group, with a light orange icon. The input ports on the left are: F (Frames mesh frame list), P (File Path target .abc path), E (Export trigger, False→True rising edge), C (Cancel cancellation, True rising edge), FPS (frame rate, default 30), S (Start Frame start frame), A (Up Axis 0=Z-Up/1=Y-Up), Hover tooltip (Bilingual in Chinese and English): Export mesh frames in list order as Alembic animation files that support topology changes. The component in this picture is in the Ready state but displays This component did not run because it lacked required data.Two runtime warnings. - indicating that the input has not been completely connected; once Frames and File Path are connected and Export triggers a rising edge, the background MeshRay export will begin.*
+*Earlier Mesh ABC layout in Grasshopper. Current input labels are expanded, and the component includes controls for timeline and slider playback.*
 
 > Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the Export Mesh Alembic component from the "Animation" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table: Frames mesh frame list, File Path target .abc path, Export trigger, Cancel cancellation, FPS frame rate, Start Frame starting frame, Up Axis coordinate axis, Scale scaling, Overwrite coverage, Object Name internal name
-3. Export only starts a background export on the rising edge of False→True; Cancel cancels the export in progress and cleans up the temporary .abc.tmp file on the rising edge of True
-4. Export uses temporary files + atomic replacement: first write `.RsTool.&lt;guid&gt;.tmp` and then atomically replace it to the target path to avoid contamination of semi-finished products
-5. Refresh the output port Success / File Path / Progress / Frames Written / Message each time the canvas is solved (where Path and Progress share the P name)
+1. Find the component under RSTool → Animation in Grasshopper.
+2. For a precomputed mesh sequence, connect the meshes to Frames in order, fill in File Path, and set Frame Rate. Switch Export from False to True to start.
+3. To solve while exporting, wire Frame or Fraction from ABC Timeline directly to this component’s Frame input. Drive the definition with that same timeline and connect its mesh output to Frames. Then choose Play and Export ABC from the timeline’s context menu. A directly connected Number Slider can also drive export from the Mesh ABC context menu.
+4. Watch Progress and Frames Written. Check Success and Message for the outcome and File Path for the actual output location.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| mesh frame list | Frames | Mesh | empty | Mesh list | mesh frames in list order, one Alembic frame per mesh; topology variable |
-| Output path | File Path | Text |  | .abc absolute path or relative path to the GH file directory | The extension must be .abc; an empty extension will automatically be filled with .abc; when the GH file is not saved, relative paths are not available and absolute paths must be used. |
-| export trigger | Export | Bool | false | True / False | It is only started once on the rising edge of False→True; if there is already a task running, this trigger will be ignored and a warning will be prompted. |
-| Cancel export | Cancel | Bool | false | True / False | True rising edge cancels the export in progress and cleans up the temporary `.RsTool.&lt;guid&gt;.tmp` file |
-| Frame rate | FPS | Number | 30 | Finite positive numbers | Animation frame rate; must be a finite positive number, illegal values will directly report an error |
-| start frame | Start Frame | Integer | 0 | integer | Alembic The starting frame number corresponding to the first sample |
-| upward axis | Up Axis | Integer | 0 | 0 = Z-Up (Rhino default) / 1 = Y-Up (rotation around X axis) | Controls the direction of the exported coordinate system; a common usage is to take 1 when exporting Rhino models to Maya/Houdini |
-| Zoom | Scale | Number | 1.0 | Finite positive numbers | Coordinate scaling factor; normals are not scaled |
-| Allow override | Overwrite | Bool | false | True / False | When the target .abc already exists; true = atomic replacement, false = reject and report an error |
-| object name | Object Name | Text | MeshAnimation | arbitrary text | Alembic internal mesh name; illegal characters are automatically replaced with underscores |
+| Frames | Frames | Mesh list | Optional |  | List mode uses one mesh per frame. Playback records all meshes from the current solution as one frame. |
+| File Path | File Path | Text |  |  | Target .abc path; relative paths use the saved GH document directory. |
+| Export | Export | Boolean | False |  | In list mode, triggers one export on a False-to-True transition. |
+| Cancel | Cancel | Boolean | False |  | Cancels the running export and cleans its temporary file. |
+| Frame Rate | Frame Rate | Number | 30 | > 0 | Frames per second for lists and sliders. ABC Timeline supplies its own frame rate. |
+| Start Frame | Start Frame | Integer | 0 |  | First frame for lists and sliders. ABC Timeline supplies its own Start. |
+| Up Axis | Up Axis | Integer | 0 | 0 / 1 | 0 keeps Rhino Z-Up; 1 rotates around X to Y-Up. |
+| Scale | Scale | Number | Model units converted to centimeters |  | Leave empty to convert Rhino model units to centimeters (m ×100, mm ×0.1). A supplied number is used as the coordinate multiplier. |
+| Overwrite | Overwrite | Boolean | False |  | Allows atomic replacement of an existing target file. |
+| Object Name | Object Name | Text | MeshAnimation |  | Internal Alembic mesh name; invalid characters are replaced. |
+| Frame | Frame | Number | Optional |  | Connect ABC Timeline Frame or Fraction, or a single Number Slider, directly. |
+| End Frame | End Frame | Integer | Optional |  | Last frame to record during slider playback, inclusive. |
+| Slider Range | Slider Range | Domain | Full slider range |  | Sets the slider playback range. Leave empty to use the full slider range. |
 
-**Notes**: Export through MeshRay parallel computing; use temporary files + atomic replacement to avoid semi-finished products; Export / Cancel are both triggered by rising edges and do not conflict with each other; the mesh topology can be changed (topology-change support).
+With [ABC Timeline](./abc-timeline) connected, the timeline provides the range, frame rate, and playback controls. The corresponding inputs are hidden when unwired, and existing wires are preserved. The saved FPS label is updated to Frame Rate. The file is written to a temporary location and published to the destination on success.
 
-Belongs to GH group: RsTool / Animation
+## Output ports
+
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Success | S | Boolean | Whether the most recent export succeeded. |
+| File Path | P | Text | Absolute output path actually used. |
+| Progress | P | Number | Current export progress from 0 to 1. |
+| Frames Written | F | Integer | Number of frames written to the temporary Alembic file. |
+| Message | M | Text | Bilingual status, warning, or error message. |

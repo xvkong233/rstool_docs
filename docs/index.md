@@ -2,40 +2,42 @@
 layout: home
 
 hero:
-  name: RsTool
-  text: RSTool 2.0 命令参考手册
-  tagline: 统一面板、现用入口与旧命令对照，升级后也能快速找到熟悉的工具
+  name: RSTool 2.0
+  text: 使用手册
+  tagline: 在 Rhino 中建模，在客户端管理素材、编辑图像和处理文档。
   image:
     src: /logo.png
-    alt: RsTool
+    alt: RSTool
   actions:
     - theme: brand
-      text: 浏览命令手册
+      text: 浏览客户端工具
+      link: /client/
+    - theme: alt
+      text: 查找 Rhino 命令
       link: /commands/
     - theme: alt
-      text: 2.0 有哪些变化
-      link: /commands/v2
-    - theme: alt
-      text: GitHub
-      link: https://github.com/xvkong233/rstool_docs
+      text: 安装与连接
+      link: /commands/installation/
 
 features:
-  - icon: 📖
-    title: 2.0 命令手册
-    details: 按当前入口查阅功能、参数和操作流程；合并后的命令集中说明，旧版页面保留去向提示。
-  - icon: 🗂️
-    title: 分类导航
-    details: 建筑、几何、地形、视图出图、GH 组件等分类导航，主目录优先展示现用命令。
-  - icon: 🔍
-    title: 全文搜索
-    details: 本地搜索引擎毫秒级响应，按命令名、中文名或功能描述直达目标命令。
-  - icon: ⚙️
-    title: 参数与交互详解
-    details: 每条命令的参数含义、可选值与交互步骤逐一说明，配合侧栏分类导航快速定位。
-  - icon: 🎬
-    title: 配图与教学视频
-    details: 命令效果配图与教学视频内嵌文档页，看一眼就知道命令怎么用。
-  - icon: 🔄
-    title: 旧命令去哪了
-    details: 二维和三维合并入口、客户端工具与原生编辑方式，在 2.0 对照页集中查找。
+  - title: 安装与连接
+    details: 安装 RSTool、登录客户端并连接 Rhino。
+    link: /commands/installation/
+    linkText: 查看安装指南
+  - title: 客户端工具
+    details: 用无限画布比较方案，在模型库和材质库挑选素材，用各类工作室出图。
+    link: /client/
+    linkText: 查看工具总览
+  - title: Rhino 命令
+    details: 按功能或工具列图标查命令，了解统一面板和参数设置。
+    link: /commands/
+    linkText: 打开命令总目录
+  - title: Grasshopper
+    details: 按几何、动画、显示等分类查找 Grasshopper 组件。
+    link: /commands/grasshopper
+    linkText: 浏览组件
+  - title: 2.0 升级对照
+    details: 用熟悉的旧命令名查找新版入口和操作方式。
+    link: /commands/v2
+    linkText: 查找新版入口
 ---

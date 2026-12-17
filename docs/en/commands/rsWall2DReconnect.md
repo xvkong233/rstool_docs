@@ -28,10 +28,6 @@ The old name is not a callable alias in the reviewed 2.0 source. The historical 
 2. Select the two-dimensional wall that needs to be repaired (curve/fill, multiple selections can be made)
 3. Automatically repair joints of selected walls
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: No parameters, pure selection operation
 
 

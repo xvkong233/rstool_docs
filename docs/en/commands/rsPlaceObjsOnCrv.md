@@ -19,10 +19,6 @@
 5. Select the reference surface (Brep, you can skip AcceptNothing)
 6. The system places objects adjacent to curves and points according to the tangent plane of the curve.
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: There are no numerical parameters, all are object selection interactions; when the reference surface is not selected, the working plane is constructed by projecting the tangent line of the curve on the XY plane, and when the reference surface is selected, the plane is constructed by cross-multiplying the normal line and the tangent line.
 
 **Tutorial videos**:

@@ -31,3 +31,5 @@
 | 色带方案 | ColorScheme | list |  | StructuralColorSchemes | 由 StructuralColorSchemes 提供的配色方案列表 |
 
 **备注**：采用线弹性小变形梁模型；结果以放大后的几何与顶点色呈现。
+
+可点“停止”取消本次求解，已有输入仍可继续使用。若源杆件在分析后发生变化，请重新分析，再把新结果写入 Rhino。

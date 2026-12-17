@@ -35,3 +35,5 @@ Results use text dots and guides for quick checks, not automatically associative
 | Reference basis | basis | list | World XYZ | World XYZ / Current CPlane | Affects coordinates, horizontal distance, height difference, and direction-dependent measurements. |
 
 **Notes**: Clear Measurements removes only this tool’s tagged text dots and guides, not every annotation in the file. More than 200 output objects triggers confirmation. Remeasure after editing source geometry; old labels should not be treated as live values.
+
+Check the result units, especially when reading distances in meters in a millimeter model.

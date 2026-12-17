@@ -26,10 +26,6 @@ The old name is not a callable alias in the reviewed 2.0 source. The historical 
 2. Select the 2D walls/doors and windows to be converted (curve/fill, you can select multiple boxes)
 3. Automatically convert it to a normal Rhino curve and remove A2D metadata (removes wall fill)
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: No parameters; A2D smart associations are lost after conversion
 
 

@@ -4,17 +4,15 @@
 
 [← 返回命令目录](/commands/)
 
-**功能**：清理/合并文档中的未使用材质、空图层、未使用块定义以及同名重复项
+**功能**：先分析文档，再清理未使用的资源，检查同名材质、图层和块定义。
 
 **调用**：在 Rhino 命令行输入 `rsClean`（打开设置窗口）
 
 **交互流程**：
 
-1. 命令行输入 rsClean
-2. 打开 rsClean 对话框
-3. 勾选要执行的清理/合并项
-4. （可选）点击 分析 查看统计摘要
-5. 点击 执行清理
+1. 先退出块或组内编辑，勾选要检查的项目，点击「分析当前文档」。
+2. 逐项核对删除、合并和跳过清单。更改选项或模型后需要重新分析。
+3. 确认范围无误后点击「清理」，查看执行结果。
 
 **参数**：
 
@@ -23,6 +21,8 @@
 | 清理未使用材质 | RemoveUnusedMaterials | toggle | true | 开/关 | 删除文档中未被引用的材质 |
 | 清理空图层 | RemoveEmptyLayers | toggle | true | 开/关 | 删除空图层 |
 | 清理未使用块定义 | RemoveUnusedBlockDefinitions | toggle | true | 开/关 | 删除未被引用的块定义 |
-| 合并同名材质 | MergeDuplicateMaterials | toggle | true | 开/关 | 按名称合并重复材质 |
-| 合并同名图层 | MergeDuplicateLayers | toggle | true | 开/关 | 按名称合并重复图层 |
-| 合并同名块定义 | MergeDuplicateBlockDefinitions | toggle | true | 开/关 | 按名称合并重复块定义 |
+| 合并同名材质 | Merge duplicate materials | 开关 | 开启 |  | 只合并名称和内容一致且未使用的重复材质。 |
+| 合并同路径图层 | Merge layers by full path | 开关 | 开启 |  | 比较完整路径，避免混淆不同父层下的同名子层。 |
+| 检查同名块定义 | Check duplicate block names | 开关 | 开启 |  | 只列出重名，不合并定义。 |
+
+**备注**：同名块定义只做检测。若同时勾选清理未使用块定义，未使用的定义仍可能被删除。

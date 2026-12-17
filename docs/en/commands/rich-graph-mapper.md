@@ -2,29 +2,25 @@
 
 > Module: Grasshopper Components / Util
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Provides editable enhanced numerical mapping curves.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "Util" group of the RsTool tag and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Util in Grasshopper.
+2. Connect Values and Source. Choose a curve under Graph types in the context menu and adjust its control points. Enable Remap to scale the mapped values to Target.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Input values | Values | numerical value |  | list |  |
-| Source domain | Source | interval |  | single value |  |
-| Target domain | Target | interval |  | single value |  |
+| Values | V | Number list |  |  | Input values |
+| Source | S | Domain | [0, 1] |  | Source domain |
+| Target | T | Domain | [0, 1] |  | Target domain |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| Values | Numeric values | Output values |
-
-Belongs to GH group: RsTool / Util
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Values | V | Number list | Output values |

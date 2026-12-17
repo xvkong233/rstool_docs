@@ -8,6 +8,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const { localizeCommand } = require('./i18n.cjs')
 const { renderCommandIcon, commandIconNote } = require('./command_icons.cjs')
+const clientGuides = require('./client-guides.json')
 const {
   versions,
   isLegacyCommand,
@@ -60,20 +61,17 @@ const labels = {
     cliFlow: '交互流程',
     parameters: '参数',
     parameterHeaders: ['中文名', '英文名', '类型', '默认值', '范围', '说明'],
-    noGhParams: '该运算器无参数输入；每次画布求解时自动执行。',
-    noCliParams: '此命令无命令行数值参数，相关设置在窗口中调整。',
-    noWindowParams:
-      '此命令无需设置数值参数，按上方流程操作即可；没有独立设置窗口。',
+    noGhParams: '输入和输出由脚本定义，具体端口以当前加载的脚本为准。',
     output: '输出',
     notes: '备注',
     videos: '教学视频',
     video: '视频',
     videoLink: '观看原视频及补充内容',
-    indexTitle: 'RsTool 命令参考',
+    indexTitle: 'Rhino 命令目录',
     iconGuide:
-      '图标与工具栏按钮对应；共用按钮的命令可查看页面内的右键说明。「—」表示当前工具栏没有对应图标。',
+      '图标对应工具栏或菜单。共用按钮的命令在详情页注明右键操作。「—」表示没有对应图标，可输入命令名运行。',
     indexIntro: (count, duplicates) =>
-      `这里按 RSTool 2.0 当前入口整理命令，并保留 Grasshopper 组件参考${duplicates}。已合并或暂未保留的旧入口收在「2.0 命令变化与对照」中，不计入下方目录。`,
+      `按功能查找 RSTool 2.0 的 ${count} 个 Rhino 命令${duplicates}。点击命令名查看操作步骤和参数。`,
     duplicateNote: (names) =>
       `（${names.map((name) => `\`${name}\``).join('、')} 在多个分类重复列出）`,
     categoryHeading: (category, count) => `## ${category}（${count} 条）`,
@@ -106,22 +104,17 @@ const labels = {
       'Range',
       'Description'
     ],
-    noGhParams:
-      'This component has no input parameters and runs automatically whenever the Grasshopper solution is evaluated.',
-    noCliParams:
-      'This command has no numeric command-line parameters. Adjust its options in the settings window.',
-    noWindowParams:
-      'No numeric settings or separate settings window are required. Follow the workflow above.',
+    noGhParams: 'The loaded script defines the input and output ports.',
     output: 'Output',
     notes: 'Notes',
     videos: 'Tutorial videos',
     video: 'Video',
     videoLink: 'Watch the original video and supplementary content',
-    indexTitle: 'RsTool Command Reference',
+    indexTitle: 'Rhino Command Index',
     iconGuide:
-      'Icons match toolbar buttons; shared-button commands include right-click instructions on their pages. A dash means no icon exists in the current toolbar.',
+      'Icons match toolbar or menu entries. See each page for right-click actions. A dash means there is no corresponding icon. Run the command by name.',
     indexIntro: (count, duplicates) =>
-      `Browse documented RSTool 2.0 command entries and Grasshopper component references${duplicates}. Merged and unavailable legacy entries are listed separately in the 2.0 command changes guide.`,
+      `Browse ${count} Rhino commands in RSTool 2.0 by category${duplicates}. Select a command for instructions and settings.`,
     duplicateNote: (names) =>
       ` (${names.map((name) => `\`${name}\``).join(', ')} appear in more than one category)`,
     categoryHeading: (category, count) => `## ${category} (${count})`,
@@ -165,6 +158,12 @@ function renderCommand(item, detail, locale) {
   const subcategory = item.sub || ''
   const lines = []
   const legacy = isLegacyCommand(name)
+  const en = locale === 'en'
+  const gh = detail.style === 'gh'
+  const guide = clientGuides.find(({ commands }) => commands.includes(name))
+  const guideLink = guide
+    ? `[${guide.title[locale]}](${en ? '/en' : ''}/client/${guide.slug})`
+    : ''
   lines.push(
     `# ${renderCommandIcon(name, { locale, context: 'heading' })} ${name !== displayName ? `${name} · ${displayName}` : name}${legacy ? (locale === 'en' ? ' (legacy entry)' : '（旧版入口）') : ''}`
   )
@@ -174,12 +173,52 @@ function renderCommand(item, detail, locale) {
   )
   lines.push('')
   lines.push(
-    `[${text.back}](${locale === 'en' ? '/en/commands/' : '/commands/'})`
+    gh
+      ? `[${en ? '← Grasshopper component index' : '← 返回 Grasshopper 组件目录'}](./grasshopper)`
+      : `[${text.back}](${locale === 'en' ? '/en/commands/' : '/commands/'})`
   )
   lines.push('')
 
+  if (guide && !guide.rhinoGuide && !legacy) {
+    const iconNote = commandIconNote(name, locale)
+    if (iconNote) lines.push(`> ${iconNote}`, '')
+    lines.push(
+      item.desc,
+      '',
+      guide.versionDependent
+        ? en
+          ? `Open the tool from **Creative Tools** in the RSTool client. If your Rhino plug-in version includes the shortcut, you can also run \`${name}\` in Rhino.`
+          : `从 RSTool 客户端的 **创作工具** 打开。若所装 Rhino 插件版本包含这个快捷入口，也可以在 Rhino 输入 \`${name}\`。`
+        : en
+          ? `Run \`${name}\` in Rhino to open the same tool available under **Creative Tools** in the RSTool client.`
+          : `在 Rhino 命令行输入 \`${name}\` 即可打开工具，也可以从 RSTool 客户端的 **创作工具** 进入。`,
+      ''
+    )
+    const heading = guide.legacyHeading?.[locale]
+    if (heading) lines.push(`## ${heading}`, '')
+    for (const anchor of guide.legacyAnchors?.[locale] || []) {
+      lines.push(`<span id="${escAttr(anchor)}"></span>`)
+    }
+    if (guide.legacyAnchors?.[locale]?.length) lines.push('')
+    lines.push(
+      en
+        ? `See ${guideLink} for the workflow and settings.`
+        : `操作步骤和设置详见 ${guideLink}。`,
+      ''
+    )
+    return lines.join('\n')
+  }
+
   const notice = versionNotice(name, locale)
   if (notice) lines.push(notice)
+  if (guideLink) {
+    lines.push(
+      en
+        ? `For asset downloads and library management, see ${guideLink}.`
+        : `素材下载和库管理见 ${guideLink}。`,
+      ''
+    )
+  }
   if (legacy) {
     lines.push(
       locale === 'en'
@@ -251,12 +290,25 @@ function renderCommand(item, detail, locale) {
   }
 
   const parametersStart = lines.length
-  lines.push(`**${text.parameters}**${text.separator.trimEnd()}`)
-  lines.push('')
   const params = Array.isArray(detail.params) ? detail.params : []
+  if (gh || params.length) {
+    lines.push(
+      gh
+        ? en
+          ? '## Input ports'
+          : '## 输入端口'
+        : `**${text.parameters}**${text.separator.trimEnd()}`
+    )
+    lines.push('')
+  }
   if (params.length) {
     const renderParameterTable = (entries) => {
-      lines.push(`| ${text.parameterHeaders.join(' | ')} |`)
+      const headers = [...text.parameterHeaders]
+      if (gh) {
+        headers[0] = en ? 'Port' : '端口'
+        headers[1] = en ? 'Nickname' : '简写'
+      }
+      lines.push(`| ${headers.join(' | ')} |`)
       lines.push('| --- | --- | --- | --- | --- | --- |')
       entries.forEach((param) =>
         lines.push(
@@ -288,11 +340,8 @@ function renderCommand(item, detail, locale) {
     } else {
       renderParameterTable(params)
     }
-  } else {
-    lines.push(
-      `> ${detail.style === 'gh' ? text.noGhParams : detail.noSettingsWindow ? text.noWindowParams : text.noCliParams}`
-    )
-    lines.push('')
+  } else if (gh) {
+    lines.push(`> ${text.noGhParams}`, '')
   }
 
   // Layout-only metadata is shared by both locales; other commands keep their order.
@@ -311,19 +360,24 @@ function renderCommand(item, detail, locale) {
         .replace(/\s+$/, '')
     : ''
   if (rawNotes) {
-    const segments = rawNotes.split(/\n\n+/)
-    const firstSegment = segments.shift()
-    if (/^#{1,6}\s/.test(firstSegment)) {
-      lines.push(`**${text.notes}**${text.separator.trimEnd()}`)
-      lines.push('')
-      lines.push(esc(firstSegment))
+    if (gh) {
+      // Keep output tables and examples as Markdown sections, including links and code.
+      lines.push(rawNotes.replace(/[ \t]+$/gm, ''), '')
     } else {
-      lines.push(`**${text.notes}**${text.separator}${esc(firstSegment)}`)
-    }
-    lines.push('')
-    while (segments.length) {
-      for (const line of segments.shift().split('\n')) lines.push(esc(line))
+      const segments = rawNotes.split(/\n\n+/)
+      const firstSegment = segments.shift()
+      if (/^#{1,6}\s/.test(firstSegment)) {
+        lines.push(`**${text.notes}**${text.separator.trimEnd()}`)
+        lines.push('')
+        lines.push(esc(firstSegment))
+      } else {
+        lines.push(`**${text.notes}**${text.separator}${esc(firstSegment)}`)
+      }
       lines.push('')
+      while (segments.length) {
+        for (const line of segments.shift().split('\n')) lines.push(esc(line))
+        lines.push('')
+      }
     }
   }
 
@@ -381,8 +435,12 @@ function groupByCategory(data) {
 const commandText = (item) =>
   item.zh && item.zh !== item.name ? `${item.name} · ${item.zh}` : item.name
 
-function renderIndex(data, locale) {
-  data = data.filter((item) => !isLegacyCommand(item.name))
+function renderIndex(data, locale, gh = false) {
+  data = data.filter(
+    (item) =>
+      !isLegacyCommand(item.name) &&
+      (source.details[item.name].style === 'gh') === gh
+  )
   const text = labels[locale]
   const categories = groupByCategory(data)
   const names = new Set(data.map((item) => item.name))
@@ -391,16 +449,38 @@ function renderIndex(data, locale) {
   )
   const duplicateNote = duplicates.length ? text.duplicateNote(duplicates) : ''
   const prefix = locale === 'en' ? '/en/commands/' : '/commands/'
-  const lines = [
-    `# ${text.indexTitle}`,
-    '',
-    `> ${text.indexIntro(data.length, duplicateNote)}`,
-    '',
-    text.iconGuide,
-    '',
-    `[${locale === 'en' ? '2.0 command changes and legacy entry mapping' : '2.0 命令变化与旧入口对照'}](${prefix}v2)`,
-    ''
-  ]
+  const en = locale === 'en'
+  const lines = gh
+    ? [
+        en ? '# Grasshopper Components' : '# Grasshopper 组件目录',
+        '',
+        en
+          ? `Find these ${data.length} components under **RSTool** in Grasshopper. Open a component to see its icon, port names, nicknames and wiring instructions.`
+          : `在 Grasshopper 的 **RSTool** 标签下可以找到这 ${data.length} 个组件。点击组件名可查看端口全名、简写和接线方法。`,
+        '',
+        en
+          ? 'For loops, start with [Loop Start](./loop-start), [Loop End](./loop-end) and [Loop History](./loop-history). For animated meshes, pair [ABC Timeline](./abc-timeline) with [Export Mesh Alembic](./export-mesh-alembic).'
+          : '需要循环计算时，先看 [Loop Start](./loop-start)、[Loop End](./loop-end) 和 [Loop History](./loop-history)。导出网格动画时，搭配使用 [ABC Timeline](./abc-timeline) 和 [Export Mesh Alembic](./export-mesh-alembic)。',
+        '',
+        en
+          ? '[Install and connect](./installation/) · [Rhino commands](./) · [Upgrade to 2.0](./v2)'
+          : '[安装与连接](./installation/) · [Rhino 命令](./) · [2.0 升级对照](./v2)',
+        ''
+      ]
+    : [
+        `# ${text.indexTitle}`,
+        '',
+        `> ${text.indexIntro(data.length, duplicateNote)}`,
+        '',
+        text.iconGuide,
+        '',
+        '<span id="grasshopper"></span>',
+        '',
+        en
+          ? '[Grasshopper components](./grasshopper) · [Client tools](/en/client/) · [Upgrade to 2.0](./v2)'
+          : '[Grasshopper 组件目录](./grasshopper) · [客户端工具](/client/) · [2.0 升级对照](./v2)',
+        ''
+      ]
 
   for (const group of categories) {
     const unique = new Set(
@@ -409,8 +489,10 @@ function renderIndex(data, locale) {
         ...group.noSub
       ].map((item) => item.name)
     )
-    lines.push(text.categoryHeading(group.category, unique.size))
-    lines.push('')
+    if (!gh) {
+      lines.push(text.categoryHeading(group.category, unique.size))
+      lines.push('')
+    }
     const writeItems = (items) => {
       for (const item of items) {
         const desc = item.desc ? ` — ${esc(item.desc)}` : ''
@@ -421,7 +503,11 @@ function renderIndex(data, locale) {
       lines.push('')
     }
     for (const subcategory of group.subOrder) {
-      lines.push(`### ${subcategory}`)
+      lines.push(
+        gh
+          ? text.categoryHeading(subcategory, group.bySub[subcategory].length)
+          : `### ${subcategory}`
+      )
       lines.push('')
       writeItems(group.bySub[subcategory])
     }
@@ -431,19 +517,41 @@ function renderIndex(data, locale) {
       writeItems(group.noSub)
     }
   }
-  return lines.join('\n') + '\n'
+  return lines.join('\n')
 }
 
 function renderVersionGuide(data, locale) {
   const en = locale === 'en'
   const prefix = en ? '/en/commands/' : '/commands/'
   const link = (name) => `[\`${name}\`](${prefix}${slug(name)})`
+  const additions = new Set(versions.addedEntries)
+  const added = data.filter((item) => additions.has(item.name))
+  const groups = groupByCategory(
+    added.map((item) => ({
+      ...item,
+      cat: source.details[item.name].style === 'gh' ? 'Grasshopper' : item.cat,
+      sub: ''
+    }))
+  )
+  const additionsByGroup = groups.flatMap((group) => [
+    `### ${group.category}`,
+    '',
+    ...group.noSub.map(
+      (item) =>
+        `- [${renderCommandIcon(item.name, { locale })} ${commandText(item)}](${prefix}${slug(item.name)})`
+    ),
+    ''
+  ])
   const lines = [
     en ? '# RSTool 2.0: command changes' : '# RSTool 2.0：命令变化与对照',
     '',
     en
-      ? `Reviewed against the 2.0 source on ${versions.reviewedAt}. Use this page to find where an old command has moved; availability depends on the version you have installed.`
-      : `根据 ${versions.reviewedAt} 的 2.0 源码核对。升级后找不到原来的命令，可以先在这里看它现在从哪里进入；实际可用功能以所装版本为准。`,
+      ? `Reviewed against the 2.0 source on ${versions.reviewedAt}. Check what changed and look up older command names below. Availability varies by installed build.`
+      : `按 ${versions.reviewedAt} 的 2.0 源码核对。升级后找不到旧命令，可以在这里查现在的入口。具体功能以所装版本为准。`,
+    '',
+    en
+      ? '[Rhino commands](./) · [Grasshopper components](./grasshopper) · [Client tools](/en/client/)'
+      : '[Rhino 命令](./) · [Grasshopper 组件](./grasshopper) · [客户端工具](/client/)',
     '',
     en ? '## What changed' : '## 先看这几个变化',
     '',
@@ -451,6 +559,13 @@ function renderVersionGuide(data, locale) {
       ? '- Walls, doors, windows, curtain walls, and elevators share 2D/3D panels. The double-flight and multi-flight stair panels also include their former 2D commands.\n- Select a parametric object and edit it in Properties. Some old editing commands have become Rhino actions or panel controls.\n- Libraries, studios, and several utility panels run in the RSTool client. Keep it running and signed in.\n- Old command names are not automatically aliases. Update custom toolbar macros and shortcuts to the current entry.'
       : '- 墙体、门窗、幕墙和电梯用同一套面板选择二维或三维；双跑、多跑楼梯也整合了原来的二维命令。\n- 参数对象选中后到属性面板继续修改，部分旧编辑命令改成了 Rhino 原生操作或面板按钮。\n- 资源库、工作室和部分工具面板放到了 RSTool 客户端里，使用时保持客户端运行并登录。\n- 旧命令名不会自动变成兼容别名。自己设置的工具栏宏和快捷键，需要改成现在的入口。',
     '',
+    en
+      ? '- [Mesh merging](./rsJoinMeshesByMaterials) groups by layer and material by default. [Curve cleanup](./rsCleanUpOverlappingCurves) previews replacements before applying.\n- [Send to CAD](./rsSendToCAD) shows the target instance and drawing. [WeChat Reminder](./rsWeChatSend) leaves sending to you.\n- In Grasshopper, [ObjectsExport](./ObjectsExport) runs when its switch goes from off to on. [DeletePlaceholder](./DeletePlaceholder) requires a selection and confirmation.'
+      : '- [网格合并](./rsJoinMeshesByMaterials)默认按同层同材质分组，[清理重叠曲线](./rsCleanUpOverlappingCurves)会先预览要删和要重建的线。\n- [发送到 CAD](./rsSendToCAD)可核对目标实例与图纸。[微信发送提醒](./rsWeChatSend)到时提醒，由你核对后发送。\n- GH 的 [ObjectsExport](./ObjectsExport) 要把开关从关切到开才会导出。[DeletePlaceholder](./DeletePlaceholder) 先选中占位组件，确认后再移除。',
+    '',
+    en ? '## New in the reference' : '## 本次补充的命令与组件',
+    '',
+    ...additionsByGroup,
     en ? '## Unified panels and current entries' : '## 统一面板与现用入口',
     '',
     en ? '| Entry | What to use in 2.0 |' : '| 入口 | 2.0 怎么用 |',
@@ -459,7 +574,13 @@ function renderVersionGuide(data, locale) {
   for (const item of data) {
     const info = versions.commands[item.name]
     if (!info || isLegacyCommand(item.name)) continue
-    lines.push(`| ${link(item.name)} | ${esc(info[locale])} |`)
+    const guide = clientGuides.find(({ commands }) =>
+      commands.includes(item.name)
+    )
+    const guideLink = guide
+      ? ` [${guide.title[locale]}](${en ? '/en' : ''}/client/${guide.slug})`
+      : ''
+    lines.push(`| ${link(item.name)} | ${esc(info[locale])}${guideLink} |`)
   }
   for (const [status, zh, english] of [
     ['merged', '旧命令现在用哪个', 'Replacement commands'],
@@ -524,6 +645,15 @@ function generate(locale) {
     renderIndex(
       localized.map(({ item }) => item),
       locale
+    ),
+    'utf8'
+  )
+  fs.writeFileSync(
+    path.join(outputDir, 'grasshopper.md'),
+    renderIndex(
+      localized.map(({ item }) => item),
+      locale,
+      true
     ),
     'utf8'
   )

@@ -1,4 +1,4 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsRandomOffsetSrf：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/49664d77-bc95-57a2-a800-21d845e4d018.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/49664d77-bc95-57a2-a800-21d845e4d018.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsRandomOffsetSrf · 随机偏移曲面
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsRandomOffsetSrf：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/a7e47a26-fbc0-5f9b-a4ba-2c0bcf75fefe.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/a7e47a26-fbc0-5f9b-a4ba-2c0bcf75fefe.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsRandomOffsetSrf · 随机偏移曲面
 
 > 模块：几何 / 曲面
 

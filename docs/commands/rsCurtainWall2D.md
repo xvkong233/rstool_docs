@@ -1,4 +1,4 @@
-# <span class="rstool-command-icon rstool-command-icon--heading rstool-command-icon--missing" title="当前工具栏中无对应图标" aria-hidden="true"></span> rsCurtainWall2D · 二维幕墙快捷入口
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsCurtainWall2D：与 rsCurtain 共用菜单图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/9e93cb0b-0233-5f2c-a082-f16654cc9fb9.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/9e93cb0b-0233-5f2c-a082-f16654cc9fb9.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsCurtainWall2D · 二维幕墙快捷入口
 
 > 模块：建筑 / 建筑构件
 
@@ -12,7 +12,7 @@
 
 :::
 
-> 当前工具栏中没有此命令的对应图标。横线仅表示暂无图标，不是实际按钮；请通过命令行调用。
+> 在 RSTool 菜单中打开此命令，或在 Rhino 里输入命令名。菜单中的图标与 [rsCurtain](./rsCurtain) 相同。
 
 **功能**：直接打开统一简单幕墙窗口的二维模式；沿路径连续画竖梃和玻璃表示，也可在窗口中切换三维。
 

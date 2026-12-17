@@ -6,7 +6,9 @@
 
 ::: warning Version 2.0: legacy entry
 
-The legacy AI-rendering entry is no longer exposed. Open AI rendering in the client; rsAiRender is not an available replacement command.
+The old workflow now lives in AI Rendering in the client. The newer Rhino shortcut requires a plug-in version that includes it.
+
+Use [`rsAiRender`](/en/commands/rsAiRender).
 
 The old name is not a callable alias in the reviewed 2.0 source. The historical reference below is for 1.x.
 

@@ -63,3 +63,5 @@ Results include Sabine/Eyring, EDT, T20/T30, C50/C80, D50, approximate LI, decay
 ### Scope
 
 Use for indoor mid/high-frequency scheme comparisons, not as a replacement for independent professional solvers, measurements, or acceptance testing. Treat low frequencies, especially 125 Hz in small rooms, cautiously. Standing waves, diffraction, sound transmission/isolation, STI, source directivity, WAV auralization, and combined multi-source fields are not included. After storing a scheme in the document, save the 3dm file.
+
+Review the list of files before exporting a report. If the report or any related file already exists, the default saves the full set under new names and updates the linked paths. Choose Replace in the confirmation window to overwrite an existing set.

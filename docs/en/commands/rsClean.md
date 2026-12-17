@@ -4,17 +4,15 @@
 
 [← Back to command index](/en/commands/)
 
-**Function**: Clean/merge documents of unused materials, empty layers, unused block definitions, and duplicates of the same name
+**Function**: Analyze the document, remove unused resources and inspect duplicate materials, layers and block definitions.
 
 **Run**: Enter `rsClean` in the Rhino command line (opens a settings window).
 
 **Workflow**:
 
-1. Command line input rsClean
-2. Open the rsClean dialog box
-3. Check the clean/merge items you want to perform
-4. (Optional) Click Analyze to view a statistical summary
-5. Click Perform Cleanup
+1. Exit block or group editing, select the checks and click Analyze current document.
+2. Review removals, merges and skipped items. Analyze again after editing the model or changing options.
+3. Click Clean when the scope is correct and check the report.
 
 **Parameters**:
 
@@ -23,6 +21,8 @@
 | Clean up unused materials | RemoveUnusedMaterials | toggle | true | on/off | Delete unreferenced materials from the document |
 | Clean up empty layers | RemoveEmptyLayers | toggle | true | on/off | Delete empty layers |
 | Clean up unused block definitions | RemoveUnusedBlockDefinitions | toggle | true | on/off | Remove unreferenced block definitions |
-| Merge materials with the same name | MergeDuplicateMaterials | toggle | true | on/off | Merge duplicate materials by name |
-| Merge layers with the same name | MergeDuplicateLayers | toggle | true | on/off | Merge duplicate layers by name |
-| Merge block definitions with the same name | MergeDuplicateBlockDefinitions | toggle | true | on/off | Merge duplicate block definitions by name |
+| Merge duplicate materials | Merge duplicate materials | toggle | On |  | Merge unused duplicates with matching names and contents only. |
+| Merge layers by full path | Merge layers by full path | toggle | On |  | Compare full paths to distinguish identically named sublayers. |
+| Check duplicate block names | Check duplicate block names | toggle | On |  | Report duplicate names without merging definitions. |
+
+**Notes**: Duplicate block names are reported only. Unused definitions can still be removed if you also enable that cleanup option.

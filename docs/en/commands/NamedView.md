@@ -2,27 +2,23 @@
 
 > Module: Grasshopper Components / Util
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Reads named views in the current Rhino document.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "Util" group of the RsTool tag and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Util in Grasshopper.
+2. Save a named view in Rhino, then solve with Update set to True. For a fixed-camera capture, select a name from NamedViewList and pass it to RhinoViewCaptureToFile.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Whether to get the named view list | Update | Boolean |  | single value |  |
+| Update | Update | Boolean |  |  | Get the list of named views |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| NamedViewList | Text | List of named views |
-
-Belongs to GH group: RsTool / Util
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| NamedViewList | NamedViewList | Text list | Named views in this document |

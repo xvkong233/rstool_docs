@@ -1,5 +1,5 @@
-// The snapshot describes Rhino command entries, not Grasshopper components or
-// a guarantee that every registered internal callback is a public tool.
+// Rhino registration includes hidden callbacks. Grasshopper components are
+// tracked separately by component GUID in the same snapshot.
 const versions = require('./command-versions.json')
 const retiredStatuses = new Set(['merged', 'workflow', 'unavailable'])
 const versionInfo = (name) => versions.commands[name]

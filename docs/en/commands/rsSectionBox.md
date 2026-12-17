@@ -4,10 +4,10 @@
 
 [← Back to command index](/en/commands/)
 
-**Function**: 3D sectioning box (6 hidden clipping planes + orange wireframe, grouped on rsSectionBox layer)
+**Function**: An editable section box that you can move, rotate and scale. Sectioning affects the associated viewport display and preserves model geometry.
 
-![rsSectionBox Example of cutting frame: A rectangular cube outlined with black thin lines is used as a cutting frame to enclose the volume model of a curved roof + double stairs; part of the top/side of the cube is removed as if it has been cut, exposing several internal sectioning planes and the gray-white grid floor below](../../assets/rsSectionBox/image1.png)
-*rsSectionBox is cutting: After the orange cuboid is used as a cutting frame to wrap up the entire building, the six hidden shearing planes inside the frame automatically cut off the excess parts. The roof surface, internal stairs, enclosure surface, etc. can be seen in the frame.*
+![3D section box showing a curved roof and internal stairs](../../assets/rsSectionBox/image1.png)
+*The keep-inside mode clips the display outside the box to reveal geometry such as the roof and stairs inside it.*
 
 > Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
 
@@ -15,12 +15,22 @@
 
 **Workflow**:
 
-1. Run rsSectionBox from the command line
-2. Specify the sectioned cuboid via RhinoGet.GetBox (can be clicked or dragged)
-3. Automatically generate and group 6 hidden clipping planes and wireframes
+1. Run rsSectionBox in a model viewport or an active layout Detail. Use Mode to choose whether to keep or remove the volume inside.
+2. Pick opposite corners of the base in the construction plane, or use 3Point to orient the base. Then pick the height along the base normal.
+3. Confirm and inspect the section. Select the control box and use its Section Box Parameters to change dimensions, targets, fill and activation.
 
 **Parameters**:
 
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
+| Display name | Parameter | Type | Default | Range | Description |
+| --- | --- | --- | --- | --- | --- |
+| Mode | Mode | option |  | Keep inside, cut inside | Keep the inside to isolate a detail. Cut away the inside to look into a building from outside. |
+| 3Point | 3Point | option |  |  | Use three points to align the footprint with an angled wall. |
+| Exclude objects | Exclude objects | option |  |  | In the control box properties, use Target to keep specific objects fully visible. |
 
-**Notes**: When the thickness in the Z direction is 0, it automatically expands along Z by 1.0; automatically cleans the associated clipping plane when deleting the wireframe; supports scaling/moving/rotating
+**Notes**:
+
+## Exclude objects from a box
+
+Select the box, open Section Box Parameters in Properties, and set Targets to exclude objects. Pick the objects and apply. The exclusion list is saved in the 3dm and applies to this box. Select blocks as whole instances.
+
+Use [rsSectionBoxToggle](/en/commands/rsSectionBoxToggle) to turn either mode on or off. Use the keep-inside mode if native Make2D needs to read the section.

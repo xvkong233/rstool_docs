@@ -14,7 +14,3 @@
 2. Select the object to be copied (supports pre-selection and group selection)
 3. Specify copy reference point
 4. Objects and reference points are written to the RsTool temporary clipboard (.3dm file)
-
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.

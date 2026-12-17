@@ -4,19 +4,13 @@
 
 [← Back to command index](/en/commands/)
 
-**Function**: Search adapted 2.0 toolbar commands by Chinese label or English command name, then choose an index to run one.
+**Function**: Search by command, menu entry, toolbar alias or description, including multiple keywords.
 
 **Run**: Enter `rsEngCommandSearch` in the Rhino command line (command-line interaction).
 
 **Workflow**:
 
-1. Run `rsEngCommandSearch`.
-2. Enter a Chinese label or an English command keyword.
-3. Review the labels and command names, then enter the result index, starting from 0.
-4. Rhino runs the selected tool after the search finishes. Follow that tool's prompts.
+1. Enter Chinese or English terms and check the command names and right-click indicators.
+2. Interactive results start at 1. Enter the displayed number and follow the tool prompts.
 
-**Parameters**:
-
-> No numeric settings or separate settings window are required. Follow the workflow above.
-
-**Notes**: Results are checked against the commands registered by the loaded plugin. Retired toolbar entries are excluded. Searching does not replace the selected tool's authorization checks.
+**Notes**: Existing scripts retain the original toolbar order and zero-based numbering.

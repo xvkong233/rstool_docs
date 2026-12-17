@@ -26,10 +26,6 @@ The old name is not a callable alias in the reviewed 2.0 source. The historical 
 2. Select the 2D wall to be deleted (curve/fill, multiple selections available)
 3. Automatically delete walls and their attached doors and windows, and rebuild/reconnect adjacent wall segments
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: No adjustable parameters, just selection; doors and windows on the host wall will be deleted and adjacent joints will be repaired
 
 

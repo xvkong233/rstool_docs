@@ -27,10 +27,6 @@ The old name is not a callable alias in the reviewed 2.0 source. The historical 
 3. Automatic selection of candidate host walls
 4. Specify a new location on the target wall and preview it in real time
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: No numerical parameters; the position is specified by GetPoint, and the parameters follow the original opening
 
 

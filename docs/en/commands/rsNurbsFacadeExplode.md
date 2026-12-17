@@ -1,4 +1,4 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsNurbsFacadeExplode: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/6eb9fb02-4dd4-5f7c-a0e4-a52310b67e97.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/6eb9fb02-4dd4-5f7c-a0e4-a52310b67e97.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsNurbsFacadeExplode · Explode a NURBS Facade
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsNurbsFacadeExplode: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/c9842c80-5d44-5824-86da-1b9f8cd5cbde.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/c9842c80-5d44-5824-86da-1b9f8cd5cbde.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsNurbsFacadeExplode · Explode a NURBS Facade
 
 > Module: Paneling & Facades
 

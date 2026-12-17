@@ -25,10 +25,6 @@ The old name is not a callable alias in the reviewed 2.0 source. The historical 
 1. Run to open AIModeler_Execution.log in the default text viewer.
 2. Read the printed log and AIModeler_LastFailed.py paths and include the relevant errors when reporting an issue.
 
-**Parameters**:
-
-> No numeric settings or separate settings window are required. Follow the workflow above.
-
 **Notes**: This only opens diagnostics: it does not rerun failed scripts or change geometry. Logs rotate to .old at about 2 MB, so older entries may be there. Check logs and failed scripts for sensitive project information before sharing. No settings dialog is used.
 
 

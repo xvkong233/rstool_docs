@@ -2,36 +2,46 @@
 
 > 模块：GH组件 / Animation
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
-**功能**：Success（最近一次是否成功）/ File Path（实际绝对路径）/ Progress（0~1，Path 与 Progress 复用 P 名）/ Frames Written（已写入帧数）/ Message（中英双语状态、警告或错误信息）
+**功能**：把网格序列或 Grasshopper 逐帧求解得到的网格写入 Alembic（.abc），支持各帧网格拓扑变化。
 
 ![Export Mesh Alembic 运算器在 Grasshopper 画布上的图标与提示（含运行告警状态）](../assets/ExportMeshAlembic/image1.jpg)
-*图 1：Export Mesh Alembic（Mesh ABC）运算器在 Grasshopper 画布上的状态。组件位于 RSTool / Animation 分组下，浅橘色图标，左侧输入端口依次为：F（Frames 网格帧列表）、P（File Path 目标 .abc 路径）、E（Export 触发，False→True 上升沿）、C（Cancel 取消，True 上升沿）、FPS（帧率，默认 30）、S（Start Frame 起始帧）、A（Up Axis 0=Z-Up/1=Y-Up）、X（Scale 缩放）、O（Overwrite 覆盖）、N（Object Name 内部名）；右侧输出端口为：S（Success）、P（Path/Progress 复用 P 名）、F（Frames Written）、M（Message）。悬停 tooltip（中英双语）：将按列表顺序排列的网格帧导出为支持拓扑变化的 Alembic 动画文件。本图组件正处于 Ready / 就绪 状态但显示 This component did not run because it lacked required data.Two runtime warnings.——说明输入尚未完整连接；一旦 Frames 与 File Path 接入并 Export 触发一次上升沿，后台 MeshRay 导出即开始。*
+*Grasshopper 画布上的早期 Mesh ABC 界面。当前版已展开输入端口名称，并加入时间轴及滑块播放端口。*
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「Animation」分组下找到 Export Mesh Alembic 组件并拖入
-2. 按参数表连接各输入端口：Frames 网格帧列表、File Path 目标 .abc 路径、Export 触发、Cancel 取消、FPS 帧率、Start Frame 起始帧、Up Axis 坐标轴、Scale 缩放、Overwrite 覆盖、Object Name 内部名称
-3. Export 仅在 False→True 上升沿时启动一次后台导出；Cancel 在 True 上升沿时取消正在执行的导出并清理临时 .abc.tmp 文件
-4. 导出采用临时文件 + 原子替换：先写 `.rstool.&lt;guid&gt;.tmp` 再原子替换到目标路径，避免半成品污染
-5. 每次画布求解时刷新输出端口 Success / File Path / Progress / Frames Written / Message（其中 Path 与 Progress 复用 P 名）
+1. 在 Grasshopper 中从 RSTool → Animation 分组拖入此组件。
+2. 已有网格帧列表时，按播放顺序接到 Frames，填写 File Path 并设置 Frame Rate。把 Export 从 False 切到 True 启动一次导出。
+3. 要边算边导出时，直连 ABC Timeline 的 Frame 或 Fraction 到本组件的 Frame，用同一个时间轴驱动建模链，将网格结果接到 Frames。然后在时间轴右键选「播放并导出 ABC」。也可以直连一个数字滑块，从 Mesh ABC 的右键菜单启动。
+4. 通过 Progress 和 Frames Written 查看进度。导出完成后，从 Success 和 Message 确认结果，并从 File Path 获取实际文件位置。
 
-**参数**：
+## 输入端口
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 网格帧列表 | Frames | Mesh | 空 | Mesh 列表 | 按列表顺序排列的网格帧，每个网格对应 Alembic 一帧；拓扑可变 |
-| 输出路径 | File Path | Text |  | .abc 绝对路径或相对 GH 文件目录的相对路径 | 扩展名必须为 .abc；空扩展名自动补 .abc；GH 文件未保存时相对路径不可用，须使用绝对路径 |
-| 导出触发 | Export | Bool | false | True / False | 仅在 False→True 上升沿启动一次；已有任务运行则本次触发被忽略并提示 warning |
-| 取消导出 | Cancel | Bool | false | True / False | True 上升沿取消正在执行的导出并清理临时 `.rstool.&lt;guid&gt;.tmp` 文件 |
-| 帧率 | FPS | Number | 30 | 有限正数 | 动画帧率；必须是有限正数，非法值直接报错 |
-| 起始帧 | Start Frame | Integer | 0 | 整数 | Alembic 首个样本对应的起始帧号 |
-| 向上轴 | Up Axis | Integer | 0 | 0 = Z-Up（Rhino 默认）/ 1 = Y-Up（绕 X 轴旋转） | 控制导出坐标系方向；常见用法是把 Rhino 模型导出到 Maya/Houdini 时取 1 |
-| 缩放 | Scale | Number | 1.0 | 有限正数 | 坐标缩放系数；法线不缩放 |
-| 允许覆盖 | Overwrite | Bool | false | True / False | 目标 .abc 已存在时；true = 原子替换，false = 拒绝并报错 |
-| 对象名 | Object Name | Text | MeshAnimation | 任意文本 | Alembic 内部网格名称；非法字符自动替换为下划线 |
+| Frames | Frames | 网格列表 | 可留空 |  | 列表导出时每个网格是一帧。播放导出时，当前求解的全部网格组成一帧。 |
+| File Path | File Path | 文本 |  |  | 目标 .abc 路径；相对路径以已保存的 GH 文件目录为基准。 |
+| Export | Export | 布尔 | False |  | 列表模式中，False→True 时启动一次导出。 |
+| Cancel | Cancel | 布尔 | False |  | 取消正在执行的导出并清理临时文件。 |
+| Frame Rate | Frame Rate | 数值 | 30 | > 0 | 列表和滑块导出的帧率，单位为帧／秒。接 ABC Timeline 时使用时间轴的帧率。 |
+| Start Frame | Start Frame | 整数 | 0 |  | 列表和滑块导出的起始帧。接 ABC Timeline 时采用时间轴的 Start。 |
+| Up Axis | Up Axis | 整数 | 0 | 0 / 1 | 0 保持 Rhino Z-Up；1 绕 X 轴旋转为 Y-Up。 |
+| Scale | Scale | 数值 | 按单位换算为厘米 |  | 留空时按 Rhino 模型单位换算为厘米（米 ×100，毫米 ×0.1）。输入数值时直接使用该坐标倍率。 |
+| Overwrite | Overwrite | 布尔 | False |  | 允许原子替换已有目标文件。 |
+| Object Name | Object Name | 文本 | MeshAnimation |  | Alembic 内部网格名称，非法字符会自动替换。 |
+| Frame | Frame | 数值 | 可留空 |  | 直连 ABC Timeline 的 Frame 或 Fraction，或单个数字滑块。 |
+| End Frame | End Frame | 整数 | 可留空 |  | 滑块播放的最后一帧，包含该帧。 |
+| Slider Range | Slider Range | 区间 | 滑块全范围 |  | 指定滑块的播放区间。留空则使用滑块全范围。 |
 
-**备注**：通过 MeshRay 并行计算导出；采用临时文件 + 原子替换避免半成品；Export / Cancel 均为上升沿触发，互不冲突；网格拓扑可变化（topology-change support）。
+接上 [ABC Timeline](./abc-timeline) 后，时间轴接管起止帧、帧率和播放控制，相关输入如果未连线会隐藏。已有连线保留。旧定义中的 FPS 标签会更新为 Frame Rate。文件先写入临时位置，成功后再发布到目标路径。
 
-所属 GH 分组：RSTool / Animation
+## 输出端口
+
+| 名称 | 简写 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| Success | S | 布尔 | 最近一次导出任务是否成功。 |
+| File Path | P | 文本 | 实际使用的绝对输出路径。 |
+| Progress | P | 数值 | 当前导出进度，范围 0–1。 |
+| Frames Written | F | 整数 | 已经写入临时 Alembic 文件的帧数。 |
+| Message | M | 文本 | 中英双语状态、警告或错误信息。 |

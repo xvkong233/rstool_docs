@@ -6,11 +6,11 @@
 
 **Function**: Visibility Percent Vertex Shading Mesh + Legend
 
-![rsVisibilityAnalysis Observation surface mode: 50% visible area ratio of the observation surface, capped thermal analysis](../../assets/rsVisibilityAnalysis/image1.jpg)
-*Figure 1: ObserverSurface pattern. After selecting the central surface as the observation surface, the command uses ray-grid occlusion to determine the visible area ratio of the target building that can be seen from each observation point, and writes the results to the observation surface grid vertices in green-yellow-red thermal color bands; in this example, the legend 0% / 12.5% / 25% / 37.5% / 50% scale (the actual peak value of 45% is already at 50% (capped at the top), you can see a red-orange highlighted area around the central curved surface - it is the high-visibility observation point facing the open square and directly looking at the target building, while the green belt close to the side of the adjacent building is almost invisible because it is severely blocked.*
+![Visibility result mesh in Observer Surface mode](../../assets/rsVisibilityAnalysis/image1.jpg)
+*Observer Surface mode colors the result by the fraction of the target visible from each point on the observer surface. The example legend is capped at 50%.*
 
-![rsVisibilityAnalysis Observed building mode: The proportion of the building visible from the observation surface 15.8% Capping thermal analysis](../../assets/rsVisibilityAnalysis/image2.jpg)
-*Figure 2: Observed building pattern (TargetBuilding). After switching this mode, the command reverses to analyze which surfaces of the target building are seen by the observer: pick the mesh as the target, and its surface is recolored by the green-yellow-red thermal color band. In this example, the legend is 0% / 4% / 7.9% / 11.9% / 15.8% scale (actual peak value 18.1%, displayed as 15.8% capped), the red facade and top surface of the target building facing the square are highly visible, while the concave surface shaded by the adjacent tower turns green - making it clear at a glance which facades are worthy of being used as commercial display surfaces and which ones should be used as logistics surfaces.*
+![Facade visibility result in Target Building mode](../../assets/rsVisibilityAnalysis/image2.jpg)
+*In Target Building mode, colors show which target faces are more visible from the observer surface. The example legend is capped at 15.8%.*
 
 > Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
 
@@ -36,3 +36,5 @@
 | Only count target points facing the observation surface | FilterTargetBackfaces | toggle | true |  | In the observed building mode, whether to count only points with normals facing the observer |
 
 **Notes**: Visibility is determined by ray-grid occlusion; a maximum distance of 0 means no limit.
+
+By default, the command writes new colored meshes and preserves source geometry. To replace source objects on this run, select that option explicitly and check the affected scope before generating.

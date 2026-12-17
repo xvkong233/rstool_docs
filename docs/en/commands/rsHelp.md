@@ -13,8 +13,4 @@
 1. Run rsHelp to open https://docs.rstoolarchi.com/ in your default browser.
 2. Use the index or search to find a command.
 
-**Parameters**:
-
-> No numeric settings or separate settings window are required. Follow the workflow above.
-
 **Notes**: No selection, numeric input, or settings dialog is required. An internet connection to the documentation site is needed.

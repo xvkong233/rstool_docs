@@ -2,25 +2,26 @@
 
 > Module: Grasshopper Components / Curve
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Creates a Boolean region from a closed planar curve.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Curve" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Curve in Grasshopper.
+2. Connect the closed curves together to Curves. Reference Point locates the projection plane’s origin, and its orientation follows world XY. Enable Combine to merge overlapping regions.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Closed planar curves to compute regions from | Curves | Curve |  | list |  |
-| Origin of the projection plane | Reference Point | point |  | single value |  |
-| Combine overlapping regions if true | Combine | Boolean |  | single value |  |
-| Tolerance for region calculation | Tolerance | numerical value | 0.001 | single value |  |
+| Curves | C | Curve list |  |  | Closed planar curves to compute regions from |
+| Reference Point | RefPt | Point |  |  | Origin of the projection plane |
+| Combine | Combine | Boolean |  |  | Combine overlapping regions if true |
+| Tolerance | Tol | Number | 0.001 |  | Tolerance for region calculation |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Belongs to GH group: RsTool / Curve
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Regions | R | Curve list | Regions calculated from input curves |

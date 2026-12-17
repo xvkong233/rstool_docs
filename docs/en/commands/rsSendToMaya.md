@@ -13,8 +13,4 @@
 1. Select objects to send to Maya
 2. Transfer to Maya
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: Transmission parameters (such as units, axial direction) are configured in rsMayaTransferSettings.

@@ -2,30 +2,26 @@
 
 > Module: Grasshopper Components / Mesh
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Offsets the mesh along the vertex normal direction.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Mesh" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Mesh in Grasshopper.
+2. Check the mesh normals before setting OffDis. A negative value offsets to the opposite side. Turn on BothSide for two sides or Solid to connect the offset boundaries into thickness.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| mesh to be offset | Mesh | mesh |  | single value |  |
-| offset distance | OffDis | numerical value | 1.0 | single value |  |
-| Offset on both sides | BothSide | Boolean | No | single value |  |
-| Create entity | Solid | Boolean | No | single value |  |
+| Mesh | Mesh | Mesh |  |  | Mesh to offset |
+| OffDis | OffDis | Number | 1 |  | Offset distance |
+| BothSide | BothSide | Boolean | False |  | Offset on both sides |
+| Solid | Solid | Boolean | False |  | Create solid geometry |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| offMesh | mesh | offset mesh |
-
-Belongs to GH group: RsTool / Mesh
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| offMesh | offMesh | Mesh list | Offset mesh |

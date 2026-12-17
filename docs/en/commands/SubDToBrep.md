@@ -2,27 +2,23 @@
 
 > Module: Grasshopper Components / SubD
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Convert SubD object to NURBS Brep.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "SubD" group of the RsTool tag and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → SubD in Grasshopper.
+2. Connect a SubD and pass the converted Brep to operations that need NURBS geometry, such as splitting surfaces or extracting edges.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| SubD | SubD | SubD |  | single value |  |
+| SubD | SubD | SubD |  |  | Input SubD surface |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| Brep | Polysurface | Brep |
-
-Belongs to GH group: RsTool / SubD
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Brep | Brep | Brep | Converted Brep geometry |

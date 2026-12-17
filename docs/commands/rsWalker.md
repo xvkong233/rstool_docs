@@ -26,3 +26,5 @@
 | 帧率 | FPS | integer | 120 | 15~240 | 目标刷新帧率 |
 | 移动触发 | MoveTrigger | toggle | Shift | Shift/RightMouse | 按住此键配合 WASD/QE 移动 |
 | 输入锁定 | InputLock | toggle | false | 关闭/开启 | 锁定输入以捕获命令相关按键 |
+
+**备注**：在活动视口按 Esc 退出。切换活动视口会停止本次漫游并释放按键控制。

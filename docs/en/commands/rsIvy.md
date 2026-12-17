@@ -69,3 +69,5 @@ Enable leaves for a complete plant, or turn them off for stems only. Leaves and 
 Growth may stop early at edges, obstacles, or areas with insufficient space. Use the status statistics to adjust the start, maximum gap, or settings. If smooth stems intersect targets, the command attempts to increase clearance and reports the adjusted gap. If generation still fails, try Centerlines output.
 
 Generation is capped at 64 branches, 4096 nodes, and 2000 leaves, with a panel message when a limit is reached. Reduce branching density, increase step length, or increase leaf spacing to keep geometry lighter.
+
+Centerline output shows the growth skeleton and disables mesh resolution. Mesh and SubD stems use the mesh resolution setting. After changing the seed or output type, wait for the new preview before generating.

@@ -60,3 +60,5 @@ _-rsExportLayoutToDwg _All "D:/Drawings/DWG"
 ```
 
 Replace All with Current to export only the active layout. Scripted mode uses 1200 DPI and numbers existing files without overwriting. Use the interactive dialog to change resolution or enable overwriting.
+
+Review saved, failed and unprocessed layouts in the report. Check the folder and failure list before retrying individual sheets.

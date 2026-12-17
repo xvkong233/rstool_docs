@@ -14,8 +14,8 @@ Now includes the former rsStair2D workflow. Create 2D or 3D double-flight stairs
 
 **Function**: Create 2D or 3D double-flight stairs from one panel. Set floor height, target rise, tread depth, flight width, and landing; preview shows actual steps and rise.
 
-![Schematic diagram of double running stairs](../../assets/rsDoubleFlightStairs/image1.png)
-*After picking the base point and direction point, a double-running staircase is generated in real time, including a landing, stairwell, and handrails, and all parameters are adjusted in the dialog box*
+![A double-flight 3D stair with a landing and handrails](../../assets/rsDoubleFlightStairs/image1.png)
+*A double-flight stair in 3D. In 2.0, preview the stair and create either a 2D or 3D result from the same window.*
 
 > Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
 
@@ -52,3 +52,7 @@ Use `rsStairMake2D` for linework and `rsStairDupEdge` for edges. Use `rsStairToG
 3D parametric double-flight stairs support `PointsOn`: two baseline grips control position and direction; dimensions still determine stair length.
 
 Images or videos may show the old interface. For 2.0, follow the entries, modes, and parameter descriptions on this page.
+
+To switch an existing stair between 2D and 3D, choose the target representation in Stair Parameters and click the corresponding conversion button. Apply or cancel pending dimension edits first. Use [rsStairRailing](/en/commands/rsStairRailing) when a parametric 3D stair needs separate railings that follow its shape.
+
+Use [Make2D](./rsStairMake2D) or [DupEdge](./rsStairDupEdge) to get linework while retaining the parametric object.

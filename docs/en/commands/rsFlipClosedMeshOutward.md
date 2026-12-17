@@ -13,8 +13,4 @@
 1. Select one or more closed meshes
 2. Flip so that its normals face outwards
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: Only takes effect on closed meshes

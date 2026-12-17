@@ -2,29 +2,25 @@
 
 > Module: Grasshopper Components / Animation
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Read camera information for the current Rhino viewport.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "Animation" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Animation in Grasshopper.
+2. Activate the Rhino viewport you want to read and set Active to True. Connect CameraLocation and CameraTarget to SetCamera to reuse that camera position and target.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Whether to obtain current camera information | Active | Boolean | No | single value |  |
+| Active | Active | Boolean | False |  | Read the current camera settings |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| CameraLocation | Point | Camera Location Point |
-| CameraTarget | Point | Camera target point |
-| CameraPlane | Plane | Camera Plane |
-
-Belongs to GH group: RsTool / Animation
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| CameraLocation | CameraLocation | Point | Camera position |
+| CameraTarget | CameraTarget | Point | Camera target |
+| CameraPlane | CameraPlane | Plane | Camera plane |

@@ -2,28 +2,24 @@
 
 > Module: Grasshopper Components / Animation
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Read the domain of the Graph Mapper component.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "Animation" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Animation in Grasshopper.
+2. Wire a standard Graph Mapper or Rich Graph Mapper directly to GraphMapperOutput. Use X0 and X1 to construct its horizontal domain.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Graph Mapper output data | GraphMapperOutput | numerical value |  | single value |  |
+| GraphMapperOutput | Output | Number |  |  | Connect a standard Graph Mapper or RSTool Rich Graph Mapper output directly. |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| X0 | Numeric value | Graph Mapper domain starting value |
-| X1 | Numeric value | End value of Graph Mapper domain |
-
-Belongs to GH group: RsTool / Animation
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| X0 | X0 | Number | Graph Mapper domain start |
+| X1 | X1 | Number | Graph Mapper domain end |

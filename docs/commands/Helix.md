@@ -2,31 +2,27 @@
 
 > 模块：GH组件 / Curve
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
 **功能**：创建螺旋线或弹簧状曲线。
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「Curve」分组下找到该组件并拖入
-2. 按参数表连接各输入端口（标注「可选」的为可空端口）
-3. 每次画布求解时执行一次，从输出端口读取结果
+1. 在 Grasshopper 中从 RSTool → Curve 分组拖入此组件。
+2. 用 plane 设置螺旋的起点平面和轴向，再设 pitch、turnCount。两端半径相同时得到等径螺旋，改变 radiusEnd 可以收尖或放大。
 
-**参数**：
+## 输入端口
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 绘制平面 | plane | 平面 |  | 单值 |  |
-| 螺距 | pitch | 数值 |  | 单值 |  |
-| 圈数 | turnCount | 数值 |  | 单值 |  |
-| 起始半径 | radiusStart | 数值 |  | 单值 |  |
-| 结尾半径 | radiusEnd | 数值 |  | 单值 |  |
+| plane | plane | 平面 |  |  | 绘制平面 |
+| pitch | pitch | 数值 |  |  | 螺距 |
+| turnCount | turnCount | 数值 |  |  | 圈数 |
+| radiusStart | radiusStart | 数值 |  |  | 起始半径 |
+| radiusEnd | radiusEnd | 数值 |  |  | 结尾半径 |
 
-**备注**：该运算器在 Grasshopper 画布中运行，输入与输出通过组件端口连接；每次画布求解时执行一次。
+## 输出端口
 
-输出参数：
-| 名称 | 类型 | 说明 |
-| --- | --- | --- |
-| HelixCrv | 曲线 | 螺旋线 |
-
-所属 GH 分组：RSTool / Curve
+| 名称 | 简写 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| HelixCrv | HelixCrv | 曲线 | 螺旋线 |

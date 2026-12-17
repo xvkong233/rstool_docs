@@ -2,28 +2,24 @@
 
 > Module: Grasshopper Components / TextureMapping
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Applies a flat texture map to the object.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "TextureMapping" group of the RsTool tag and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → TextureMapping in Grasshopper.
+2. Use Rec to set the mapping plane and bounds. Rotate or resize the rectangle to adjust the texture orientation and coverage, then preview MappedMesh.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| The Mesh object to be assigned a texture | Mesh | grid |  | single value |  |
-| Use flat rectangle for mapping | Rec | Rectangle |  | single value |  |
+| Mesh | Mesh | Mesh |  |  | Mesh to map |
+| Rec | Rec | Rectangle |  |  | Rectangle defining the planar mapping |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| MappedMesh | Mesh | Mesh after assigning plane map axis |
-
-Belongs to GH group: RsTool / TextureMapping
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| MappedMesh | MappedMesh | Mesh | Mesh with planar texture mapping |

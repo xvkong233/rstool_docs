@@ -1,0 +1,140 @@
+[
+  {
+    "slug": "infinite-canvas",
+    "title": { "zh": "无限画布", "en": "Infinite Canvas" },
+    "commands": []
+  },
+  {
+    "slug": "model-library",
+    "title": { "zh": "模型库", "en": "Model Library" },
+    "commands": ["rsModel"],
+    "legacyAnchors": {
+      "zh": ["模型库准备"],
+      "en": ["preparing-the-model-library"]
+    }
+  },
+  {
+    "slug": "material-library",
+    "title": { "zh": "材质库", "en": "Material Library" },
+    "commands": ["rsMaterial"],
+    "legacyHeading": {
+      "zh": "材质库准备",
+      "en": "Preparing the material library"
+    }
+  },
+  {
+    "slug": "profile-director",
+    "title": {
+      "zh": "Profile Director 素材库",
+      "en": "Profile Director Libraries"
+    },
+    "commands": ["rsProfileDirector"],
+    "rhinoGuide": true
+  },
+  {
+    "slug": "terrain-download",
+    "title": { "zh": "地形下载", "en": "Terrain Download" },
+    "commands": ["rsEarth"],
+    "legacyAnchors": {
+      "zh": ["地图与范围", "质量与项目基准", "token、建筑与日志"],
+      "en": [
+        "map-and-selection",
+        "quality-and-project-origin",
+        "token-buildings-and-logs"
+      ]
+    }
+  },
+  {
+    "slug": "image-studio",
+    "title": { "zh": "图像工作室", "en": "Image Studio" },
+    "commands": ["rsImageStudio"],
+    "legacyAnchors": { "zh": ["界面怎么用"], "en": ["using-the-interface"] }
+  },
+  {
+    "slug": "vector-studio",
+    "title": { "zh": "矢量工作室", "en": "Vector Studio" },
+    "commands": ["rsVectorStudio"],
+    "legacyAnchors": { "en": ["rhino-exchange", "editing-and-files"] }
+  },
+  {
+    "slug": "layout-studio",
+    "title": { "zh": "排版工作室（预览）", "en": "Layout Studio (Preview)" },
+    "commands": ["rsLayoutStudio"],
+    "versionDependent": true
+  },
+  {
+    "slug": "whiteboard",
+    "title": { "zh": "白板", "en": "Whiteboard" },
+    "commands": ["rsWhiteboard"],
+    "legacyAnchors": {
+      "zh": [
+        "主工具栏-顶部居中-从左到右",
+        "顶部汉堡菜单-≡-最左上",
+        "底部工具栏-footer-底部中央",
+        "共享画板的设置-纯-smb-零服务器",
+        "素材库",
+        "与-rhino-的双向协作",
+        "崩溃恢复与离线保护",
+        "分镜导出"
+      ],
+      "en": ["drawing-and-files", "shared-whiteboards", "storyboard-export"]
+    }
+  },
+  {
+    "slug": "mind-map",
+    "title": { "zh": "思维导图", "en": "Mind Map" },
+    "commands": ["rsMindMap"]
+  },
+  {
+    "slug": "modeling-companion",
+    "title": { "zh": "建模陪伴", "en": "Modeling Companion" },
+    "commands": ["rsModelingCompanion", "rsModelingCompanionSettings"],
+    "versionDependent": true,
+    "legacyAnchors": {
+      "zh": [
+        "它是什么",
+        "它是什么-1",
+        "三种工作模式",
+        "_1-对话问答-chat",
+        "_2-直接建模-agent",
+        "_3-生成-rhino-python-代码-code",
+        "专注功能-focus",
+        "上下文与增强",
+        "形象与性格"
+      ],
+      "en": [
+        "what-is-it",
+        "what-is-it-1",
+        "three-working-modes",
+        "_1-chat",
+        "_2-direct-modeling-agent",
+        "_3-generate-rhino-python-code-code",
+        "focus-function-focus",
+        "context-and-enhancement",
+        "image-and-personality"
+      ]
+    }
+  },
+  {
+    "slug": "ai-rendering",
+    "title": { "zh": "AI 渲染", "en": "AI Rendering" },
+    "commands": ["rsAiRender"],
+    "versionDependent": true
+  },
+  {
+    "slug": "pdf-tools",
+    "title": { "zh": "PDF 工具", "en": "PDF Tools" },
+    "commands": ["rsPdfTool", "rsPdfTools"],
+    "legacyHeading": { "en": "Operations and settings" }
+  },
+  {
+    "slug": "rhino-quick-view",
+    "title": { "zh": "Rhino快看", "en": "Rhino Quick View" },
+    "commands": []
+  },
+  {
+    "slug": "file-search",
+    "title": { "zh": "文件搜索", "en": "File Search" },
+    "commands": []
+  }
+]

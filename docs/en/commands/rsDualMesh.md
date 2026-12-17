@@ -15,10 +15,6 @@
 1. Select mesh
 2. Generate dual mesh (face center → vertex)
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: No tunable parameters
 
 **Tutorial videos**:

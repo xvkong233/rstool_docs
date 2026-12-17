@@ -17,11 +17,9 @@
 3. Select target layer
 4. The program moves the source layer objects into the target layer and deletes the source layer
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: If the source layer collection contains the target layer, remove the target layer from the source list first
+
+Review the affected items, especially nested blocks and shared instances outside the selection. Scroll or copy a long list before confirming.
 
 **Tutorial videos**:
 

@@ -13,8 +13,4 @@
 1. Run the command to unlock layers throughout the active document.
 2. Read the command-line report, then select or edit objects previously locked by their layers.
 
-**Parameters**:
-
-> No numeric settings or separate settings window are required. Follow the workflow above.
-
 **Notes**: This acts on layers across the whole file, not just visible layers. It clears layer locks, not individual object locks. Parent-layer inheritance is restored. There is no settings window.

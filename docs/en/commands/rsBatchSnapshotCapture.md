@@ -12,16 +12,14 @@
 
 **Workflow**:
 
-1. Run rsBatchSnapshotCapture from the command line
-2. Select Export Folder (WinForms Folder Dialog Box)
-3. Loop through all Snapshots of a document
-4. Restore snapshots one by one and save screenshots as PNG
+1. Save the snapshots to capture, then choose an output folder.
+2. Review the image count, automatic renaming and restoration scope before exporting PNGs.
+3. Completed images remain on disk if interrupted. Check the final count.
 
 **Parameters**:
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
 | Export folder | ExportFolder | folder | None | any local path | Dialog Options: Folder Selector Specify Output Directory for All Snapshot PNGs |
-| Render buffer | RenderDelay | int | 500 | Fixed 500ms | The number of milliseconds to wait before taking a screenshot after each snapshot switch (hard-coded in the source code) |
 
-**Notes**: Use ScriptRunner to restore snapshots synchronously; wait for 500ms buffering for each frame; take the snapshot name as the file name (illegal characters are replaced with underscores); prompt to return when there is no snapshot. The window is a folder selector only, with no adjustable numeric parameters
+**Notes**: A snapshot can change the view and model state. Check the model after completion or interruption because the last restored snapshot may remain active.

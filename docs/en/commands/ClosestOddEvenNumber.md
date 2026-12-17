@@ -2,28 +2,24 @@
 
 > Module: Grasshopper Components / Math
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Find the odd and even numbers that are closest to the target value.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Math" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Math in Grasshopper.
+2. Connect a number or slider to x and read Even and Odd together. For example, x=3 gives Even=2 and Odd=3.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Input value | x | numerical value |  | single value |  |
+| x | x | Number |  |  | Ties: lower even or higher odd |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| Even | Integer | Even |
-| Odd | Integer | Odd |
-
-Belongs to GH group: RsTool / Math
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Even | Even | Integer | Nearest even number |
+| Odd | Odd | Integer | Nearest odd number |

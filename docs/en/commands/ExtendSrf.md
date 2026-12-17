@@ -2,30 +2,26 @@
 
 > Module: Grasshopper Components / Surface
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Extends the surface in the specified direction.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Surface" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Surface in Grasshopper.
+2. Identify the surface’s U or V direction and set ExtendDirection to 0 or 1. To extend only one end, leave the opposite Start or End length at 0.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Surface to be extended | Srf | Surface |  | single value |  |
-| Surface extension direction 0 = U direction 1 = V direction | ExtendDirection | integer | 0 | single value |  |
-| Starting position extension length | Start | numerical value | 0 | single value |  |
-| End position extension length | End | numerical value | 0 | single value |  |
+| Srf | Srf | Surface |  |  | Surface to extend |
+| ExtendDirection | ExtendDirection | Integer | 0 |  | Extension direction · U · V |
+| Start | Start | Number | 0 |  | Extension length at the start |
+| End | End | Number | 0 |  | Extension length at the end |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| ExtendedSrf | Surface | Extended surface |
-
-Belongs to GH group: RsTool / Surface
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| ExtendedSrf | ExtendedSrf | Surface | Extended surface |

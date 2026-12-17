@@ -31,3 +31,5 @@
 | lane width | AisleWidth | double | 6.0 | >0 (min 0.01) | Unit: meter |
 | Radius of entrance and exit | EntranceRadius | double | 4.0 | >0 (min 0.01) | Unit: meter |
 | Green belt width | GreenBeltWidth | double | 1.0 | >=0 | Unit: meter |
+
+**Notes**: Exclusions and entrances can be picked again or removed with their respective Clear controls. If you press Esc or make no valid selection, the panel keeps the previous input and valid preview.

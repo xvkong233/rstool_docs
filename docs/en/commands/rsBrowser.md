@@ -15,11 +15,9 @@
 1. Enter rsBrowser on the command line to switch the display/hide of the built-in browser panel
 2. Close if the panel is open, otherwise open
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: Toggle command: Repeatedly run to switch between show/hide
+
+Focusing the address bar selects the full address. Click again to position the caret. Failed loads keep the address for correction and retry.
 
 **Tutorial videos**:
 

@@ -13,10 +13,6 @@
 1. Run rsWallRemoveHole and select 3D smart walls to restore.
 2. Confirm removing free cuts and inspect the restored walls.
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Output**: 3D smart walls with free Boolean cuts removed.
 
 **Notes**: This does not delete doors or windows. Move or delete their corresponding hosted objects to remove those openings. Also available as Remove openings in the rsWall 3D panel.

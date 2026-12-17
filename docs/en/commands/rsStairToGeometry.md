@@ -15,10 +15,6 @@
 1. Run rsStairToGeometry and select one or more parametric 3D stairs.
 2. Confirm; use Undo to recover parametric objects.
 
-**Parameters**:
-
-> No numeric settings or separate settings window are required. Follow the workflow above.
-
 **Output**: Ordinary stair Brep components.
 
 **Notes**: Retains placement, layers, groups, user properties, and part appearance. Open handrail Breps are not forcibly closed. Ordinary geometry no longer supports stair parameter editing.

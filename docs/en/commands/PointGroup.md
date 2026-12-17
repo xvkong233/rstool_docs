@@ -2,29 +2,25 @@
 
 > Module: Grasshopper Components / Points
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Divide points into groups based on the distance between them.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Points" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Points in Grasshopper.
+2. Connect the list to point and adjust distance to group nearby points. Use the index tree to match grouped points to their original list entries.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Point collection | point | point |  | list |  |
-| range distance | distance | numerical value | 10.0 | single value |  |
+| point | pt | Point list |  |  | Input points |
+| distance | d | Number | 10 |  | Search radius |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| point | point | grouped point set |
-| index | integer | original number |
-
-Belongs to GH group: RsTool / Points
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| point | pt | Point tree | Grouped points |
+| index | i | Integer tree | Original indices |

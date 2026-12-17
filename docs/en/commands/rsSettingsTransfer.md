@@ -11,7 +11,7 @@
 **Workflow**:
 
 1. On the source computer, enter rsSettingsTransfer and choose Export.
-2. Choose whether to include API keys, tokens, and proxy credentials saved by RSTool. The default excludes them. Choose a destination for the .rssettings package.
+2. Press Enter to export without credentials, then choose a destination for the .rssettings file.
 3. Copy the package to the target computer, which must have the same Rhino major version and the required plugins installed. Run rsSettingsTransfer and choose Import.
 4. Select the package, review its source versions, file count, credential status, and external resource count, then confirm. The command first backs up the target computer's settings.
 5. Save your models and close every Rhino window, including other running Rhino 8 or 9 instances. The settings are written after they exit and take effect the next time Rhino starts.
@@ -21,9 +21,8 @@
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
 | Action | Action | command-line option | Selection required | Export / Import | Export on the source computer and import on the target, or use export as a local settings backup. |
-| Include API credentials | IncludeApiCredentials | export confirmation | No | Yes / No / Cancel | No removes API keys, tokens, and proxy credentials from RSTool settings and preserves existing target credentials on import. Yes includes portable plaintext credentials in the package. |
+| Credentials | Credentials | option | WithoutCredentials | WithoutCredentials / IncludePlaintextCredentials / Back | Enter omits API keys, tokens and proxy credentials. Including them stores plaintext in the package. Keep it private. |
 | Package file | PackageFile | file selection | A dated filename is suggested for export | .rssettings | Choose a destination when exporting or an existing package when importing. The confirmation shows the source and a content summary. |
-| Exit current Rhino now | ExitNow | confirmation after staging import | User choice | Yes / No | Yes requests exit from the current Rhino instance; No lets you exit later. All Rhino windows must close before the import is applied. |
 
 **Notes**:
 
@@ -41,6 +40,4 @@ Import replaces the corresponding target settings included in the package. An au
 
 ## API credentials and export messages
 
-Keep the default No for API credentials when transferring interface preferences and other settings. Choose Yes to migrate your API keys, tokens, and proxy credentials too. The package will contain plaintext credentials, so keep it private and do not share it publicly.
-
-Review any export warnings for resources that could not be read or found before using the package.
+Press Enter for a normal export. Choose IncludePlaintextCredentials only to transfer third-party secrets. Keep that package private and check export warnings about missing external files.

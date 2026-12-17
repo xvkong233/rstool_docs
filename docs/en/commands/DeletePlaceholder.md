@@ -2,22 +2,19 @@
 
 > Module: Grasshopper Components / Util
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
-**Function**: Remove placeholder components from Grasshopper documents.
+**Function**: Review and confirm removal of placeholder components from the active Grasshopper document.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "Util" group of the RsTool tag and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Util in Grasshopper.
+2. Click the component button to review the placeholders in the current document. Select which to remove and confirm. Setting Delete to True displays a reminder.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Whether to remove the placeholder operator | Delete | Boolean | Yes | single value |  |
+| Delete | Delete | Boolean | False |  | Scan only. Select and confirm removal from the context menu. |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
-
-Belongs to GH group: RsTool / Util
+This component has no output ports.

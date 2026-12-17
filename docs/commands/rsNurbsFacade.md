@@ -1,4 +1,4 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsNurbsFacade：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/6eb9fb02-4dd4-5f7c-a0e4-a52310b67e97.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/6eb9fb02-4dd4-5f7c-a0e4-a52310b67e97.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsNurbsFacade · 编辑 NURBS 参数表皮
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsNurbsFacade：右键点击 rsTileQuadNurbsBlend 按钮" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/77e30eb1-caa6-5f83-ade1-aa6155d419aa.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/77e30eb1-caa6-5f83-ade1-aa6155d419aa.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsNurbsFacade · 编辑 NURBS 参数表皮
 
 > 模块：铺装表皮
 
@@ -11,6 +11,8 @@
 [查看 2.0 命令变化与对照](/commands/v2)
 
 :::
+
+> 右键点击工具栏中的 [rsTileQuadNurbsBlend](./rsTileQuadNurbsBlend) 按钮可运行本命令；这里显示的是它们共用的按钮图标。
 
 **功能**：继续编辑 NURBS 铺装表皮的单元、渐变与输入，也可局部替换、Bake 或分解。
 
@@ -43,3 +45,7 @@
 Bake 会保留参数表皮，再输出一份普通几何；“分解”或 rsNurbsFacadeExplode 会删除参数表皮，输出完整的 Brep、Mesh 或 SubD 单元，一次 Undo 可以恢复。请使用这里的专用分解入口，Rhino 自带 Explode 不能直接处理这种参数对象。
 
 需要 Make2D、复制边缘或复制边界时，可用属性页“读取几何（保留表皮）”，不用先 Bake；这些入口会读取当前已保存的结果。复制边缘不支持 Mesh 混合输入。当前版 3dm 会保存参数与精确结果；跨文件复制、放进图块、导入插入、旧版保存或交给其他软件前，先 Bake 成普通几何。模型单位改变后仍可显示、Bake 和分解，重新改参前请恢复一致单位。旧版的一次性铺装没有完整配方，需要重新指定输入创建。
+
+需要出图或量尺寸时，运行 [rsNurbsFacadeRead](./rsNurbsFacadeRead)。有未应用的修改时，可以先应用、读取已保存的版本，或返回继续编辑。分解会移除参数对象。
+
+双击库中的样例会在原点创建输入。取消预览仍会保留这些输入，想移除时使用 Rhino Undo。

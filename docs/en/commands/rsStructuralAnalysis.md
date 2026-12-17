@@ -31,3 +31,5 @@
 | Ribbon scheme | ColorScheme | list |  | StructuralColorSchemes | List of color schemes provided by StructuralColorSchemes |
 
 **Notes**: A linear elastic small deformation beam model is used; the results are presented as enlarged geometry and vertex color.
+
+Use Stop to cancel the current solve and keep the inputs for another run. If a source member changed after analysis, recalculate before writing the new result to Rhino.

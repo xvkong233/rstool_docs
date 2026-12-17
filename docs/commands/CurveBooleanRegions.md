@@ -2,25 +2,26 @@
 
 > 模块：GH组件 / Curve
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
 **功能**：根据闭合平面曲线创建布尔区域。
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「Curve」分组下找到该组件并拖入
-2. 按参数表连接各输入端口（标注「可选」的为可空端口）
-3. 每次画布求解时执行一次，从输出端口读取结果
+1. 在 Grasshopper 中从 RSTool → Curve 分组拖入此组件。
+2. 将待计算的闭合曲线一起接到 Curves。Reference Point 定位投影平面的原点，平面方向为世界 XY。开启 Combine 可合并重叠区域。
 
-**参数**：
+## 输入端口
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| Closed planar curves to compute regions from | Curves | 曲线 |  | 列表 |  |
-| Origin of the projection plane | Reference Point | 点 |  | 单值 |  |
-| Combine overlapping regions if true | Combine | 布尔 |  | 单值 |  |
-| Tolerance for region calculation | Tolerance | 数值 | 0.001 | 单值 |  |
+| Curves | C | 曲线列表 |  |  | 用于计算区域的平面闭合曲线 |
+| Reference Point | RefPt | 点 |  |  | 投影平面的原点 |
+| Combine | Combine | 布尔 |  |  | 开启时合并重叠区域 |
+| Tolerance | Tol | 数值 | 0.001 |  | 计算区域时使用的公差 |
 
-**备注**：该运算器在 Grasshopper 画布中运行，输入与输出通过组件端口连接；每次画布求解时执行一次。
+## 输出端口
 
-所属 GH 分组：RSTool / Curve
+| 名称 | 简写 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| Regions | R | 曲线列表 | 由输入曲线生成的区域 |

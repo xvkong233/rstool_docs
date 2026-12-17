@@ -34,6 +34,10 @@ function iconTitle(name, locale) {
     return en
       ? `${name}: right-click the ${buttonCommand(icon)} button`
       : `${name}：右键点击 ${buttonCommand(icon)} 按钮`
+  if (icon.kind === 'menu-shared')
+    return en
+      ? `${name}: menu icon shared with ${buttonCommand(icon)}`
+      : `${name}：与 ${buttonCommand(icon)} 共用菜单图标`
   return en ? `${name}: toolbar icon` : `${name}：工具栏图标`
 }
 
@@ -71,6 +75,12 @@ function commandIconNote(name, locale) {
     return locale === 'en'
       ? `Right-click the [${button}](./${button}) toolbar button to run this command. The two commands share the visible button icon.`
       : `右键点击工具栏中的 [${button}](./${button}) 按钮可运行本命令；这里显示的是它们共用的按钮图标。`
+  }
+  if (icon.kind === 'menu-shared') {
+    const button = buttonCommand(icon)
+    return locale === 'en'
+      ? `Open this command from the RSTool menu or enter its name in Rhino. The menu uses the same icon as [${button}](./${button}).`
+      : `在 RSTool 菜单中打开此命令，或在 Rhino 里输入命令名。菜单中的图标与 [${button}](./${button}) 相同。`
   }
   return ''
 }

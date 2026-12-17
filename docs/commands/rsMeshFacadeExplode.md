@@ -1,8 +1,10 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsMeshFacadeExplode：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0990a32c-00d2-528d-9505-31928da21d44.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0990a32c-00d2-528d-9505-31928da21d44.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsMeshFacadeExplode · 分解网格参数表皮
+# <span class="rstool-command-icon rstool-command-icon--heading rstool-command-icon--missing" title="当前工具栏中无对应图标" aria-hidden="true"></span> rsMeshFacadeExplode · 分解网格参数表皮
 
 > 模块：铺装表皮
 
 [← 返回命令目录](/commands/)
+
+> 当前工具栏中没有此命令的对应图标。横线仅表示暂无图标，不是实际按钮；请通过命令行调用。
 
 **功能**：将 rsMeshFacade 参数对象转为完整普通几何，删除源对象，可一次撤销恢复。
 

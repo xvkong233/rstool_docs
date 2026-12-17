@@ -28,3 +28,5 @@
 | Frame rate | FPS | integer | 120 | 15~240 | Target refresh frame rate |
 | Mobile trigger | MoveTrigger | toggle | Shift | Shift/RightMouse | Hold this key to move with WASD/QE |
 | input lock | InputLock | toggle | false | off/on | Lock input to capture command related keystrokes |
+
+**Notes**: Press Esc in the active viewport to leave. Switching the active viewport stops the session and releases keyboard control.

@@ -25,3 +25,5 @@
 | Export frame rate | ExportFps | integer | 30 | 1 – 120 | NumericStepper integer, incremented by 1 |
 
 **Notes**: Fragments and keyframes are persisted with .3dm UserString; window is non-modal and on top; exported frames use EaseInOut easing; at least 2 keyframes are required to play/generate paths
+
+Recording or updating while paused captures the visible composition. Check the target frame name. Undo the last update before the next edit or closing the panel. Stopping export keeps completed frames.

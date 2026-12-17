@@ -10,10 +10,9 @@
 
 **Workflow**:
 
-1. Run rsBatchViewCapture from the command line
-2. Select Export Folder (WinForms Folder Dialog Box)
-3. Iterate through all named views (Named Views)
-4. Restore views one by one and save screenshots as PNG
+1. Save the named views to capture, then choose an output folder.
+2. Review the image count, automatic renaming and restoration scope before exporting PNGs.
+3. Completed images remain on disk if interrupted. Check the final count.
 
 **Parameters**:
 
@@ -21,4 +20,4 @@
 | --- | --- | --- | --- | --- | --- |
 | Export folder | ExportFolder | folder | None | any local path | Dialog Options: Folder Selector Specify output directory for all named view PNGs |
 
-**Notes**: Prompt and return when there is no named view; the file name is the view name (illegal characters are replaced with underscores). The window is a folder selector only, with no adjustable numeric parameters
+**Notes**: The command tries to restore the original view on exit. Check the view if restoration was incomplete.

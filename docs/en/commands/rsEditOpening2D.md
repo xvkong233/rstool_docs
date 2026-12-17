@@ -27,10 +27,6 @@ The old name is not a callable alias in the reviewed 2.0 source. The historical 
 3. Modify parameters in the option line (door width/window width/opening angle/turning direction/elevator width and depth, etc., change with type)
 4. Press Enter to confirm, preview updates in real time and reopen the wall hole
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: Parameter items change dynamically with the opening type, and the default value is the existing parameter of the opening (non-fixed numerical input)
 
 

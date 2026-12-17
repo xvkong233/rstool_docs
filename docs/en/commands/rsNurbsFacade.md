@@ -1,4 +1,4 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsNurbsFacade: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/6eb9fb02-4dd4-5f7c-a0e4-a52310b67e97.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/6eb9fb02-4dd4-5f7c-a0e4-a52310b67e97.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsNurbsFacade · Edit a Parametric NURBS Facade
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsNurbsFacade: right-click the rsTileQuadNurbsBlend button" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/77e30eb1-caa6-5f83-ade1-aa6155d419aa.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/77e30eb1-caa6-5f83-ade1-aa6155d419aa.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsNurbsFacade · Edit a Parametric NURBS Facade
 
 > Module: Paneling & Facades
 
@@ -11,6 +11,8 @@ Supports persistent editing of parametric objects in their Properties page. Use 
 [View the 2.0 command changes](/en/commands/v2)
 
 :::
+
+> Right-click the [rsTileQuadNurbsBlend](./rsTileQuadNurbsBlend) toolbar button to run this command. The two commands share the visible button icon.
 
 **Function**: Edit saved NURBS facade units, blend settings, and inputs, with local replacement, Bake, and Explode tools.
 
@@ -43,3 +45,7 @@ Supports persistent editing of parametric objects in their Properties page. Use 
 Bake retains the parametric facade and adds ordinary geometry. Explode, including rsNurbsFacadeExplode, removes the facade and outputs complete Brep, Mesh, or SubD units; one Undo restores it. Use the dedicated explode tool because Rhino Explode does not directly support this parametric object.
 
 Use Read Geometry in Properties for Make2D, duplicate edges, and duplicate borders without baking first. These tools read the saved result. Duplicate Edges rejects mixed inputs containing Mesh geometry. Current-version 3dm files store parameters and exact results. Bake before copying to another document, placing the result in a block, importing or inserting it elsewhere, saving to an older version, or exchanging it with other software. After a model-unit change, cached geometry can still be displayed, baked, or exploded; restore matching units before rebuilding. Legacy one-shot tiling has no complete recipe and must be recreated from its inputs.
+
+Use [rsNurbsFacadeRead](./rsNurbsFacadeRead) for drawing or measuring. Apply pending edits first, use the saved version or return to editing. Exploding removes the parametric object.
+
+Double-clicking a library sample creates inputs at the origin. Canceling the preview leaves them in place. Remove them with Rhino Undo.

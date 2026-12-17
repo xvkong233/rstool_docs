@@ -63,3 +63,5 @@ Branches with thickness have smooth junctions. Choose an output for your next st
 **Notes**: New seed changes only the random seed; Reset restores the initial settings. This command creates trunks and branches without leaves. The screenshot uses Broad 3D crown, so its values differ from the initial defaults.
 
 More branch levels and higher mesh density increase geometry. Start with fewer levels to establish the silhouette, then add detail. If dimensions or tips are too small, check height, diameter, and document tolerance as prompted. If smooth geometry fails, use Centerlines to retain the skeleton.
+
+Mesh resolution does not change centerline or SubD tree output. After changing the seed or output type, wait for the new preview before generating.

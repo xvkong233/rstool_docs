@@ -12,8 +12,6 @@
 
 1. 运行 rsDynamicComponentGuide，弹出“动态组件入门指南”窗口（置顶、可缩放、居中于 Rhino 屏幕）。
 
-**参数**：
-
-> 此命令无命令行数值参数，相关设置在窗口中调整。
-
 **备注**：首次使用动态组件必看。快速入门页给出“普通几何一体化 vs 动态组件装配”的选择建议与五步创建流程；公式基础页列出 $参数名 / 节点名.Size.X / IF / CLAMP / MAX 等可用函数，并标明首版不支持 RAND、ANIMATE、LAT/LNG 等 SU 函数；门案例页给出门框+门扇的完整公式示例。
+
+从零练习可用 [创建全部样例](./rsCreateDynamicComponentSamples)。已有 DWG 动态块时，试试 [导入 DWG 动态块](./rsImportDynamicDwg)。

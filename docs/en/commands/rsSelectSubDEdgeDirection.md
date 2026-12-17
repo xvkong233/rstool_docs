@@ -10,12 +10,7 @@
 
 **Workflow**:
 
-1. Select SubD object
-2. Click on a control network edge
-3. Automatically select all edges in the same direction (U or V)
-
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
+1. Preselect one SubD cage edge or pick a starting edge when prompted.
+2. If several edges are selected, indicate the starting edge. Selection follows quads and stops at non-quad faces.
 
 **Notes**: Only takes effect for SubD regions of quad topology.

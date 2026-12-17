@@ -1,4 +1,4 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsMeshFacade: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0990a32c-00d2-528d-9505-31928da21d44.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0990a32c-00d2-528d-9505-31928da21d44.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsMeshFacade · Edit a Parametric Mesh Facade
+# <span class="rstool-command-icon rstool-command-icon--heading rstool-command-icon--missing" title="No icon in the current toolbar" aria-hidden="true"></span> rsMeshFacade · Edit a Parametric Mesh Facade
 
 > Module: Paneling & Facades
 
@@ -11,6 +11,8 @@ Supports persistent editing of parametric objects in their Properties page. Use 
 [View the 2.0 command changes](/en/commands/v2)
 
 :::
+
+> The current toolbar has no icon for this command. The dash is a placeholder, not a toolbar icon; run the command by name.
 
 **Function**: Edit distance-driven or vertex-color-driven mesh facades in Properties, including stored units and color-mesh updates.
 
@@ -45,3 +47,7 @@ Edit Unit A/B extracts the internal prototype. Color-driven facades also provide
 Bake retains the facade and adds ordinary geometry. Explode, including rsMeshFacadeExplode, removes it and outputs complete Mesh/SubD units; one Undo restores it. Use the dedicated explode tool instead of Rhino Explode. Merge Meshes and Group Faces by Index are mutually exclusive Bake options. Unsupported mixed-type grouping retains complete units and reports the limitation.
 
 Read Geometry in Properties provides Make2D, Duplicate All Edges, Duplicate Borders, and other operations without baking or removing parameters. Mesh edges are topology line segments; SubD edges are limit-surface curves. Current-version 3dm files store parameters and exact results. Bake before copying to another document, using the result in a block, importing or inserting it elsewhere, or exchanging it with older versions or other software. Cached results remain available after unit changes; restore matching model units before rebuilding.
+
+Use [rsMeshFacadeRead](./rsMeshFacadeRead) for drawing or measuring. Apply pending edits first, use the saved version or return to editing. Exploding removes the parametric object.
+
+Double-clicking a library sample creates inputs at the origin. Canceling the preview leaves them in place. Remove them with Rhino Undo.

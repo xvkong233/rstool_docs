@@ -2,28 +2,24 @@
 
 > 模块：GH组件 / TextureMapping
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
 **功能**：为对象应用盒式纹理映射。
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「TextureMapping」分组下找到该组件并拖入
-2. 按参数表连接各输入端口（标注「可选」的为可空端口）
-3. 每次画布求解时执行一次，从输出端口读取结果
+1. 在 Grasshopper 中从 RSTool → TextureMapping 分组拖入此组件。
+2. 用 Box 定义三个方向的纹理投影范围，使盒体朝向与模型对齐。后续预览或导出要使用带 UV 的 MappedMesh。
 
-**参数**：
+## 输入端口
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 待赋予贴图的Mesh物件 | Mesh | 网格 |  | 单值 |  |
-| 贴图轴用Box | Box | 盒子 |  | 单值 |  |
+| Mesh | Mesh | 网格 |  |  | 待赋予贴图的Mesh物件 |
+| Box | Box | 盒体 |  |  | 贴图轴用Box |
 
-**备注**：该运算器在 Grasshopper 画布中运行，输入与输出通过组件端口连接；每次画布求解时执行一次。
+## 输出端口
 
-输出参数：
-| 名称 | 类型 | 说明 |
-| --- | --- | --- |
-| MappedMesh | 网格 | 赋予box贴图轴后的mesh |
-
-所属 GH 分组：RSTool / TextureMapping
+| 名称 | 简写 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| MappedMesh | MappedMesh | 网格 | 赋予box贴图轴后的mesh |

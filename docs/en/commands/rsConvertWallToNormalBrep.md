@@ -25,9 +25,5 @@ The old name is not a callable alias in the reviewed 2.0 source. The historical 
 1. Choose Smart Wall Brep
 2. Convert to normal Brep and clear smart wall metadata
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 
 :::

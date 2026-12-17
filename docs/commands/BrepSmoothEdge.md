@@ -2,20 +2,24 @@
 
 > 模块：GH组件 / Curve
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
 **功能**：筛选 Brep 中平滑连接的边。
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「Curve」分组下找到该组件并拖入
-2. 按参数表连接各输入端口（标注「可选」的为可空端口）
-3. 每次画布求解时执行一次，从输出端口读取结果
+1. 在 Grasshopper 中从 RSTool → Curve 分组拖入此组件。
+2. 连接 Brep 后分别预览 SmoothEdge 和 NotSmoothEdge，例如用两种颜色查看圆滑接缝和其余边。平滑判断使用 Rhino 文档的角度公差。
 
-**参数**：
+## 输入端口
 
-> 该运算器无参数输入；每次画布求解时自动执行。
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| Brep | Brep | Brep |  |  | 待筛选顺滑曲面边缘 |
 
-**备注**：该运算器在 Grasshopper 画布中运行，输入与输出通过组件端口连接；每次画布求解时执行一次。
+## 输出端口
 
-所属 GH 分组：RSTool / Curve
+| 名称 | 简写 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| SmoothEdge | SmoothEdge | 曲线列表 | 顺滑曲面边缘 |
+| NotSmoothEdge | NotSmoothEdge | 曲线列表 | 不顺滑曲面边缘 |

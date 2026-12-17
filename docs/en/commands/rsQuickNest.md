@@ -32,3 +32,5 @@
 | Draw board borders | DrawSheet | toggle | true |  |  |
 
 **Notes**: Based on OpenNest (Clipper2); the input needs to be a closed planar curve/plane Brep/Surface/plane Mesh or coplanar group; the output is estimated utilization
+
+Recalculate after changing sheet size or spacing. An outdated preview cannot be committed. Disabling rotation also disables the angle step.

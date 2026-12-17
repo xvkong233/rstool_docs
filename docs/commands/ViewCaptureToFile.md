@@ -2,28 +2,33 @@
 
 > 模块：GH组件 / Util
 
-[← 返回命令目录](/commands/)
+[← 返回 Grasshopper 组件目录](./grasshopper)
 
 **功能**：从 Grasshopper 捕捉当前 Rhino 视口并保存到指定路径。
 
 **使用步骤**：
 
-1. 在 Grasshopper 画布中，从 RSTool 标签的「Util」分组下找到该组件并拖入
-2. 按参数表连接各输入端口（标注「可选」的为可空端口）
-3. 每次画布求解时执行一次，从输出端口读取结果
+1. 在 Grasshopper 中从 RSTool → Util 分组拖入此组件。
+2. 激活 Rhino 中要截取的视口，设置 FilePath、图片格式和尺寸。需要透明背景时使用 PNG 并开启 PngTrans。
+3. 把 On 从 False 切到 True 截图一次；通过 Path 和 Status 确认文件位置和保存结果。
 
-**参数**：
+## 输入端口
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| 端口 | 简写 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 是否截图 | On | 布尔 | 否 | 单值 |  |
-| 截图路径 请将显示面板中的背景改为使用程序设置 | FilePath | 文字 |  | 单值 |  |
-| Rhino 视窗背景颜色 | ViewportBackgroundColor | 颜色 |  | 单值 |  |
-| 文件格式 0 = jpg 1 = png | ImageFormat | 整数 | 0 | 单值 |  |
-| 宽度分辨率 | width | 整数 | 1920 | 单值 |  |
-| 高度分辨率 | height | 整数 | 1080 | 单值 |  |
-| png格式透明背景 | PngTrans | 布尔 | 否 | 单值 |  |
+| On | On | 布尔 | False |  | 从 False 切换到 True 截图一次。重算或重开时不会自动保存。 |
+| FilePath | FilePath | 文本 |  |  | 截图完整路径，可带匹配的扩展名。不会覆盖已有文件。 |
+| ViewportBackgroundColor | ViewportBackgroundColor | 颜色 | RGB(255, 255, 255) |  | Rhino 视窗背景颜色 |
+| ImageFormat | ImageFormat | 整数 | 0 | 0 / 1 | 文件格式 · 0 = jpg · 1 = png |
+| width | width | 整数 | 1920 |  | 宽度分辨率 |
+| height | height | 整数 | 1080 |  | 高度分辨率 |
+| PngTrans | PngTransparent | 布尔 | False |  | png格式透明背景 |
 
-**备注**：该运算器在 Grasshopper 画布中运行，输入与输出通过组件端口连接；每次画布求解时执行一次。
+已有同名文件时，改用新的路径。
 
-所属 GH 分组：RSTool / Util
+## 输出端口
+
+| 名称 | 简写 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| Path | Path | 文本 | 目标路径 |
+| Status | Status | 文本 | 预览、已保存或失败原因 |

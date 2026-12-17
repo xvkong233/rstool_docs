@@ -15,8 +15,6 @@
 3. Select the target layer in the pop-up layer selection dialog box
 4. The program moves the objects involved in the model space and block definitions in the layer into the target layer (curing the layer-by-layer material)
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: Process nested blocks recursively; objects with the layer material checked will be converted to follow the object material and then moved; the target layer is selected using ShowSelectLayerDialog
+
+Review the affected items, especially nested blocks and shared instances outside the selection. Scroll or copy a long list before confirming.

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 import { renderCommandIcon } from '../../scripts/rstool/command_icons.cjs'
 import { isLegacyCommand } from '../../scripts/rstool/command_versions.cjs'
+import clientGuides from '../../scripts/rstool/client-guides.json' with { type: 'json' }
 
 type CmdItem = {
   name: string
@@ -156,37 +157,80 @@ function buildCatItems(group: CatGroup, prefix: string, common: string) {
 
 const zhCommandSidebar = [
   {
-    text: '命令参考',
-    collapsed: false,
+    text: 'Rhino 命令',
+    collapsed: true,
     items: [
-      { text: '安装指南', link: '/commands/installation/' },
-      { text: '2.0 命令变化与对照', link: '/commands/v2' },
+      { text: '安装与连接', link: '/commands/installation/' },
+      { text: '客户端工具', link: '/client/' },
+      { text: '2.0 升级对照', link: '/commands/v2' },
       { text: '总目录', link: '/commands/' },
-      ...zhGroups.map((group) => ({
-        text: group.cat,
-        collapsed: true,
-        items: buildCatItems(group, '/commands/', '（通用）')
-      }))
+      ...zhGroups
+        .filter((group) => group.cat !== 'GH组件')
+        .map((group) => ({
+          text: group.cat,
+          collapsed: true,
+          items: buildCatItems(group, '/commands/', '（通用）')
+        }))
     ]
+  },
+  {
+    text: 'Grasshopper',
+    link: '/commands/grasshopper',
+    collapsed: true,
+    items: buildCatItems(
+      zhGroups.find((group) => group.cat === 'GH组件')!,
+      '/commands/',
+      '通用'
+    )
   }
 ]
 
 const enCommandSidebar = [
   {
-    text: 'Command Reference',
-    collapsed: false,
+    text: 'Rhino Commands',
+    collapsed: true,
     items: [
-      { text: 'Installation', link: '/en/commands/installation/' },
-      { text: '2.0 Command Changes', link: '/en/commands/v2' },
+      { text: 'Install and Connect', link: '/en/commands/installation/' },
+      { text: 'Client Tools', link: '/en/client/' },
+      { text: 'Upgrade to 2.0', link: '/en/commands/v2' },
       { text: 'All Commands', link: '/en/commands/' },
-      ...enGroups.map((group) => ({
-        text: group.cat,
-        collapsed: true,
-        items: buildCatItems(group, '/en/commands/', 'General')
-      }))
+      ...enGroups
+        .filter((group) => group.cat !== english.categories['GH组件'])
+        .map((group) => ({
+          text: group.cat,
+          collapsed: true,
+          items: buildCatItems(group, '/en/commands/', 'General')
+        }))
     ]
+  },
+  {
+    text: 'Grasshopper',
+    link: '/en/commands/grasshopper',
+    collapsed: true,
+    items: buildCatItems(
+      enGroups.find((group) => group.cat === english.categories['GH组件'])!,
+      '/en/commands/',
+      'General'
+    )
   }
 ]
+
+function clientSidebar(locale: 'zh' | 'en') {
+  const en = locale === 'en'
+  const prefix = en ? '/en/' : '/'
+  return [
+    {
+      text: en ? 'Client Tools' : '客户端工具',
+      items: [
+        { text: en ? 'Overview' : '工具总览', link: `${prefix}client/` },
+        ...clientGuides.map((guide) => ({
+          text: guide.title[locale],
+          link: `${prefix}client/${guide.slug}`
+        }))
+      ]
+    }
+  ]
+}
 
 const languageToggle = { component: 'LanguageToggle' }
 
@@ -200,8 +244,8 @@ export default defineConfig({
       label: '简体中文',
       lang: 'zh-CN',
       link: '/',
-      title: 'RsTool 命令文档',
-      description: 'RsTool Rhino 插件命令完全参考手册',
+      title: 'RSTool 2.0 使用手册',
+      description: 'RSTool 客户端、Rhino 命令与 Grasshopper 使用手册',
       markdown: {
         container: {
           infoLabel: '信息',
@@ -214,15 +258,25 @@ export default defineConfig({
       },
       themeConfig: {
         nav: [
-          { text: '命令手册', link: '/commands/' },
-          { text: '更新日志', link: '/changelog' },
-          { text: '贡献指南', link: '/contributing/' },
-          { text: '官网', link: 'https://www.rstoolarchi.com' },
-          { text: '犀流堂', link: 'https://www.rhinostudio.cn' },
+          { text: '安装与连接', link: '/commands/installation/' },
+          { text: '客户端工具', link: '/client/', activeMatch: '^/client/' },
+          { text: 'Rhino 命令', link: '/commands/' },
+          { text: 'Grasshopper', link: '/commands/grasshopper' },
+          {
+            text: '更多',
+            items: [
+              { text: '2.0 升级对照', link: '/commands/v2' },
+              { text: '更新日志', link: '/changelog' },
+              { text: '贡献指南', link: '/contributing/' },
+              { text: '官网', link: 'https://www.rstoolarchi.com' },
+              { text: '犀流堂', link: 'https://www.rhinostudio.cn' }
+            ]
+          },
           ...(englishReady ? [languageToggle] : [])
         ],
         sidebar: {
           '/commands/': zhCommandSidebar,
+          '/client/': clientSidebar('zh'),
           '/contributing/': [
             {
               text: '贡献指南',
@@ -283,20 +337,34 @@ export default defineConfig({
             label: 'English',
             lang: 'en-US',
             link: '/en/',
-            title: 'RsTool Command Documentation',
+            title: 'RSTool 2.0 User Guide',
             description:
-              'Complete command reference for the RsTool Rhino plugin',
+              'Documentation for the RSTool desktop client, Rhino commands, and Grasshopper components',
             themeConfig: {
               nav: [
-                { text: 'Commands', link: '/en/commands/' },
-                { text: 'Changelog', link: '/en/changelog' },
-                { text: 'Contributing', link: '/en/contributing/' },
-                { text: 'Website', link: 'https://www.rstoolarchi.com' },
-                { text: 'Rhino Studio', link: 'https://www.rhinostudio.cn' },
+                { text: 'Setup', link: '/en/commands/installation/' },
+                {
+                  text: 'Client Tools',
+                  link: '/en/client/',
+                  activeMatch: '^/en/client/'
+                },
+                { text: 'Rhino Commands', link: '/en/commands/' },
+                { text: 'Grasshopper', link: '/en/commands/grasshopper' },
+                {
+                  text: 'More',
+                  items: [
+                    { text: 'Upgrade to 2.0', link: '/en/commands/v2' },
+                    { text: 'Changelog', link: '/en/changelog' },
+                    { text: 'Contributing', link: '/en/contributing/' },
+                    { text: 'Website', link: 'https://www.rstoolarchi.com' },
+                    { text: 'Rhino Studio', link: 'https://www.rhinostudio.cn' }
+                  ]
+                },
                 languageToggle
               ],
               sidebar: {
                 '/en/commands/': enCommandSidebar,
+                '/en/client/': clientSidebar('en'),
                 '/en/contributing/': [
                   {
                     text: 'Contributing',

@@ -2,31 +2,27 @@
 
 > Module: Grasshopper Components / Curve
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Offsets a curve on a specified plane.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Curve" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Curve in Grasshopper.
+2. Align plane with the input curve and adjust distance. To form a strip from an open curve, turn on bothside and choose linear or tangent caps.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Curve to be offset | crvs | Curve |  | single value |  |
-| offset plane | plane | Plane | Plane XY | single value |  |
-| offset distance | distance | numerical value | 1 | single value |  |
-| Offset on both sides | bothside | Boolean | No | single value |  |
-| Capping type 0 = None 1 = Linear 2 = Tangency | cap | integer | 0 | single value |  |
+| crvs | crvs | Curve |  |  | Curves to offset |
+| plane | plane | Plane | World XY plane |  | Plane for the offset |
+| distance | distance | Number | 1 |  | Offset distance |
+| bothside | bothside | Boolean | False |  | Offset on both sides |
+| cap | cap | Integer | 0 |  | End cap type · 0 = None · 1 = Linear · 2 = Tangency |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| offsetcrvs | Curve | Offset curve |
-
-Belongs to GH group: RsTool / Curve
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| offsetcrvs | offsetcrvs | Curve list | Offset curve |

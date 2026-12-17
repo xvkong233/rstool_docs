@@ -106,6 +106,8 @@
 
 参数会记忆，长度设置按文档单位分别保存；干扰曲线、图片和定位范围需重新选择或设置。更改文档单位或公差后应关闭并重新运行命令。
 
+取消会保留上一次成功生成时的设置。做到一半想留着下次继续，可以暂存草稿，在同一会话、同一文档且单位未变时重新打开并选择恢复。
+
 **教学视频**：
 
 <iframe class="rstool-video" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1banN6EEto&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy" title="RsTool · rsPerforation 一键排孔功能介绍（B 站）"></iframe>

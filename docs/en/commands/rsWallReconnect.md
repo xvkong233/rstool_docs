@@ -13,10 +13,6 @@
 1. Select smart walls of one dimension to repair.
 2. Enter recalculates connections; inspect the result.
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Output**: Updated smart walls and associated objects.
 
 **Notes**: Legacy rsWall2DReconnect is merged into this entry.

@@ -15,8 +15,4 @@
 1. Command line input rsAssignRandomMaterialToLayers
 2. The program loops through all layers that do not have a material set and randomly assigns a material
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: Only processes layers with RenderMaterialIndex == -1; no interactive parameters, batch command

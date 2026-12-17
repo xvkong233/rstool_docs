@@ -26,4 +26,4 @@
 | 平滑次数 | Smooth passes | integer | 3 | 1–100 |  |
 | 平滑强度 | Smooth strength | double | 0.65 | 0.0–1.0 |  |
 
-**备注**：采用 GetPoint 实时绘制；Ctrl 键切换黑/白笔刷
+**备注**：在视口按 Ctrl 切换黑白，Ctrl+Z 撤回上一笔。Enter 应用，Esc 放弃本轮笔触。

@@ -2,28 +2,24 @@
 
 > Module: Grasshopper Components / Surface
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Split the Brep using curves lying on the surface.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Surface" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Surface in Grasshopper.
+2. Place the cutters on the target Brep before connecting SplitCrvs. Inspect each piece from SplitBreps. Extend a cutter across the boundary if needed.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Brep to split | Brep | polysurface |  | single value |  |
-| Splitting curves | SplitCrvs | Curve |  | list |  |
+| Brep | Brep | Brep |  |  | Brep to split |
+| SplitCrvs | SplitCrvs | Curve list |  |  | Splitting curves |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| SplitBreps | Polysurface | Split Breps |
-
-Belongs to GH group: RsTool / Surface
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| SplitBreps | SplitBreps | Brep list | Split Breps |

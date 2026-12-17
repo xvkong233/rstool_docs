@@ -19,8 +19,4 @@
 2. Select a curve
 3. Automatically create straight lines of equal length along the +X direction starting from its starting point
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: Select only one curve (GetMultiple(1,1)); no adjustable parameters.

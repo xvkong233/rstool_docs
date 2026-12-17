@@ -1,13 +1,14 @@
 {
   "commands": {
     "rsAiRender": {
-      "kind": "toolbar",
-      "source": "RUI/RSTool_CN.rui",
-      "iconGuid": "8fa021d9-e321-4ae1-b218-205fa2451c7d",
-      "macroGuid": "d8212339-9198-431f-80da-cc77279744d9",
-      "buttonGuid": "f1d1c2af-59a2-42be-8082-e4a2a4c48338",
-      "buttonCommand": "rsAiRender",
-      "light": "/command-icons/light/8fa021d9-e321-4ae1-b218-205fa2451c7d.png"
+      "kind": "toolbar-right",
+      "source": "RSTool.rui",
+      "iconGuid": "bb6649d7-2f7b-55c0-af84-b8970dd5693f",
+      "macroGuid": "27c130b6-c53d-58c7-8ebd-cdb3d0cd1148",
+      "buttonGuid": "a86cde78-721d-536f-ac15-c3a8ed3fea0b",
+      "buttonCommand": "rsShadowRender",
+      "light": "/command-icons/light/bb6649d7-2f7b-55c0-af84-b8970dd5693f.png",
+      "dark": "/command-icons/dark/bb6649d7-2f7b-55c0-af84-b8970dd5693f.png"
     },
     "rsAIModeler": {
       "kind": "toolbar",
@@ -134,13 +135,7 @@
       "dark": "/command-icons/dark/59728ab6-858e-5c1a-a201-05a78e73ac5e.png"
     },
     "rsModelingCompanion": {
-      "kind": "toolbar",
-      "source": "RUI/RSTool_CN.rui",
-      "iconGuid": "a904cf0c-89db-51a9-8ecc-8540bec11012",
-      "macroGuid": "73cb55e6-2a62-54af-9c83-b6452b0864e6",
-      "buttonGuid": "5beecc25-f49b-54b0-9b17-f45fe7840e2b",
-      "buttonCommand": "rsModelingCompanion",
-      "light": "/command-icons/light/a904cf0c-89db-51a9-8ecc-8540bec11012.png"
+      "kind": "unavailable"
     },
     "rsModelingCompanionSettings": {
       "kind": "unavailable"
@@ -188,12 +183,12 @@
     "rsAxisLockStatus": {
       "kind": "toolbar",
       "source": "RSTool.rui",
-      "iconGuid": "0990a32c-00d2-528d-9505-31928da21d44",
+      "iconGuid": "e185ad8c-ba67-5a08-9e93-d12ce71862b8",
       "macroGuid": "82e7e64b-56c3-55f7-9735-e433689ee290",
       "buttonGuid": "3d814b12-a776-5d68-b97a-2412db087eb0",
       "buttonCommand": "rsAxisLockStatus",
-      "light": "/command-icons/light/0990a32c-00d2-528d-9505-31928da21d44.png",
-      "dark": "/command-icons/dark/0990a32c-00d2-528d-9505-31928da21d44.png"
+      "light": "/command-icons/light/e185ad8c-ba67-5a08-9e93-d12ce71862b8.png",
+      "dark": "/command-icons/dark/e185ad8c-ba67-5a08-9e93-d12ce71862b8.png"
     },
     "rsKeyCast": {
       "kind": "toolbar",
@@ -554,7 +549,14 @@
       "dark": "/command-icons/dark/64d3e883-2e8d-5ccf-b971-50d16d557954.png"
     },
     "rsWall2D": {
-      "kind": "unavailable"
+      "kind": "menu-shared",
+      "source": "RSTool.rui",
+      "iconGuid": "5bdc5dd8-c655-5558-81ce-4212e1c6f673",
+      "macroGuid": "ffdbf0db-da68-5a60-87c6-aefbfdbc9877",
+      "buttonGuid": "fc5aadcb-cb69-5e9e-8fe1-3495ab1952dc",
+      "buttonCommand": "rsWall",
+      "light": "/command-icons/light/5bdc5dd8-c655-5558-81ce-4212e1c6f673.png",
+      "dark": "/command-icons/dark/5bdc5dd8-c655-5558-81ce-4212e1c6f673.png"
     },
     "rsDeleteWall2D": {
       "kind": "toolbar",
@@ -683,7 +685,14 @@
       "light": "/command-icons/light/0be5eb04-840c-557a-8921-9dc350c217bd.png"
     },
     "rsCurtainWall2D": {
-      "kind": "unavailable"
+      "kind": "menu-shared",
+      "source": "RSTool.rui",
+      "iconGuid": "9e93cb0b-0233-5f2c-a082-f16654cc9fb9",
+      "macroGuid": "3c330f63-2c67-5938-9c77-137bdec843df",
+      "buttonGuid": "bde09d0d-be8d-597e-9fca-d3ff54b6528a",
+      "buttonCommand": "rsCurtain",
+      "light": "/command-icons/light/9e93cb0b-0233-5f2c-a082-f16654cc9fb9.png",
+      "dark": "/command-icons/dark/9e93cb0b-0233-5f2c-a082-f16654cc9fb9.png"
     },
     "rsElevation2D": {
       "kind": "toolbar",
@@ -900,12 +909,12 @@
     "rsRandomOffsetSrf": {
       "kind": "toolbar",
       "source": "RSTool.rui",
-      "iconGuid": "49664d77-bc95-57a2-a800-21d845e4d018",
+      "iconGuid": "a7e47a26-fbc0-5f9b-a4ba-2c0bcf75fefe",
       "macroGuid": "7c888d67-9371-570d-981d-22ca367f53f0",
       "buttonGuid": "152a3689-63c2-5e68-ac8f-7ecca03f49fb",
       "buttonCommand": "rsRandomOffsetSrf",
-      "light": "/command-icons/light/49664d77-bc95-57a2-a800-21d845e4d018.png",
-      "dark": "/command-icons/dark/49664d77-bc95-57a2-a800-21d845e4d018.png"
+      "light": "/command-icons/light/a7e47a26-fbc0-5f9b-a4ba-2c0bcf75fefe.png",
+      "dark": "/command-icons/dark/a7e47a26-fbc0-5f9b-a4ba-2c0bcf75fefe.png"
     },
     "rsMeshWindow": {
       "kind": "toolbar",
@@ -1080,12 +1089,12 @@
     "rsTileQuadNurbsBlend": {
       "kind": "toolbar",
       "source": "RSTool.rui",
-      "iconGuid": "6eb9fb02-4dd4-5f7c-a0e4-a52310b67e97",
+      "iconGuid": "77e30eb1-caa6-5f83-ade1-aa6155d419aa",
       "macroGuid": "3852d13e-cc36-52f0-94f2-6ebf8cf850a7",
       "buttonGuid": "f168a577-fd04-5cc4-a26a-63b6dfe46067",
       "buttonCommand": "rsTileQuadNurbsBlend",
-      "light": "/command-icons/light/6eb9fb02-4dd4-5f7c-a0e4-a52310b67e97.png",
-      "dark": "/command-icons/dark/6eb9fb02-4dd4-5f7c-a0e4-a52310b67e97.png"
+      "light": "/command-icons/light/77e30eb1-caa6-5f83-ade1-aa6155d419aa.png",
+      "dark": "/command-icons/dark/77e30eb1-caa6-5f83-ade1-aa6155d419aa.png"
     },
     "rsTileMeshBlend": {
       "kind": "toolbar",
@@ -2076,12 +2085,12 @@
     "rsToolStart": {
       "kind": "toolbar",
       "source": "RSTool.rui",
-      "iconGuid": "2831bea5-0f16-5a82-a57d-276aa8945f27",
+      "iconGuid": "c3aa972d-0617-5f68-bcc9-850b008038f6",
       "macroGuid": "69ea19d7-977f-5540-a48a-ea704ce83649",
       "buttonGuid": "6626e9af-0d46-5e54-94b5-4ebb727bcdf9",
       "buttonCommand": "rsToolStart",
-      "light": "/command-icons/light/2831bea5-0f16-5a82-a57d-276aa8945f27.png",
-      "dark": "/command-icons/dark/2831bea5-0f16-5a82-a57d-276aa8945f27.png"
+      "light": "/command-icons/light/c3aa972d-0617-5f68-bcc9-850b008038f6.png",
+      "dark": "/command-icons/dark/c3aa972d-0617-5f68-bcc9-850b008038f6.png"
     },
     "rsToolLocation": {
       "kind": "toolbar",
@@ -2252,12 +2261,12 @@
     "rsDynamicComponentInteract": {
       "kind": "toolbar",
       "source": "RSTool.rui",
-      "iconGuid": "f0c2f593-67ca-5335-9876-f6c1576fdf6d",
+      "iconGuid": "44ba278e-5a47-5c5f-95b4-40057158a1c3",
       "macroGuid": "261f9e6e-8be4-501a-823d-d629282ddc1c",
       "buttonGuid": "587c9a37-a892-5e81-a8b7-f55762df5c4f",
       "buttonCommand": "rsDynamicComponentInteract",
-      "light": "/command-icons/light/f0c2f593-67ca-5335-9876-f6c1576fdf6d.png",
-      "dark": "/command-icons/dark/f0c2f593-67ca-5335-9876-f6c1576fdf6d.png"
+      "light": "/command-icons/light/44ba278e-5a47-5c5f-95b4-40057158a1c3.png",
+      "dark": "/command-icons/dark/44ba278e-5a47-5c5f-95b4-40057158a1c3.png"
     },
     "rsDynamicComponentSelfTest": {
       "kind": "unavailable"
@@ -2265,22 +2274,22 @@
     "rsDetachDynamicComponent": {
       "kind": "toolbar",
       "source": "RSTool.rui",
-      "iconGuid": "82eca76b-37d9-5284-bf57-49bcd1155acb",
+      "iconGuid": "dc3d4e39-b0c8-57cc-85d2-585ea4cc952b",
       "macroGuid": "7bd99a59-e7b3-5f9e-8849-8e4546521ef9",
       "buttonGuid": "94a68c35-8b70-514e-a6c2-672e90581b59",
       "buttonCommand": "rsDetachDynamicComponent",
-      "light": "/command-icons/light/82eca76b-37d9-5284-bf57-49bcd1155acb.png",
-      "dark": "/command-icons/dark/82eca76b-37d9-5284-bf57-49bcd1155acb.png"
+      "light": "/command-icons/light/dc3d4e39-b0c8-57cc-85d2-585ea4cc952b.png",
+      "dark": "/command-icons/dark/dc3d4e39-b0c8-57cc-85d2-585ea4cc952b.png"
     },
     "rsPurgeDynamicComponentCache": {
       "kind": "toolbar",
       "source": "RSTool.rui",
-      "iconGuid": "c3d699de-a6c5-511b-a83e-12b3cd3fb454",
+      "iconGuid": "3a39e93d-72d3-5765-acfa-4615002de852",
       "macroGuid": "ca36819e-2319-5544-acfa-59cdf6fb3fb2",
       "buttonGuid": "849cc640-21d7-57ea-8157-300c39e49844",
       "buttonCommand": "rsPurgeDynamicComponentCache",
-      "light": "/command-icons/light/c3d699de-a6c5-511b-a83e-12b3cd3fb454.png",
-      "dark": "/command-icons/dark/c3d699de-a6c5-511b-a83e-12b3cd3fb454.png"
+      "light": "/command-icons/light/3a39e93d-72d3-5765-acfa-4615002de852.png",
+      "dark": "/command-icons/dark/3a39e93d-72d3-5765-acfa-4615002de852.png"
     },
     "Counter": {
       "kind": "grasshopper",
@@ -2732,70 +2741,338 @@
       "kind": "unavailable"
     },
     "rsNurbsFacade": {
-      "kind": "toolbar",
+      "kind": "toolbar-right",
       "source": "RSTool.rui",
-      "iconGuid": "6eb9fb02-4dd4-5f7c-a0e4-a52310b67e97",
+      "iconGuid": "77e30eb1-caa6-5f83-ade1-aa6155d419aa",
       "macroGuid": "4e990730-4e63-56bc-adeb-ea11c6d3b936",
-      "buttonGuid": "b012435c-ee0e-5603-bc46-ddf9017384a1",
-      "buttonCommand": "rsNurbsFacade",
-      "light": "/command-icons/light/6eb9fb02-4dd4-5f7c-a0e4-a52310b67e97.png",
-      "dark": "/command-icons/dark/6eb9fb02-4dd4-5f7c-a0e4-a52310b67e97.png"
+      "buttonGuid": "f168a577-fd04-5cc4-a26a-63b6dfe46067",
+      "buttonCommand": "rsTileQuadNurbsBlend",
+      "light": "/command-icons/light/77e30eb1-caa6-5f83-ade1-aa6155d419aa.png",
+      "dark": "/command-icons/dark/77e30eb1-caa6-5f83-ade1-aa6155d419aa.png"
     },
     "rsMeshFacade": {
-      "kind": "toolbar",
-      "source": "RSTool.rui",
-      "iconGuid": "0990a32c-00d2-528d-9505-31928da21d44",
-      "macroGuid": "c7fcfc6f-5715-5f67-a016-4231b443bf5a",
-      "buttonGuid": "fe85bd6f-7bb6-540d-9a8b-ab84cc213fb5",
-      "buttonCommand": "rsMeshFacade",
-      "light": "/command-icons/light/0990a32c-00d2-528d-9505-31928da21d44.png",
-      "dark": "/command-icons/dark/0990a32c-00d2-528d-9505-31928da21d44.png"
+      "kind": "unavailable"
     },
     "rsNurbsFacadeExplode": {
       "kind": "toolbar",
       "source": "RSTool.rui",
-      "iconGuid": "6eb9fb02-4dd4-5f7c-a0e4-a52310b67e97",
+      "iconGuid": "c9842c80-5d44-5824-86da-1b9f8cd5cbde",
       "macroGuid": "01ad80d1-6960-50c3-a518-a2cc31fee648",
       "buttonGuid": "963decfe-c34a-553e-818c-b398aa40a255",
       "buttonCommand": "rsNurbsFacadeExplode",
-      "light": "/command-icons/light/6eb9fb02-4dd4-5f7c-a0e4-a52310b67e97.png",
-      "dark": "/command-icons/dark/6eb9fb02-4dd4-5f7c-a0e4-a52310b67e97.png"
+      "light": "/command-icons/light/c9842c80-5d44-5824-86da-1b9f8cd5cbde.png",
+      "dark": "/command-icons/dark/c9842c80-5d44-5824-86da-1b9f8cd5cbde.png"
     },
     "rsMeshFacadeExplode": {
-      "kind": "toolbar",
-      "source": "RSTool.rui",
-      "iconGuid": "0990a32c-00d2-528d-9505-31928da21d44",
-      "macroGuid": "45442cf9-e4ae-5848-aaf1-98af458563c9",
-      "buttonGuid": "d60fc264-702f-5f7e-a109-1f67787e9f6b",
-      "buttonCommand": "rsMeshFacadeExplode",
-      "light": "/command-icons/light/0990a32c-00d2-528d-9505-31928da21d44.png",
-      "dark": "/command-icons/dark/0990a32c-00d2-528d-9505-31928da21d44.png"
+      "kind": "unavailable"
     },
     "rsRailingToGeometry": {
-      "kind": "unavailable"
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "4ff940d5-01c9-594e-b034-46b6ef7f2b6f",
+      "macroGuid": "98c03350-75ef-524d-8e4a-262f0b6d560b",
+      "buttonGuid": "de2f4f52-3aef-5d18-98a7-3fcb50b7a977",
+      "buttonCommand": "rsRailingToGeometry",
+      "light": "/command-icons/light/4ff940d5-01c9-594e-b034-46b6ef7f2b6f.png",
+      "dark": "/command-icons/dark/4ff940d5-01c9-594e-b034-46b6ef7f2b6f.png"
     },
     "rsToolCN": {
       "kind": "toolbar",
       "source": "RSTool.rui",
-      "iconGuid": "0990a32c-00d2-528d-9505-31928da21d44",
+      "iconGuid": "a51b1912-de56-59f8-987c-27735d704889",
       "macroGuid": "31a902a2-69cd-55af-a8d2-b10c06649c4e",
       "buttonGuid": "81454763-e8c1-5bff-9574-6812579130c8",
       "buttonCommand": "rsToolCN",
-      "light": "/command-icons/light/0990a32c-00d2-528d-9505-31928da21d44.png",
-      "dark": "/command-icons/dark/0990a32c-00d2-528d-9505-31928da21d44.png"
+      "light": "/command-icons/light/a51b1912-de56-59f8-987c-27735d704889.png",
+      "dark": "/command-icons/dark/a51b1912-de56-59f8-987c-27735d704889.png"
     },
     "rsToolEN": {
-      "kind": "toolbar",
+      "kind": "toolbar-right",
       "source": "RSTool.rui",
-      "iconGuid": "0990a32c-00d2-528d-9505-31928da21d44",
+      "iconGuid": "a51b1912-de56-59f8-987c-27735d704889",
       "macroGuid": "5a870d28-c176-5af4-a456-3cf8960ceac8",
-      "buttonGuid": "0d20f8f9-7eb2-5976-9e44-8727511d9327",
-      "buttonCommand": "rsToolEN",
-      "light": "/command-icons/light/0990a32c-00d2-528d-9505-31928da21d44.png",
-      "dark": "/command-icons/dark/0990a32c-00d2-528d-9505-31928da21d44.png"
+      "buttonGuid": "81454763-e8c1-5bff-9574-6812579130c8",
+      "buttonCommand": "rsToolCN",
+      "light": "/command-icons/light/a51b1912-de56-59f8-987c-27735d704889.png",
+      "dark": "/command-icons/dark/a51b1912-de56-59f8-987c-27735d704889.png"
     },
     "rsPdfTool": {
       "kind": "unavailable"
+    },
+    "rsLayoutStudio": {
+      "kind": "unavailable"
+    },
+    "rsCurveSlope": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "ce14bfc9-9210-55b0-acbd-65dd503f2156",
+      "macroGuid": "da08dcf3-c861-59c4-888a-3a1d54dd8788",
+      "buttonGuid": "8d978d01-91dd-5278-bbc3-ecb1f6381f24",
+      "buttonCommand": "rsCurveSlope",
+      "light": "/command-icons/light/ce14bfc9-9210-55b0-acbd-65dd503f2156.png",
+      "dark": "/command-icons/dark/ce14bfc9-9210-55b0-acbd-65dd503f2156.png"
+    },
+    "rsAutoPlanarSrf": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "3837080f-034d-5a02-b232-be07ba3deeec",
+      "macroGuid": "e8269fd0-0a19-4a1e-a16f-2ad7f2ba06c5",
+      "buttonGuid": "8b3e492c-ee2e-4244-8376-c744f9e7688c",
+      "buttonCommand": "rsAutoPlanarSrf",
+      "light": "/command-icons/light/3837080f-034d-5a02-b232-be07ba3deeec.png",
+      "dark": "/command-icons/dark/3837080f-034d-5a02-b232-be07ba3deeec.png"
+    },
+    "rsSurfaceGap": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "d5947d96-72ae-49a5-b431-917c19b3b84b",
+      "macroGuid": "4f1d5bc0-ccc4-46fc-a3f7-30757b575d74",
+      "buttonGuid": "b5681dca-b036-4dbc-9f16-afd0b85993d3",
+      "buttonCommand": "rsSurfaceGap",
+      "light": "/command-icons/light/d5947d96-72ae-49a5-b431-917c19b3b84b.png",
+      "dark": "/command-icons/dark/d5947d96-72ae-49a5-b431-917c19b3b84b.png"
+    },
+    "rsWipeout": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "b1194c76-750b-50f9-a1d1-02b9ea05adb2",
+      "macroGuid": "bd1bf89a-f3e1-51b4-bb84-f5a2142d2d76",
+      "buttonGuid": "45f5b0c8-5904-5894-bc04-8b0f596633bb",
+      "buttonCommand": "rsWipeout",
+      "light": "/command-icons/light/b1194c76-750b-50f9-a1d1-02b9ea05adb2.png",
+      "dark": "/command-icons/dark/b1194c76-750b-50f9-a1d1-02b9ea05adb2.png"
+    },
+    "rsCadXref": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "2341f7f2-6ce6-53d8-8a54-0ca897c13752",
+      "macroGuid": "f4994621-6021-55e7-b6d0-5660e7eca5b7",
+      "buttonGuid": "906bdc6d-ef1e-5bd8-bd22-2a89e4c3c0d5",
+      "buttonCommand": "rsCadXref",
+      "light": "/command-icons/light/2341f7f2-6ce6-53d8-8a54-0ca897c13752.png",
+      "dark": "/command-icons/dark/2341f7f2-6ce6-53d8-8a54-0ca897c13752.png"
+    },
+    "rs2DocumentSummary": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "460013ae-90da-5410-ba9c-938fc9bb373f",
+      "macroGuid": "9060b7fe-bf6d-5f6d-9629-0c07a5d93122",
+      "buttonGuid": "be98c026-94ca-5351-9b2e-f948b2604cc3",
+      "buttonCommand": "rs2DocumentSummary",
+      "light": "/command-icons/light/460013ae-90da-5410-ba9c-938fc9bb373f.png",
+      "dark": "/command-icons/dark/460013ae-90da-5410-ba9c-938fc9bb373f.png"
+    },
+    "rs2Connect": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "8de6e92c-60b5-5dfb-9132-ea379ebb26b4",
+      "macroGuid": "b1177a31-85a3-58c5-9613-75a064e3fb64",
+      "buttonGuid": "fd4eae37-a0c0-5a7c-b2d7-02a18e83f552",
+      "buttonCommand": "rs2Connect",
+      "light": "/command-icons/light/8de6e92c-60b5-5dfb-9132-ea379ebb26b4.png",
+      "dark": "/command-icons/dark/8de6e92c-60b5-5dfb-9132-ea379ebb26b4.png"
+    },
+    "rs2Status": {
+      "kind": "toolbar-right",
+      "source": "RSTool.rui",
+      "iconGuid": "8de6e92c-60b5-5dfb-9132-ea379ebb26b4",
+      "macroGuid": "2647e028-da27-5e7e-b00b-332280ee31d2",
+      "buttonGuid": "fd4eae37-a0c0-5a7c-b2d7-02a18e83f552",
+      "buttonCommand": "rs2Connect",
+      "light": "/command-icons/light/8de6e92c-60b5-5dfb-9132-ea379ebb26b4.png",
+      "dark": "/command-icons/dark/8de6e92c-60b5-5dfb-9132-ea379ebb26b4.png"
+    },
+    "rsSendToMax": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "162239f8-71de-5f75-be57-c7614b24bd68",
+      "macroGuid": "ad330cb2-79e5-5635-bf62-f09c1351a9e2",
+      "buttonGuid": "c20fee02-7aae-585a-8cac-6f0caf2a2c74",
+      "buttonCommand": "rsSendToMax",
+      "light": "/command-icons/light/162239f8-71de-5f75-be57-c7614b24bd68.png",
+      "dark": "/command-icons/dark/162239f8-71de-5f75-be57-c7614b24bd68.png"
+    },
+    "rsImportDynamicDwg": {
+      "kind": "unavailable"
+    },
+    "rsCreateDynamicComponentSamples": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "e36888f9-ea67-52c9-b26e-e2ffd532e781",
+      "macroGuid": "5610e65a-5ef8-58ba-8b75-6b5c57a2f42d",
+      "buttonGuid": "9154fa83-63bf-5312-9b37-8b535384be8e",
+      "buttonCommand": "rsCreateDynamicComponentSamples",
+      "light": "/command-icons/light/e36888f9-ea67-52c9-b26e-e2ffd532e781.png",
+      "dark": "/command-icons/dark/e36888f9-ea67-52c9-b26e-e2ffd532e781.png"
+    },
+    "rsStairMake2D": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "af4c5c1e-7f18-55d3-9069-a620b9b99b59",
+      "macroGuid": "f8e2d425-257e-5b91-a9ff-d9969beaae65",
+      "buttonGuid": "6a9102dd-8156-5ba3-9ade-3368a5469167",
+      "buttonCommand": "rsStairMake2D",
+      "light": "/command-icons/light/af4c5c1e-7f18-55d3-9069-a620b9b99b59.png",
+      "dark": "/command-icons/dark/af4c5c1e-7f18-55d3-9069-a620b9b99b59.png"
+    },
+    "rsStairDupEdge": {
+      "kind": "unavailable"
+    },
+    "rsNurbsFacadeMake2D": {
+      "kind": "unavailable"
+    },
+    "rsNurbsFacadeDupEdge": {
+      "kind": "unavailable"
+    },
+    "rsNurbsFacadeRead": {
+      "kind": "unavailable"
+    },
+    "rsNurbsFacadeDupBorder": {
+      "kind": "unavailable"
+    },
+    "rsMeshFacadeMake2D": {
+      "kind": "unavailable"
+    },
+    "rsMeshFacadeDupEdge": {
+      "kind": "unavailable"
+    },
+    "rsMeshFacadeRead": {
+      "kind": "unavailable"
+    },
+    "rsMeshFacadeDupBorder": {
+      "kind": "unavailable"
+    },
+    "rsColumn": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "23105178-03fc-477b-b451-b717c955d025",
+      "macroGuid": "6b37025a-ffc0-4530-8c13-fa3803517fca",
+      "buttonGuid": "7f0f6a8c-e5ed-4124-af04-7586b5e1395d",
+      "buttonCommand": "rsColumn",
+      "light": "/command-icons/light/23105178-03fc-477b-b451-b717c955d025.png",
+      "dark": "/command-icons/dark/23105178-03fc-477b-b451-b717c955d025.png"
+    },
+    "rsColumnMake2D": {
+      "kind": "unavailable"
+    },
+    "rsColumnDupEdge": {
+      "kind": "unavailable"
+    },
+    "rsColumnToGeometry": {
+      "kind": "unavailable"
+    },
+    "rsSlabToGeometry": {
+      "kind": "unavailable"
+    },
+    "rsWall2DProperties": {
+      "kind": "toolbar-right",
+      "source": "RSTool.rui",
+      "iconGuid": "5bdc5dd8-c655-5558-81ce-4212e1c6f673",
+      "macroGuid": "6fab2ea6-d89f-5119-ae66-561403bb6143",
+      "buttonGuid": "fc5aadcb-cb69-5e9e-8fe1-3495ab1952dc",
+      "buttonCommand": "rsWall",
+      "light": "/command-icons/light/5bdc5dd8-c655-5558-81ce-4212e1c6f673.png",
+      "dark": "/command-icons/dark/5bdc5dd8-c655-5558-81ce-4212e1c6f673.png"
+    },
+    "rsWallAttach": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "e21649df-5d5d-5e77-a74a-69e4012b171d",
+      "macroGuid": "f6378575-5b87-55c9-81eb-4797401ee450",
+      "buttonGuid": "b53a07a4-2ec9-51be-93ec-d881423054e2",
+      "buttonCommand": "rsWallAttach",
+      "light": "/command-icons/light/e21649df-5d5d-5e77-a74a-69e4012b171d.png",
+      "dark": "/command-icons/dark/e21649df-5d5d-5e77-a74a-69e4012b171d.png"
+    },
+    "rsWallDetach": {
+      "kind": "toolbar-right",
+      "source": "RSTool.rui",
+      "iconGuid": "e21649df-5d5d-5e77-a74a-69e4012b171d",
+      "macroGuid": "765e62f5-394e-56d1-a47b-8ff270c64736",
+      "buttonGuid": "b53a07a4-2ec9-51be-93ec-d881423054e2",
+      "buttonCommand": "rsWallAttach",
+      "light": "/command-icons/light/e21649df-5d5d-5e77-a74a-69e4012b171d.png",
+      "dark": "/command-icons/dark/e21649df-5d5d-5e77-a74a-69e4012b171d.png"
+    },
+    "rsEditProfile": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "40c2e794-3e17-59b4-9adb-f66c27dff672",
+      "macroGuid": "9cb3d7aa-467c-555a-ba3a-7250f5313dd0",
+      "buttonGuid": "1ba00d60-ff2e-5951-bd29-b2878a82e794",
+      "buttonCommand": "rsEditProfile",
+      "light": "/command-icons/light/40c2e794-3e17-59b4-9adb-f66c27dff672.png",
+      "dark": "/command-icons/dark/40c2e794-3e17-59b4-9adb-f66c27dff672.png"
+    },
+    "rsStairRailing": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "83bc5c14-49cd-50a3-9016-10832cd75405",
+      "macroGuid": "88bbcee9-4956-51a1-b754-773d7b047cd0",
+      "buttonGuid": "099c9041-1f80-5cf8-957c-de76414205a1",
+      "buttonCommand": "rsStairRailing",
+      "light": "/command-icons/light/83bc5c14-49cd-50a3-9016-10832cd75405.png",
+      "dark": "/command-icons/dark/83bc5c14-49cd-50a3-9016-10832cd75405.png"
+    },
+    "rsRailingConnect": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "d9361d6a-f799-5a7f-9e04-bcd9b6218e34",
+      "macroGuid": "05e48c60-230e-53e0-903f-1cfb7782e112",
+      "buttonGuid": "d2dabf45-82d1-5259-b2e8-c3fdaa9bd262",
+      "buttonCommand": "rsRailingConnect",
+      "light": "/command-icons/light/d9361d6a-f799-5a7f-9e04-bcd9b6218e34.png",
+      "dark": "/command-icons/dark/d9361d6a-f799-5a7f-9e04-bcd9b6218e34.png"
+    },
+    "rsTerrainRoad": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "c794c05e-9ac3-500c-8967-0ab98d0f4612",
+      "macroGuid": "dab43c05-4e43-52be-812e-ee5ae906b7bb",
+      "buttonGuid": "916b11f3-45a5-510b-bd46-efeb3f0d4f26",
+      "buttonCommand": "rsTerrainRoad",
+      "light": "/command-icons/light/c794c05e-9ac3-500c-8967-0ab98d0f4612.png",
+      "dark": "/command-icons/dark/c794c05e-9ac3-500c-8967-0ab98d0f4612.png"
+    },
+    "rsTerrainBalance": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "77da3c1d-4854-5235-85d9-2bc25e5997a6",
+      "macroGuid": "78956650-964a-56cf-b8e5-be760da5c284",
+      "buttonGuid": "49a3737e-c9f8-5d4b-8fe8-b68aa0c63343",
+      "buttonCommand": "rsTerrainBalance",
+      "light": "/command-icons/light/77da3c1d-4854-5235-85d9-2bc25e5997a6.png",
+      "dark": "/command-icons/dark/77da3c1d-4854-5235-85d9-2bc25e5997a6.png"
+    },
+    "rsIndoorWindAnalysis": {
+      "kind": "toolbar",
+      "source": "RSTool.rui",
+      "iconGuid": "526bbfd0-c510-52e0-a704-467a4fb097a3",
+      "macroGuid": "a8ff9ef3-61b3-54b0-af5c-31c33da77752",
+      "buttonGuid": "0541c204-102b-594d-8c33-5921e4d1b2ce",
+      "buttonCommand": "rsIndoorWindAnalysis",
+      "light": "/command-icons/light/526bbfd0-c510-52e0-a704-467a4fb097a3.png",
+      "dark": "/command-icons/dark/526bbfd0-c510-52e0-a704-467a4fb097a3.png"
+    },
+    "Loop End": {
+      "kind": "grasshopper",
+      "light": "/command-icons/gh/LoopEnd_24.png"
+    },
+    "Loop History": {
+      "kind": "grasshopper",
+      "light": "/command-icons/gh/LoopHistory_24.png"
+    },
+    "Loop Start": {
+      "kind": "grasshopper",
+      "light": "/command-icons/gh/LoopStart_24.png"
+    },
+    "Tween SubD": {
+      "kind": "grasshopper",
+      "light": "/command-icons/gh/TweenSubD_24.png"
+    },
+    "ABC Timeline": {
+      "kind": "grasshopper",
+      "light": "/command-icons/gh/AbcTimeline_24.png"
     }
   }
 }

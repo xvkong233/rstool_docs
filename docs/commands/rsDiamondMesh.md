@@ -19,8 +19,4 @@
 1. 选择网格
 2. 生成 Diamond（Ambo）菱形拓扑网格
 
-**参数**：
-
-> 此命令无命令行数值参数，相关设置在窗口中调整。
-
 **备注**：无可调参数。rsDiamondMesh 生成的网格一般不够舒展均匀，一般需要再配合 [rsMeshRelax](/commands/rsMeshRelax) 进行二次处理。

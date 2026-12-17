@@ -2,7 +2,7 @@
 
 > Module: Grasshopper Components / Mesh
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Bake triangle/quad mesh vertex colors to a PNG and output an independent mesh with matching UVs. Use it to transfer colors from analysis or gradient meshes into material-rendering and model-export workflows.
 
@@ -15,16 +15,14 @@
 5. Check Saved (S) and Message (I). Only Saved=True confirms that this solve wrote the PNG; a File Path output alone does not confirm success.
 6. Bake or export the output Mesh and assign the PNG as its base-color or diffuse texture using the existing mesh UVs. Do not substitute the input mesh or apply new box or planar mapping.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Vertex-colored mesh | Mesh (M) | mesh | Required | Item; valid triangle/quad mesh with 1–1000000 faces | The vertex-color count must equal the vertex count. The input is unchanged; the output is an independent copy. |
-| PNG file path | File Path (P) | text | Empty | Item; .png path | A missing extension is completed with .png; other extensions are rejected. Relative paths use the saved GH document directory. The destination folder must exist. Empty is allowed with Save=False; a supplied path is validated even when saving is disabled. |
-| Save texture | Save (S) | boolean | False | Item; False / True | False outputs a UV mesh without writing a PNG. True attempts to save on every solve. Use a Button rather than leaving it True. |
-| Allow overwrite | Overwrite (O) | boolean | False | Item; False / True | Enable to replace an existing PNG. When disabled, an existing file is preserved and the save attempt reports failure. |
-
-**Notes**:
+| Mesh | M | mesh | Required | Item; valid triangle/quad mesh with 1–1000000 faces | The vertex-color count must equal the vertex count. The input is unchanged; the output is an independent copy. |
+| File Path | P | text | Empty | Item; .png path | A missing extension is completed with .png; other extensions are rejected. Relative paths use the saved GH document directory. The destination folder must exist. Empty is allowed with Save=False; a supplied path is validated even when saving is disabled. |
+| Save | S | boolean | False | Item; False / True | False outputs a UV mesh without writing a PNG. True attempts to save on every solve. Use a Button rather than leaving it True. |
+| Overwrite | O | boolean | False | Item; False / True | Enable to replace an existing PNG. When disabled, an existing file is preserved and the save attempt reports failure. |
 
 ## Output ports
 

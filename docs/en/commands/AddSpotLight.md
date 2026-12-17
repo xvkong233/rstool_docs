@@ -2,25 +2,27 @@
 
 > Module: Grasshopper Components / Light
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Batch add spotlights to Rhino documents based on input position and orientation.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Light" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Light in Grasshopper.
+2. Connect LocationPt, TargetPt, and a positive LightRadius. Each list can contain one value or one value per light.
+3. Keep Run false to check Preview, then switch it from False to True to create a batch of lights in the active Rhino document.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Whether to generate spotlight | Run | Boolean |  | single value |  |
-| spotlight position point | LocationPt | point |  | list |  |
-| spotlight target point | TargetPt | point |  | list |  |
-| spotlight radius | LightRadius | numerical value |  | list |  |
+| Run | Run | Boolean | False |  | Switch from False to True to create lights once in the active document. |
+| LocationPt | LocationPt | Point list |  |  | One location or one per light |
+| TargetPt | TargetPt | Point list |  |  | One target or one per light |
+| LightRadius | LightRadius | Number list |  |  | One positive radius or one per light |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Belongs to GH group: RsTool / Light
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Preview | P | Line list | Lines from each light to its target |

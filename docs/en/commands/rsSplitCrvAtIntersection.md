@@ -14,8 +14,4 @@
 2. Select the curve to be divided (multiple selections possible)
 3. Automatically divide and replace the original curve at the intersection of two curves
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: There are no adjustable parameters; use CurveCurve to find intersection, and use the endpoints of overlapping segments as tangent points; delete the original curve only after success.

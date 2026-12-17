@@ -16,10 +16,6 @@
 2. Select closed solid cutters that intersect them.
 3. Confirm; cutters are retained.
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Output**: 3D smart walls with free openings.
 
 **Notes**: Also available as Boolean opening in the rsWall 3D panel. Use rsWallRemoveHole to restore free cuts. Hosted door, window, and elevator openings remain controlled by their objects.

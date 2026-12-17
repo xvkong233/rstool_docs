@@ -28,10 +28,6 @@ The old name is not a callable alias in the reviewed 2.0 source. The historical 
 2. Create and display the rsModelDialogOld (WinForms) window
 3. Select the model in the legacy library browser and insert
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: Legacy command, WinForms implementation; as fallback to rsModel
 
 

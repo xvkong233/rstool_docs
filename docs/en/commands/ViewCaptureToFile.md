@@ -2,28 +2,33 @@
 
 > Module: Grasshopper Components / Util
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Captures the current Rhino viewport from Grasshopper and saves it to a specified path.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "Util" group of the RsTool tag and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Util in Grasshopper.
+2. Activate the Rhino viewport to capture, then set FilePath, format, and dimensions. For a transparent background, choose PNG and enable PngTrans.
+3. Switch On from False to True to capture once. Check Path and Status for the destination and result.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Whether to take a screenshot | On | Boolean | No | single value |  |
-| Screenshot path Please change the background in the display panel to use program settings | FilePath | text |  | single value |  |
-| Rhino window background color | ViewportBackgroundColor | Color |  | single value |  |
-| File format 0 = jpg 1 = png | ImageFormat | integer | 0 | single value |  |
-| width resolution | width | integer | 1920 | single value |  |
-| height resolution | height | integer | 1080 | single value |  |
-| png format transparent background | PngTrans | Boolean | No | single value |  |
+| On | On | Boolean | False |  | Switch from False to True to capture once. |
+| FilePath | FilePath | Text |  |  | Full path. Match the image format. No overwrite. |
+| ViewportBackgroundColor | ViewportBackgroundColor | Color | RGB(255, 255, 255) |  | Viewport background color |
+| ImageFormat | ImageFormat | Integer | 0 | 0 / 1 | Output format · 0 = jpg · 1 = png |
+| width | width | Integer | 1920 |  | Image width in pixels |
+| height | height | Integer | 1080 |  | Image height in pixels |
+| PngTrans | PngTransparent | Boolean | False |  | Use a transparent PNG background |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+Use a new path if a file already exists at the destination.
 
-Belongs to GH group: RsTool / Util
+## Output ports
+
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Path | Path | Text | Destination path |
+| Status | Status | Text | Preview, save status or reason for failure |

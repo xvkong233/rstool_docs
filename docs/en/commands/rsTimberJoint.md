@@ -50,6 +50,8 @@ Results are ordinary geometry, not joints that can be reopened for parametric ed
 
 This is a connection-modeling tool, not a structural analysis, fabrication drawing, or bill-of-materials tool. BSA, Lock-T, UV-T, and other types are parametric construction representations rather than exact manufacturer replicas. Defaults and assembly clearances do not replace project-specific structural design and fabrication approval.
 
+The open panel remembers a draft for each joint type. Switch back to resume it. On first switching to a similar type, selections for matching roles can carry over. If a source has moved, changed or been deleted, follow the panel prompt to select it again.
+
 **Parameters**:
 
 ### Shared panel controls

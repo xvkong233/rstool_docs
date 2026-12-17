@@ -2,28 +2,24 @@
 
 > Module: Grasshopper Components / TextureMapping
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Applies a box texture map to the object.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "TextureMapping" group of the RsTool tag and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → TextureMapping in Grasshopper.
+2. Use Box to define the mapping directions and bounds. Align it to the model and use MappedMesh, with its new UVs, for preview or export.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| The Mesh object to be assigned a texture | Mesh | grid |  | single value |  |
-| Use Box for mapping axis | Box | box |  | single value |  |
+| Mesh | Mesh | Mesh |  |  | Mesh to map |
+| Box | Box | Box |  |  | Box defining the texture mapping |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| MappedMesh | Mesh | Mesh after assigning box map axis |
-
-Belongs to GH group: RsTool / TextureMapping
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| MappedMesh | MappedMesh | Mesh | Mesh with box mapping |

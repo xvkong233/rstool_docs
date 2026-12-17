@@ -28,10 +28,6 @@ The old name is not a callable alias in the reviewed 2.0 source. The historical 
 2. Select at least two 2D walls (curve/fill, multiple selections available)
 3. Automatically break and rejoin walls at intersections/endpoints (including door and window aware joints)
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: At least two walls need to be selected; no numerical parameters
 
 

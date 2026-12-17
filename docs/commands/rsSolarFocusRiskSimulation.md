@@ -28,6 +28,8 @@
 
 **备注**：依赖文档 Sun 与日期；逐时刻追踪镜面反射累积结果。
 
+结果默认写为新的着色网格，保留源几何。若本次要替换源对象，先明确选择替换，并在生成前核对界面显示的对象范围。
+
 **教学视频**：
 
 <iframe class="rstool-video" src="https://player.bilibili.com/player.html?isOutside=true&aid=116673625529139&bvid=BV1FwVd64Err&cid=38766511757&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy" title="RsTool · 泛光聚光分析（Solar Focus Risk Simulation）演示教学（B 站）"></iframe>

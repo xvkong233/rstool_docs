@@ -38,6 +38,8 @@
 
 **备注**：支持多块布料相互碰撞；启动模拟后自动隐藏原始网格。
 
+已选锚点在外部发生变化会暂停模拟。请重新选择锚点或点「移除失效点」，再继续。
+
 **教学视频**：
 
 <iframe class="rstool-video" src="https://player.bilibili.com/player.html?isOutside=true&aid=116749827577150&bvid=BV16HJN6wEJt&cid=39121259158&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy" title="RsTool · 布料风动分析（Cloth Fluttering）演示教学（B 站）"></iframe>

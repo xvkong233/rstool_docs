@@ -6,8 +6,8 @@
 
 **Function**: Use a modeless panel to calculate 2D concept or 3D wind fields, preview speed colors, a legend and animated trails, and query sample values. Bake the colored mesh, legend and static direction lines to Rhino when ready.
 
-![Updated wind-analysis panel with a horizontal speed slice and white animated trails around buildings](../../assets/rsWindAnalysis/wind-analysis-panel-20260920.png)
-*Updated panel and building wind-field preview. Nonlinear low-speed colors and display smoothing are enabled; trails indicate direction only. This example reached its 1200-step cap without convergence and has not been baked; it is a design preview.*
+![An earlier wind analysis panel and horizontal speed slice around buildings](../../assets/rsWindAnalysis/wind-analysis-panel-20260920.png)
+*Earlier interface. The palette highlights low-speed areas and white trails indicate direction. This preview reached its 1,200-step limit before convergence.*
 
 > Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
 
@@ -19,7 +19,7 @@
 2. Use Select / Update Buildings for meshes, Breps, extrusions, SubDs or blocks. Exclude the boundary and previous result planes. Geometry is snapshotted; reselect after editing.
 3. Use Select / Update Boundary to select a closed rectangle; its elevation initializes the analysis height. Use a horizontal rectangle for 2D and check the extent and grid preview.
 4. Set the direction wind travels toward using the compass or angle, then set inlet speed, analysis height and a quick preset. Use Expert to adjust grids and iteration budgets.
-5. Click Calculate / Recalculate. Parameters remain editable during a run, but changes apply to the next calculation. Cancel requests termination.
+5. Click Calculate / Recalculate. Colors, legend and trails can be adjusted during a run. Use Stop and edit to stop the calculation before changing geometry, weather or solver inputs.
 6. Inspect the speed colors, legend and status. Use Query Speed to read the nearest sample; enable animated trails, display smoothing or grid diagnostics as needed.
 7. Click Bake / Write to Document to add the colored mesh, legend and static direction lines with Undo support. Diagnostic views cannot be baked, and each result can be baked only once.
 
@@ -93,7 +93,7 @@ These controls present and inspect results from either mode. Colors, display smo
 
 - Top: select or update buildings and the analysis boundary; the status line reports the current selection.
 - Scrollable center: common settings first, mode-specific Concept2D or EngineeringCFD settings next, then shared display and diagnostic controls.
-- Fixed bottom: Calculate, Cancel, Bake, progress, elapsed time and the result summary. Results remain temporary previews until baked; closing the panel clears temporary previews.
+- Fixed bottom: Calculate, Stop and edit, Bake, progress, elapsed time and the result summary. Results remain temporary previews until baked; closing the panel clears temporary previews.
 - Inspect 3D Solid Occupancy (No Solve): builds solver voxels and compares them with geometry sections without solving the flow or writing objects.
 - Restore Automatic Grid Recommendations: exits manual grid sizing for the active mode without changing its iteration budget.
 - Query Speed: reports the nearest sample's speed and horizontal components, not an on-site measurement. During calculation it reads a sampled snapshot.
@@ -105,6 +105,8 @@ These controls present and inspect results from either mode. Colors, display smo
 - Animated trails indicate horizontal flow direction only. Do not infer speed from their playback rate. 2D uses the latest field; 3D plays only after completion, and tilted slices are unsupported.
 - The screenshot reports that the step cap was reached without convergence, so it is a design preview. Open-section, thin-wall or missed-geometry warnings require checking model closure, grids and diagnostics before recalculating.
 - Concept2D cannot simulate flow over rooftops. EngineeringCFD also requires empty-tunnel, grid and domain-sensitivity validation. Previews, visual enhancement and unconverged results are not engineering verification or reliable quantitative assessments.
+
+Changing colors, speed ratio or the legend cap restyles the current field. Bake uses the current display settings. Recalculate after changing solver inputs. For room ventilation, opening flow and air changes, use [rsIndoorWindAnalysis](/en/commands/rsIndoorWindAnalysis).
 
 **Tutorial videos**:
 

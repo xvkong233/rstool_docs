@@ -19,8 +19,4 @@
 2. Automatic calculation of support points and surface normals
 3. Rotate the object flat to this face
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Notes**: Reference objects, reference objects, and geometry within block definitions cannot be flattened.

@@ -2,36 +2,32 @@
 
 > Module: Grasshopper Components / Display
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Create a Rhino material with basic color and map settings.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Display" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Display in Grasshopper.
+2. Start with DiffuseColour or DiffuseTex and connect Material and the geometry to Grasshopper’s Custom Preview. After adding BumpTex, inspect it in a display mode with advanced GPU lighting.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| diffuse color | DiffuseColour | Color | Color.White | single value |  |
-| Diffuse map | DiffuseTex | text |  | Single value (optional) |  |
-| AmbientColour | AmbientColour | Color | Color.Black | Single value (optional) |  |
-| Glow color | EmissionColour | Color | Color.Black | Single value (optional) |  |
-| reflectivity | Reflection | numerical value | 0 | single value |  |
-| Smoothness | Smoothness | numerical value | 0 | single value |  |
-| Transparency | Transparency | numerical value | 0.0 | single value |  |
-| Transparency channel map | TransparencyTex | text |  | Single value (optional) |  |
-| Bump map, make sure the Use advanced GPU lighting option is turned on in display mode | BumpTex | text |  | Single value (optional) |  |
-| Whether Fresnel reflection is on | FresnelReflections | Boolean | No | single value |  |
+| DiffuseColour | DC | Color | White |  | Diffuse color |
+| DiffuseTex | DT | Text | Optional |  | Diffuse texture |
+| AmbientColour | AC | Color | Black |  | Ambient light color |
+| EmissionColour | EC | Color | Black |  | Emission color |
+| Reflection | Rf | Number | 0 |  | Material reflectivity |
+| Smoothness | Sm | Number | 0 |  | Surface smoothness |
+| Transparency | Tr | Number | 0 |  | Material transparency |
+| TransparencyTex | TT | Text | Optional |  | Alpha map |
+| BumpTex | BT | Text | Optional |  | Bump map. Enable advanced GPU lighting in the display mode. |
+| FresnelReflections | FF | Boolean | False |  | Enable Fresnel reflections |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| Material | General | Material |
-
-Belongs to GH group: RsTool / Display
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Material | Ma | Generic data | Output material |

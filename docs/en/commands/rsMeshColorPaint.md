@@ -26,4 +26,4 @@
 | Smoothing times | Smooth passes | integer | 3 | 1–100 |  |
 | Smooth intensity | Smooth strength | double | 0.65 | 0.0–1.0 |  |
 
-**Notes**: Real-time drawing using GetPoint; Ctrl key switches black/white brush
+**Notes**: Press Ctrl in the viewport to switch black and white. Ctrl+Z undoes a stroke. Enter applies and Esc discards this session’s strokes.

@@ -2,29 +2,26 @@
 
 > Module: Grasshopper Components / Display
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Show input materials in Grasshopper preview.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Display" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Display in Grasshopper.
+2. Connect a Mesh with UVs, then set a color or Diffuse texture and check it in the Rhino viewport. Use white and zero transparency to inspect the texture’s own colors.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Mesh object for the material to be displayed | Mesh | grid |  | list |  |
-| Default color | Color | Color |  | list (optional) |  |
-| Transparency 0-1 | Transparency | numerical value |  | list |  |
-| Diffuse map file | Diffuse | text |  | list (optional) |  |
-| Transparent channel map file | Transparency Map | text |  | list (optional) |  |
-| HDR map file | HDR Map | text |  | list (optional) |  |
-| Bump map file | Bump Map | text |  | list (optional) |  |
-| Highlight intensity 0-1 | Shininess | numerical value |  | list (optional) |  |
+| Mesh | Mesh | Mesh list |  |  | Mesh used to preview the material |
+| Color | Color | Color list | Optional |  | Default color |
+| Transparency | Transparency | Number list |  |  | Transparency from 0 to 1 |
+| Diffuse | Diffuse | Text list | Optional |  | Diffuse texture file |
+| Transparency Map | Transparency Map | Text list | Optional |  | Alpha texture file |
+| HDR Map | HDR Map | Text list | Optional |  | HDR texture file |
+| Bump Map | Bump Map | Text list | Optional |  | Bump map file |
+| Shininess | Shininess | Number list | Optional |  | Specular intensity from 0 to 1 |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
-
-Belongs to GH group: RsTool / Display
+This component has no output ports.

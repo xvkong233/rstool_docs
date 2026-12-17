@@ -28,3 +28,5 @@
 | cut and fill angle | CutAndFillAngle | double | 45.0 |  | Only valid in CutAndFill mode, slope angle (degrees) |
 
 **Notes**: The boundary curve must be a closed curve, otherwise the clipping area cannot be calculated correctly.
+
+Enter the hole depth in the current model units. A successful edit remembers the physical depth. For example, after using 2000 mm in a millimeter model, the next meter-based model shows 2 m.

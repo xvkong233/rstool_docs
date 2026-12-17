@@ -2,29 +2,25 @@
 
 > Module: Grasshopper Components / Curve
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Extends the ends of the curve along the surface to the surface boundary.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Curve" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Curve in Grasshopper.
+2. Connect a curve that lies on Srf to Crv. Set Side to 0 for the start, 1 for the end, or 2 for both ends.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Curve to be extended | Crv | Curve |  | single value |  |
-| Reference surface | Srf | Surface |  | single value |  |
-| Extended side | Side | integer | 2 | single value |  |
+| Crv | Crv | Curve |  |  | Curve to extend |
+| Srf | Srf | Surface |  |  | Reference surface |
+| Side | Side | Integer | 2 |  | End to extend |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| ExtendedCrv | Curve | Extended curve |
-
-Belongs to GH group: RsTool / Curve
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| ExtendedCrv | ExtendedCrv | Curve | Extended curve |

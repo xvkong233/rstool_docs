@@ -2,20 +2,27 @@
 
 > Module: Grasshopper Components / Mesh
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Interpolate corresponding vertices between two topologically compatible meshes to generate a transition mesh.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Mesh" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Mesh in Grasshopper.
+2. Duplicate Mesh A and move the copy’s vertices to make Mesh B with the same vertex order and face connectivity. Use t=0.5 for a midpoint and Lines to inspect correspondence.
 
-**Parameters**:
+## Input ports
 
-> This component has no input parameters and runs automatically whenever the Grasshopper solution is evaluated.
+| Port | Nickname | Type | Default | Range | Description |
+| --- | --- | --- | --- | --- | --- |
+| Mesh A | A | Mesh |  |  | First mesh; corresponds to t = 0 and supplies the output topology. |
+| Mesh B | B | Mesh |  |  | Second mesh; corresponds to t = 1. Vertex indices and face connectivity must match Mesh A. |
+| t | T | Number | 0.5 |  | Tween position. 0 returns the Mesh A shape, 1 returns the Mesh B shape, and values outside this range extrapolate. |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Belongs to GH group: RsTool / Mesh
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Tween Mesh | M | Mesh | Mesh created by interpolating corresponding vertices while preserving Mesh A topology. |
+| Lines | L | Line list | Lines joining corresponding vertices on Mesh A and Mesh B. |
+| Points | P | Point list | Interpolated vertex positions at t, in mesh vertex-index order. |

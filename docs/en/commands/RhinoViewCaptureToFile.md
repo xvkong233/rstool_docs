@@ -2,24 +2,30 @@
 
 > Module: Grasshopper Components / Util
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Batch capture Rhino named views and save to file.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component from the "Util" group of the RsTool tag and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Util in Grasshopper.
+2. Save a named view in Rhino and connect its name to NamedViewName. Specify a full PNG or JPEG path in FilePath.
+3. Switch Activate from False to True to capture once. Enable Stay if you want the active viewport to switch to the saved view afterward.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Whether to take a screenshot | Activate | Boolean | No | single value |  |
-| Named view name | NamedViewName | text |  | single value |  |
-| Output file path | FilePath | text |  | single value |  |
+| Activate | Activate | Boolean | False |  | Switch from False to True to capture once. |
+| NamedViewName | View | Text |  |  | Name of the saved view |
+| FilePath | Path | Text |  |  | Full output path for a PNG or JPEG file |
+| Stay | Stay | Boolean | False |  | Switch the active view to the named view after capture. |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+Use a new path if a file already exists at the destination.
 
-Belongs to GH group: RsTool / Util
+## Output ports
+
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Path | Path | Text | Destination path |
+| Status | Status | Text | Preview, save status or reason for failure |

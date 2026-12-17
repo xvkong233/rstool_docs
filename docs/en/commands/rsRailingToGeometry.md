@@ -1,10 +1,8 @@
-# <span class="rstool-command-icon rstool-command-icon--heading rstool-command-icon--missing" title="No icon in the current toolbar" aria-hidden="true"></span> rsRailingToGeometry · Convert Railings to Ordinary Geometry
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsRailingToGeometry: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/4ff940d5-01c9-594e-b034-46b6ef7f2b6f.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/4ff940d5-01c9-594e-b034-46b6ef7f2b6f.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsRailingToGeometry · Convert Railings to Ordinary Geometry
 
 > Module: Architecture / Building Elements
 
 [← Back to command index](/en/commands/)
-
-> The current toolbar has no icon for this command. The dash is a placeholder, not a toolbar icon; run the command by name.
 
 **Function**: Convert rsRailing to complete ordinary geometry, removing the source with single-step Undo.
 

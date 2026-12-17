@@ -2,28 +2,24 @@
 
 > Module: Grasshopper Components / Mesh
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Split the mesh using polylines projected onto the mesh.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Mesh" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Mesh in Grasshopper.
+2. Convert the cutters to polylines and connect them to Polylines with the target mesh. Preview the pieces from SplitMesh to verify the cutters cross the intended area.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| mesh to be divided | mesh | mesh |  | single value |  |
-| polyline for segmentation | Polylines | Curve |  | list |  |
+| mesh | mesh | Mesh |  |  | Mesh to split |
+| Polylines | Polylines | Curve list |  |  | Cutting polyline |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| SplitMesh | Mesh | Split mesh |
-
-Belongs to GH group: RsTool / Mesh
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| SplitMesh | SplitMesh | Mesh list | Split mesh pieces |

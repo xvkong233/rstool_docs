@@ -54,3 +54,5 @@ A continuous 2D chain updates one parametric curtain wall; New chain creates ano
 This tool draws simple curtain walls along a path. Use the separate `rsCurtainPlus` for complex polysurface-based curtain walls.
 
 Images or videos may show the old interface. For 2.0, follow the entries, modes, and parameter descriptions on this page.
+
+Use [rsEditProfile](/en/commands/rsEditProfile) to revise an existing 3D curtain wall outline, or [rsWallAttach](/en/commands/rsWallAttach) to fit its top or base to a slab or surface.

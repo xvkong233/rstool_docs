@@ -6,21 +6,17 @@
 
 **Function**: Create a polyline section
 
-![rsPolylineSection command panel and sectioning effect preview](../../assets/rsPolylineSection/image1.jpg)
-*Figure 1: rsPolylineSection command panel and venue preview effect. After selecting a polyline or curve as a section line in the Rhino view, the [Polyline/Curve Section] dialog box pops up: you can set the section name, reference name, section depth (85.964), check [Fill section plane] to display a closed polygon section, and enable [Use at strip cuts] Align View] Align the section with the current view; adjust the section shape through [Reverse], [Add Vertex], and [Delete Vertex]. [New Section] and [New from Curve] support redrawing or creating from existing curves respectively. [Delete Section] is used to remove the established section. The status bar displays [Section Plane Display Ready].*
+![Jogged section settings and the section preview in Rhino](../../assets/rsPolylineSection/image1.jpg)
+*Check the section in the viewport and adjust its direction, depth, fill and vertices in the panel.*
 
 > Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
 
-**Run**: Enter `rsPolylineSection` in the Rhino command line (command-line interaction).
+**Run**: Enter `rsPolylineSection` in the Rhino command line (opens a settings window).
 
 **Workflow**:
 
-1. Select a polyline or curved section object
-2. Specify a point on the observer's side and its distance is used as the section depth
-3. You can specify new vertices near the section polyline, or click to delete internal vertices.
+1. Choose New Section to pick a polyline, or use Create from Curve to select an existing horizontal open curve.
+2. Pick a point on the viewing side to set the direction and section depth. Adjust the label, direction, fill and end symbols as needed.
+3. Use Pick Section to select an existing section line or end symbol in the viewport, then adjust the location, vertices and other settings.
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
-**Notes**: Supports subsequent editing of vertices to adjust the sectioning range.
+**Notes**: Use a jogged section to control model display along a bent path. Manage multiple sections and their activation by viewport with [rsSectionPositionPanel](/en/commands/rsSectionPositionPanel). You can draw and edit sections in a 3dm opened read-only. To save changes, use Save As to write a separate file.

@@ -29,6 +29,8 @@
 
 **备注**：默认白色接近 TypeA、黑色接近 TypeB；参考物体需为带颜色贴图的 Mesh 或 Brep
 
+修改来源或参数后，先确认预览已更新。预览失败时检查缺少的输入，修正后点「重试预览」，结果有效时才能应用。
+
 **教学视频**：
 
 <iframe class="rstool-video" src="https://player.bilibili.com/player.html?isOutside=true&aid=116754609083797&bvid=BV1SqjN6gEDP&cid=39142819268&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy" title="rsTileMeshBlendByBitmap 按贴图生成渐变表皮教学视频"></iframe>

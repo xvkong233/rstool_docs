@@ -30,6 +30,8 @@
 
 **Notes**: Depends on document Sun and date; tracks cumulative specular reflection results moment by moment.
 
+By default, the command writes new colored meshes and preserves source geometry. To replace source objects on this run, select that option explicitly and check the affected scope before generating.
+
 **Tutorial videos**:
 
 <iframe class="rstool-video" src="https://player.bilibili.com/player.html?isOutside=true&aid=116673625529139&bvid=BV1FwVd64Err&cid=38766511757&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy" title="RsTool · Solar Focus Risk Simulation Demonstration Teaching (Bilibili)"></iframe>

@@ -4,18 +4,14 @@
 
 [← Back to command index](/en/commands/)
 
-**Function**: Mesh group merged by material
+**Function**: Combine meshes with matching layers and materials to simplify an imported model.
 
 **Run**: Enter `rsJoinMeshesByMaterials` in the Rhino command line (command-line interaction).
 
 **Workflow**:
 
-1. Automatically enumerate all meshes in the document (ObjectEnumeratorSettings)
-2. Group by material hash
-3. Each group is combined into a mesh
+1. Preselect or pick meshes. Choose the whole document explicitly for a global pass.
+2. The default groups by layer and material. Enable cross-layer merging only to group by material alone.
+3. Review the replacement count, output count and cross-layer groups before confirming.
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
-**Notes**: No manual selection required, all meshes in the document are automatically processed. This command is mainly used to process imported 3dmax materials, because if they are not combined according to materials, the model display will be very stuck; after combination, it will be very smooth.
+**Notes**: A group needs at least two valid meshes. The result inherits the first valid mesh’s attributes. Unique attributes of other members are lost.

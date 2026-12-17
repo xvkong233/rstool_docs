@@ -2,29 +2,25 @@
 
 > Module: Grasshopper Components / Mesh
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Projects a curve to the mesh in the specified direction.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Mesh" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Mesh in Grasshopper.
+2. Connect the mesh and curves, then set Vector to the projection direction, such as −Z for a downward projection. If the output is empty, check whether the curves reach the mesh along that direction.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| mesh to be projected | mesh | mesh |  | single value |  |
-| Projection curve | Curve | Curve |  | list |  |
-| Curve projection direction | Vector | vector |  | single value |  |
+| mesh | mesh | Mesh |  |  | Target mesh for projection |
+| Curve | Curve | Curve list |  |  | Curve to project |
+| Vector | Vector | Vector |  |  | Direction of projection |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| ProjectedCrvs | Curve | Projected curve |
-
-Belongs to GH group: RsTool / Mesh
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| ProjectedCrvs | ProjectedCrvs | Curve list | Projected curves |

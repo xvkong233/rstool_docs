@@ -2,28 +2,24 @@
 
 > Module: Grasshopper Components / Curve
 
-[← Back to command index](/en/commands/)
+[← Grasshopper component index](./grasshopper)
 
 **Function**: Get the points on the curve in sequence according to the given distance list.
 
 **Usage**:
 
-1. In the Grasshopper canvas, find the component under the "Curve" group of the RsTool tab and drag it in
-2. Connect each input port according to the parameter table (the ports marked "optional" are empty ports)
-3. Executed once each time the canvas is solved, reading the results from the output port
+1. Find the component under RSTool → Curve in Grasshopper.
+2. Check the start and direction of Curve, then connect DistanceList in order. Each value is a straight-line spacing, so 2 and 3 look for successive points 2 and 3 units away.
 
-**Parameters**:
+## Input ports
 
-| Display name | Parameter | Type | Default | Range | Description |
+| Port | Nickname | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Curve | Curve | Curve |  | single value |  |
-| DistanceList | DistanceList | numerical value |  | list |  |
+| Curve | Curve | Curve |  |  | Input curve |
+| DistanceList | DistanceList | Number list |  |  | List of distances |
 
-**Notes**: This component runs in the Grasshopper canvas, with inputs and outputs connected through component ports; it is executed once each time the canvas is solved.
+## Output ports
 
-Output parameters:
-| Name | Type | Description |
-| --- | --- | --- |
-| Points | Points | Points |
-
-Belongs to GH group: RsTool / Curve
+| Name | Nickname | Type | Description |
+| --- | --- | --- | --- |
+| Points | Points | Point list | Resulting points |

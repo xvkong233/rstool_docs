@@ -1,4 +1,4 @@
-# <span class="rstool-command-icon rstool-command-icon--heading rstool-command-icon--missing" title="No icon in the current toolbar" aria-hidden="true"></span> rsWall2D · 2D Wall Shortcut
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsWall2D: menu icon shared with rsWall" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/5bdc5dd8-c655-5558-81ce-4212e1c6f673.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/5bdc5dd8-c655-5558-81ce-4212e1c6f673.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsWall2D · 2D Wall Shortcut
 
 > Module: Architecture / Walls and Editing
 
@@ -12,7 +12,7 @@ This shortcut is retained. It opens the unified wall panel initially in 2D, and 
 
 :::
 
-> The current toolbar has no icon for this command. The dash is a placeholder, not a toolbar icon; run the command by name.
+> Open this command from the RSTool menu or enter its name in Rhino. The menu uses the same icon as [rsWall](./rsWall).
 
 **Function**: Open the unified wall panel directly in 2D mode, sharing thickness, baseline, and fill settings with rsWall and allowing a switch to 3D.
 

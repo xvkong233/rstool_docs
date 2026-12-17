@@ -15,7 +15,7 @@
 3. Set parcel area, setbacks, floors, and detail on Buildings, then choose facades, roofs, or modules on Appearance. Start with massing for a large site.
 4. Click Preview at the bottom to inspect roads and buildings. New seed explores alternatives. Preview does not bake the city into document objects; cancellation or failure retains the last valid preview.
 5. Use Editing or Quick editing to lock good parcels and refine roads or buildings. For overall alternatives, generate a batch of massing variants and apply the selected result.
-6. Review statistics and diagnostics on Output and add trees, vehicles, or site facilities as needed. Generate model at the bottom creates a new independent scheme. Use Select update target and Update selected scheme to replace an existing scheme.
+6. Review statistics and diagnostics on Output and add trees, vehicles, or site facilities as needed. Bake new (refresh if needed) at the bottom creates a new independent scheme. Use Select update target and Update selected scheme to replace an existing scheme.
 7. Save a .rstcity project and, if needed, a separate .rstcityassets library. Save the Rhino 3dm after baking. Later, open the project or recover parameters from generated objects.
 
 **Parameters**:
@@ -89,7 +89,7 @@ Select parcels in the viewport to lock, unlock, regenerate locally, or override 
 
 ### Output: scenery, display, and model generation
 
-Control trees, lamps, cars, entrance paving, activity spaces, and planting. Generate model at the bottom creates a new independent scheme, regenerating first if the preview is stale. To replace an existing generated city, select its update target and use Update selected scheme.
+Set trees, lamps, vehicles, entrance paving, activity spaces and planting. Use Output to bake the current valid preview, or use Bake new (refresh if needed) at the bottom to create an independent scheme. Select the target first when updating an existing scheme.
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -129,9 +129,14 @@ Choose a preset and a small site, then generate at massing detail. Check road co
 
 Choose presets before customising because they change multiple settings together. Reseeding explores automatic layouts. With locks or local edits, it preserves roads and varies only unlocked buildings; read the status message for the actual behaviour.
 
-## Preview, generate model, and update
+## Preview and the three ways to write a scheme
 
-Preview shows the current result without baking the city into Rhino objects. Generate model reuses an up-to-date preview, or regenerates from changed settings, and creates a new scheme with one-step Undo. To change an existing baked city, select its update target on Output and update it. Repeated generation creates additional schemes rather than replacing the previous city.
+- Preview lets you inspect the current scheme.
+- Write Current Preview adds the confirmed preview to Rhino. After a setting changes, generate a fresh preview first.
+- Bake new (refresh if needed) reuses a valid preview or recalculates and adds a separate scheme. Earlier models stay in place.
+- Update Selected Scheme replaces the scheme you choose as the update target.
+
+Use the panel’s undo or redo for parameter changes. Use Rhino Undo to revert a model write. The generator interface currently uses Chinese labels.
 
 Updating checks for manual changes to target objects. Review warnings about manual edits or ambiguous ownership before allowing replacement. Quick-edit synchronisation should point only to the scheme you intend to change. Local impacts can expand when roads reconnect.
 

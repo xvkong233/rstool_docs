@@ -13,10 +13,6 @@
 1. Pick the retained side of each straight wall of the same dimension.
 2. Check the connection; parallel, coincident, or invalid junctions are rejected.
 
-**Parameters**:
-
-> This command has no numeric command-line parameters. Adjust its options in the settings window.
-
 **Output**: Updated smart walls and associated objects.
 
 **Notes**: This retains two separate objects. 3D walls need actual vertical overlap.
