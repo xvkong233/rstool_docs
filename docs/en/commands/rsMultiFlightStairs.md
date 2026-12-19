@@ -1,6 +1,6 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsMultiFlightStairs: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/b264f22e-d4e0-5ceb-a932-6b7c156012bf.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/b264f22e-d4e0-5ceb-a932-6b7c156012bf.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsMultiFlightStairs · Multi-Flight Stairs (2D / 3D)
 
-> Module: Architecture / Stairs & Ramps
+> [rsMenu](./rsMenu) → **Architecture** → Multi-Flight Stairs (2D / 3D)
 
 [← Back to command index](/en/commands/)
 
@@ -12,23 +12,29 @@ Now includes the former rsPolylineStair2D workflow, sharing a path for 2D and 3D
 
 :::
 
-**Function**: Draw multi-flight stairs along a polyline with explicit flights/platforms, center or side alignment, fixed treads or target rise, and 2D/3D output.
+**Function**: Lay out straight, L-shaped, U-shaped or multi-flight stairs using presets or a drawn path. Turn with a landing or winders.
 
 ![A 3D multi-flight stair along a jogged path](../../assets/rsMultiFlightStairs/image1.png)
-*A multi-flight stair in 3D. Use the segment options to designate flights and landings along its path.*
+*A multi-flight stair in 3D. Use the segment options to designate flights and landings along its path. This older example shows the result. See the current panel below.*
 
 > Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
 
 **Run**: Enter `rsMultiFlightStairs` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
 
-1. Run rsMultiFlightStairs, choose 2D/3D, path alignment, and tread control.
-2. Assign the next segment as a flight or platform, or enable alternating segments, then pick the path.
-3. Enter completes the path. Check ascent, corner landings, and steps; undo a point or redraw if needed.
+Use **L** or **U** for a regular turn. Along a curved atrium, choose **Custom** and draw an arc or pick an existing curve. The example shows 3D mode.
+
+<ClientShot command file="rsMultiFlightStairs-en.png" alt="rsMultiFlightStairs · Multi-Flight Stairs (2D / 3D)" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Choose 2D or 3D and a layout preset. For a custom path draw a polyline, arc or freeform curve, or pick an existing curve.
+2. Set path alignment, width and rise. Fix the going or target the riser. Assign runs and landings manually or alternate them automatically.
+3. Finish the path and check ascent and side. Choose a landing or winders for turns and set the winder count where applicable.
 4. Set slab and rail sizes in 3D and click Generate; edit parametric results in Properties.
 
-**Parameters**:
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -40,6 +46,8 @@ Now includes the former rsPolylineStair2D workflow, sharing a path for 2D and 3D
 | Ascent / side flip | Directions | group | Reverse ascent / No flip | Forward / Reverse ascent; optional side flip | Reversing ascent retains the footprint. |
 | 3D slab / rail | ThicknessRail | group | 0.15 m / 0.9 m | Valid positive slab; rail 0 disables | 3D-only settings. |
 | Create parametric stair object | GenerateObject | bool | On | On / Off (3D) | Enable property editing, or disable for ordinary Brep output. |
+| Layout | Layout | Setting | Custom | Custom, straight, L, U, three flights | Choose the layout and follow the placement prompts. |
+| Turn | Turn | Setting | Landing | Landing or winders | Set the step count for a winding turn. |
 
 **Output**: Parametric 2D/3D multi-flight stairs or ordinary 3D Breps.
 
@@ -52,8 +60,6 @@ Use `rsStairMake2D` for linework and `rsStairDupEdge` for edges. Use `rsStairToG
 `rsPolylineStair2D` is merged into this entry, initially in 2D. Both dimensions share a layout without projecting 3D geometry.
 
 `PointsOn` on 3D parametric objects edits the actual flight/platform path. Self-intersections, reversals, footprint overlaps, or segments too short for landings are rejected.
-
-Images or videos may show the old interface. For 2.0, follow the entries, modes, and parameter descriptions on this page.
 
 To switch an existing stair between 2D and 3D, choose the target representation in Stair Parameters and click the corresponding conversion button. Apply or cancel pending dimension edits first. Use [rsStairRailing](/en/commands/rsStairRailing) when a parametric 3D stair needs separate railings that follow its shape.
 

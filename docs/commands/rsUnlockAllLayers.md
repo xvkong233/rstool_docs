@@ -1,16 +1,28 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsUnlockAllLayers：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/ed432ffc-5915-588d-ad80-ed9dea3a4c37.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/ed432ffc-5915-588d-ad80-ed9dea3a4c37.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsUnlockAllLayers · 解锁全部图层
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsUnlockAllLayers：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/ed432ffc-5915-588d-ad80-ed9dea3a4c37.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/ed432ffc-5915-588d-ad80-ed9dea3a4c37.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsUnlockAllLayers · 解锁所有图层
 
-> 模块：组织与选择 / 图层
+> [rsMenu](./rsMenu) → **图层** → 解锁所有图层
 
 [← 返回命令目录](/commands/)
 
-**功能**：一键解锁当前文件的全部图层，同时清除图层的持久锁定状态。
+**功能**：清理接手的模型时，一次解除本地图层上的锁定，包括随父层切换而保留的锁定状态。
 
 **调用**：在 Rhino 命令行输入 `rsUnlockAllLayers`（命令行交互）
 
-**交互流程**：
+<script setup>
+import viewportImage from '../assets/rsUnlockAllLayers/example.svg'
+</script>
 
-1. 运行命令，工具会遍历当前文档的图层并解除锁定。
-2. 查看命令行处理结果，再选择或编辑原先因图层锁定而无法操作的对象。
+## 操作示意
 
-**备注**：这不是「只解锁可见图层」，会处理整份文件的图层。它解除的是图层锁定，不会把单独锁定的对象也自动解锁。父层的继承关系会恢复；无需打开设置窗口。
+图中两把锁一起打开。不需要先选择物体或图层。
+
+<ClientShot command :image-src="viewportImage" file="rsUnlockAllLayers-zh.png" alt="rsUnlockAllLayers · 解锁所有图层" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 先确认哪些底图还要保持锁定。运行命令后，所有可处理的图层都会解锁。
+2. 在图层面板检查锁定列，需要时重新锁住部分底图。
+
+**输出**：解除本地图层锁定和持久锁定，外部引用层不变。
+
+**备注**：隐藏的图层仍然隐藏，单独锁定的对象也不会自动解锁。

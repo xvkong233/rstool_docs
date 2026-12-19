@@ -1,14 +1,20 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsWaveSimulation: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/f8ca622a-d8ba-52e4-85c2-7e259452dd5d.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/f8ca622a-d8ba-52e4-85c2-7e259452dd5d.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsWaveSimulation · Water Surface Waves
 
-> Module: Physics Simulation / Dynamics
+> [rsMenu](./rsMenu) → **Physical** → Water Surface Waves
 
 [← Back to command index](/en/commands/)
 
-**Function**: Create lake or ocean waves with obstacles, multiple ripple sources, and spray effects, then bake a fine paused surface.
+**Function**: Shape a pond, lake or sea surface with wave height, wavelength and direction, then add local ripples or spray.
 
 **Run**: Enter `rsWaveSimulation` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
+
+Use a horizontal boundary. The example shows a light breeze. Scroll down for ripples and spray.
+
+<ClientShot command file="rsWaveSimulation-en.png" alt="rsWaveSimulation · Water Surface Waves" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Run, draw a water rectangle or select a closed boundary, set world-Z water level, and select obstacles if needed.
 2. Start with Calm Water, Breezy Lake, or Spectral Ocean and adjust wave height, wavelength, direction, and resolution.
@@ -17,7 +23,14 @@
 5. Enable the local FLIP preview only when 3D water is needed, draw a box including water depth, and test a small region first.
 6. Pause, inspect the surface, choose output subdivision, and bake the mesh.
 
-**Parameters**:
+## Example output
+
+![Solver example showing the same grid flat and displaced by waves.](../../assets/rsWaveSimulation/result.png)
+*Solver example showing the same grid flat and displaced by waves.*
+
+> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+
+## Parameters
 
 ### Base surface: presets and shape
 
@@ -61,6 +74,8 @@ Adds local 3D water inside a box, not a fully 3D ocean. Include water depth, use
 | --- | --- | --- | --- | --- | --- |
 | Local 3D FLIP | localFlip | bool | Off | On / Off, preview | 3D particles inside a box with an exterior heightfield. Enabling resets, selects spectral waves, speed 1, sharpness 0, and disables artistic spray. |
 | 3D spacing / budget | localResolution | double / int | Initially 0.0375 m / 20000 | Spacing >0; budget 1–100000 | Simulation cells must be at least twice the 3D spacing. Over-budget initialization is rejected rather than silently truncated. |
+
+**Output**: Create lake or ocean waves with obstacles, multiple ripple sources, and spray effects, then bake a fine paused surface.
 
 **Notes**:
 

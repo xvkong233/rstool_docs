@@ -218,7 +218,11 @@ const markdownFiles = walkMarkdown(docsDir)
   let references = 0
   for (const file of markdownFiles) {
     const markdown = fs.readFileSync(file, 'utf8')
-    for (const match of markdown.matchAll(/!\[[^\]]*\]\(([^)\r\n]+)\)/g)) {
+    const pictures = [
+      ...markdown.matchAll(/!\[[^\]]*\]\(([^)\r\n]+)\)/g),
+      ...markdown.matchAll(/<img\s+src="([^"]+)"/g)
+    ]
+    for (const match of pictures) {
       let target = match[1].trim()
       if (target.startsWith('<') && target.endsWith('>'))
         target = target.slice(1, -1)
@@ -424,10 +428,13 @@ if (translations) {
 {
   const pageMapPath = path.join(__dirname, 'i18n/pages.en.json')
   const pageMap = JSON.parse(fs.readFileSync(pageMapPath, 'utf8'))
-  const clientPages = [
-    'index',
-    ...require('./client-guides.json').map(({ slug }) => slug)
-  ]
+  const clientGuides = require('./client-guides.json')
+  const clientPages = ['index', ...clientGuides.map(({ slug }) => slug)]
+  const clientCommands = new Set(
+    clientGuides
+      .filter((guide) => !guide.rhinoGuide)
+      .flatMap((guide) => guide.commands)
+  )
   const shots = new Set()
   const {
     clientRegions
@@ -465,34 +472,85 @@ if (translations) {
     if (byLocale[0].join() !== byLocale[1].join())
       fail(`客户端截图中英文不对应: ${page}`)
   }
-  let regionCount = 0
-  for (const [key, areas] of Object.entries(clientRegions)) {
-    if (!guides.has(key)) fail(`界面介绍没有对应截图: ${key}`)
-    for (const [index, area] of areas.entries()) {
-      regionCount++
-      for (const lang of ['zh', 'en']) {
-        const label = `${key} #${index + 1} (${lang})`
-        if (area[lang]?.length !== 2 || !area[lang].every((s) => s.trim()))
-          fail(`分区标题或说明缺失: ${label}`)
-        const [x, y, w, h] = lang === 'en' && area.enBox ? area.enBox : area.box
-        const [cx, cy] = area.pin ?? [x + w / 2, y + h / 2]
-        if (!(
-          x >= 0 &&
-          y >= 0 &&
-          w > 0 &&
-          h > 0 &&
-          x + w <= 100 &&
-          y + h <= 100 &&
-          cx >= x &&
-          cy >= y &&
-          cx <= x + w &&
-          cy <= y + h
-        ))
-          fail(`分区或标记坐标越界: ${label}`)
+  const {
+    commandRegions,
+    commandTabs
+  } = require('../../docs/.vitepress/theme/commandRegions.ts')
+  const panels = new Set()
+  for (const { name } of source.data) {
+    const zh = source.details[name]?.panel
+    const en = translations?.commands[name]?.detail?.panel
+    if (!zh && !en) {
+      if (isRegisteredCommand(name) && !clientCommands.has(name))
+        fail(`Rhino 命令缺少界面图解或操作示意: ${name}`)
+      continue
+    }
+    const { clientShot, viewportShot } = source.details[name]
+    if (!zh?.trim() || !en?.trim()) fail(`命令双语界面说明或标记缺失: ${name}`)
+    if (clientShot) {
+      if (
+        !shots.has(clientShot) ||
+        !clientRegions[path.parse(clientShot).name]?.length
+      )
+        fail(`命令引用的客户端图解不存在: ${name}`)
+      continue
+    }
+    const tabs = commandTabs[name]
+    if (tabs && (tabs[0]?.key !== name || tabs.some((t) => !t.en || !t.zh)))
+      fail(`命令面板页签配置无效: ${name}`)
+    for (const { key } of tabs || [{ key: name }]) {
+      if (panels.has(key) || !commandRegions[key]?.length)
+        fail(`命令图解重复或标记缺失: ${key}`)
+      panels.add(key)
+      if (viewportShot) {
+        const image = path.join(docsDir, viewportShot)
+        if (!fs.existsSync(image)) fail(`命令视口示例缺失: ${viewportShot}`)
+        else if (fs.realpathSync.native(image) !== path.resolve(image))
+          fail(`命令视口示例路径大小写不符: ${viewportShot}`)
+        continue
+      }
+      for (const locale of ['zh', 'en']) {
+        const file = `${key}-${locale}.png`
+        if (!fs.existsSync(path.join(docsDir, 'public/command-shots', file)))
+          fail(`命令截图缺失: ${file}`)
       }
     }
   }
-  console.log(`ok 客户端交互图解 ${guides.size} 组，双语标记 ${regionCount} 个`)
+  function checkRegions(regions, used, label) {
+    let regionCount = 0
+    for (const [key, areas] of Object.entries(regions)) {
+      if (!used.has(key)) fail(`界面介绍没有对应截图: ${key}`)
+      for (const [index, area] of areas.entries()) {
+        regionCount++
+        for (const lang of ['zh', 'en']) {
+          const label = `${key} #${index + 1} (${lang})`
+          if (area[lang]?.length !== 2 || !area[lang].every((s) => s.trim()))
+            fail(`分区标题或说明缺失: ${label}`)
+          const [x, y, w, h] =
+            lang === 'en' && area.enBox ? area.enBox : area.box
+          const [cx, cy] = area.pin ?? [x + w / 2, y + h / 2]
+          if (!(
+            x >= 0 &&
+            y >= 0 &&
+            w > 0 &&
+            h > 0 &&
+            x + w <= 100 &&
+            y + h <= 100 &&
+            cx >= x &&
+            cy >= y &&
+            cx <= x + w &&
+            cy <= y + h
+          ))
+            fail(`分区或标记坐标越界: ${label}`)
+        }
+      }
+    }
+    console.log(
+      `ok ${label}交互图解 ${used.size} 组，双语标记 ${regionCount} 个`
+    )
+  }
+  checkRegions(clientRegions, guides, '客户端')
+  checkRegions(commandRegions, panels, 'Rhino 命令')
   console.log(
     `ok 客户端双语页面 ${clientPages.length} 组，截图 ${shots.size} 张`
   )

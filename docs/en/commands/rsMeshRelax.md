@@ -1,33 +1,41 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsMeshRelax: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/fdafa3b9-9467-5185-9d09-908df7059437.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/fdafa3b9-9467-5185-9d09-908df7059437.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsMeshRelax · Uniform Mesh Relaxation
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsMeshRelax: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/fdafa3b9-9467-5185-9d09-908df7059437.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/fdafa3b9-9467-5185-9d09-908df7059437.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsMeshRelax · Mesh Relax
 
-> Module: Physics Simulation / Form Finding & Relaxation
+> [rsMenu](./rsMenu) → **Mesh** → Mesh Relax
 
 [← Back to command index](/en/commands/)
 
-**Function**: Relaxed mesh (spring/smooth particle solution, Bake documentation)
-
-![rsMeshRelax Real-time preview: Orange highlighted mesh + "mesh Subdivision Control" parameter panel](../../assets/rsMeshRelax/image1.png)
-*rsMeshRelax Real-time preview status: Rhino 8 perspective viewport, the mesh of the object (square plate + center funnel + lower cylinder) is displayed with **orange highlight** (DisplayConduit real-time preview); the "mesh Subdivision Control" parameter panel pops up on the right, divided into three groups: - **Input**: Mesh selected, number of vertices 2116, surface boundary points 132 - **Parameters** (values shown in the figure): Target side length ratio 0.70, Allowed strength 0.25, Smoothing weight 0.00, Damping 0.99, Steps per frame 3 - **Bottom state**: 2116 vertices, 132 surface boundary points, 1296 steps - **Action Buttons**: Pause/Reset/Confirm Generation (Bake)/Close After clicking "Start Preview", the spring/smooth particle solution will start, and the parameters can be adjusted in real time; click "Confirm Generation" to Bake and write the document (see flow[3])*
-
-> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+**Function**: Spread crowded vertices across a mesh while keeping its border in place.
 
 **Run**: Enter `rsMeshRelax` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
 
-1. Select mesh
-2. Open the Slack panel and preview it in real time
-3. Click "Start Preview" to start the spring solver simulation
-4. Can "Reset"/"Confirm Generation (Bake)"/"Close"
+Check vertex and fixed border counts above the controls. Watch the wires and pause when the spacing looks right.
 
-**Parameters**:
+<ClientShot command file="rsMeshRelax-en.png" alt="rsMeshRelax · Mesh Relax" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Pick one mesh and check its pinned vertex count.
+2. Start the preview and watch the spacing. Pause and reduce steps per frame if it changes too quickly.
+3. If relief flattens, reset and reduce smoothing. Confirm when ready.
+
+## Example output
+
+![A 14 × 9 grid after 85 steps. The uneven interior settles while the border stays fixed.](../../assets/rsMeshRelax/result.png)
+*A 14 × 9 grid after 85 steps. The uneven interior settles while the border stays fixed.*
+
+> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Target side length ratio | Length scale | double | 0.75 | 0.1–5.0 | The ratio of the target side length to the median side length of the current mesh |
-| Allowed strength | Elasticity | double | 0.1 | 0.0–2.0 | Side spring strength, the larger the force, the faster it will pull to the same side length. |
-| smooth weight | Smoothing | double | 0.05 | 0.0–2.0 | Neighborhood smoothing strength, the larger it is, the closer it is to the centroid of the neighboring point. |
-| Damping | Damping | double | 0.85 | 0.0–0.99 | Speed damping, the larger the value, the more inertia is retained. |
-| steps per frame | Steps per frame | integer | 3 | 1–30 | The number of solution steps advanced each time the interface is refreshed |
+| Target length scale | Target length scale | Number | 0.75 | 0.1–5 | Relative to median edge length. |
+| Spring / smoothing | Spring / smoothing | Number | 0.1 / 0.05 | 0–2 each | Springs adjust lengths and smoothing pulls toward nearby vertices. |
+| Damping | Damping | Number | 0.85 | 0–0.99 | Higher values retain more motion. |
+| Steps per frame | Steps per frame | Number | 3 | 1–30 | Reduce to inspect intermediate states. |
 
-**Notes**: Check the boundary and mesh distribution with a few steps before baking.
+**Output**: Creates a mesh on the current layer and hides the source. Closing without confirmation restores the original.
+
+**Notes**: Relaxation moves vertices. To change face count, try [rsTriRemesh](./rsTriRemesh) first.

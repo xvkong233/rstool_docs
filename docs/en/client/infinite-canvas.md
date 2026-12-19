@@ -1,12 +1,18 @@
 # Infinite Canvas
 
-Comparing stone and timber façades on the same building? Place the original view, material references, and both renderings side by side. Add notes next to each option so you can pick up where you left off.
+## What can you do with Infinite Canvas?
+
+**Infinite Canvas is a cloud workspace in RSTool for collecting design references, generating images with AI and comparing design options.** There’s no fixed page size. Arrange site photos, Rhino views, references and notes together, then expand the board as you explore new ideas. You can keep earlier studies in view as you work.
+
+For example, should a library have a stone or timber façade? Start with one perspective and use AI to try pale stone and warm timber cladding. Place both results beside the original, zoom in to compare the entrance shadows and façade joints, and note why you prefer one option. Those notes give your team a starting point for the next review.
+
+**You can also use the canvas as a mood board.** Group references by topic, such as façades, courtyards and interiors, and add a short note to each group.
 
 Sign in to RSTool Desktop and select **Infinite Canvas** from **Workspace** or **Creative tools**. The cloud canvas opens in a separate window. You need an internet connection, but Rhino can stay closed.
 
 ## Using the interface
 
-This library study asks two questions. How should the façade joints run? How does daylight reach the courtyard? **Each picture and each note is a node** that you can select and move independently. Click a number to explore the controls, or click the background to enlarge the original.
+This library project has two groups of references. The left group explores façade materials and the right group looks at daylight in the courtyard. **Each picture and each note is a node** that you can select and move independently. Click a number to explore the controls, or click the background to enlarge the original.
 
 <ClientShot file="canvas-project-en.jpg" alt="Two groups of architectural references on the canvas with linked notes below the images" caption="Each dashed group contains a picture and a note. The thin line in the middle connects the two notes." />
 

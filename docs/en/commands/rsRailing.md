@@ -1,6 +1,6 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsRailing: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0d41c225-36fe-5268-8d87-3e72afc8bebe.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0d41c225-36fe-5268-8d87-3e72afc8bebe.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsRailing · Parametric Railing
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsRailing: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0d41c225-36fe-5268-8d87-3e72afc8bebe.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0d41c225-36fe-5268-8d87-3e72afc8bebe.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsRailing · Railing
 
-> Module: Architecture / Building Elements
+> [rsMenu](./rsMenu) → **Architecture** → Railing
 
 [← Back to command index](/en/commands/)
 
@@ -14,14 +14,15 @@ Supports persistent editing of parametric objects in their Properties page. Use 
 
 **Function**: Create railings in 15 styles along baseline curves, with editable style, height, spans, and member dimensions in Properties.
 
-![rsRailing Railing parameter window and generation effect](../../assets/rsRailing/image1.png)
-*Eto "Parameter Railing" window: Select the basic railing curve and generate railings (including glass/handrails/posts/crossbars) along it. Adjust railing height, column spacing, railing type, and whether to be grouped in the window.*
-
-> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
-
 **Run**: Enter `rsRailing` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
+
+For a balcony, choose the edge path and style, then check post spacing. Keep a parametric object to change style later.
+
+<ClientShot command file="rsRailing-en.png" alt="rsRailing · Railing" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Open Parametric Railing and pick one or more baselines. Straight, curved, polyline, closed, and sloping paths are supported.
 2. Choose a style, total height, and maximum span. Expand Advanced Settings for the dimensions relevant to that style.
@@ -29,7 +30,7 @@ Supports persistent editing of parametric objects in their Properties page. Use 
 4. Select a single railing and edit its style, height, spans, and advanced settings in its Rhino Properties page. Original baselines can be kept or deleted.
 5. Use geometry-reading tools in Properties for 2D drawings or edges. For direct solid editing, choose Convert to Ordinary Objects or run rsRailingToGeometry.
 
-**Parameters**:
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |

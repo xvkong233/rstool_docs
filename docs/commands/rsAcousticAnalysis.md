@@ -1,14 +1,20 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsAcousticAnalysis：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/3e89a428-8a57-597a-8cd7-34bf705c28c8.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/3e89a428-8a57-597a-8cd7-34bf705c28c8.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsAcousticAnalysis · 室内声学分析
 
-> 模块：分析 / 建筑物理分析
+> [rsMenu](./rsMenu) → **分析** → 室内声学分析
 
 [← 返回命令目录](/commands/)
 
-**功能**：从封闭的室内空气体积出发，结合吸声材料、声源和接收点，估算混响并比较室内声学方案。
+**功能**：想知道换掉后墙材料后，后排座位的声音会怎样变化，可以固定声源和座位，对比两个方案的混响和清晰度。
 
 **调用**：在 Rhino 命令行输入 `rsAcousticAnalysis`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
+
+以剧场为例，从场景到材料、计算、结果，依次切换下方四个页签。
+
+<ClientShot command file="rsAcousticAnalysis-zh.png" alt="rsAcousticAnalysis · 室内声学分析" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 在「场景」页选择表示室内空气的封闭 Brep/挤出体，再选择内部反射板、屏障或家具。
 2. 放置声源，填写六频带声功率；生成水平接收网格，或手动放置阶梯座席等位置的接收点。
@@ -17,7 +23,7 @@
 5. 在「结果」页切换声源、频带、指标和接收点，检查衰减曲线、路径及采样诊断；确认后生成结果或导出报告。
 6. 需要继续编辑时保存方案到当前 3dm，并在 Rhino 中保存文件。
 
-**参数**：
+## 参数
 
 ### 场景页：房间、声源与接收点
 
@@ -53,6 +59,8 @@
 | 空气吸收 | airAbsorption | bool | 开启 | 开启 / 关闭 | 依据温湿度估算空气吸收。 |
 | 温度 / 相对湿度 | temperatureHumidity | double | 20°C / 50% | −20–50°C / 1–100% | 空气吸收启用时参与计算。 |
 | 随机种子 | seed | int | 73471 | 0–100000000 | 用于射线采样，比较方案时建议保持一致。 |
+
+**输出**：从封闭的室内空气体积出发，结合吸声材料、声源和接收点，估算混响并比较室内声学方案。
 
 **备注**：
 

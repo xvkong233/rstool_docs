@@ -1,24 +1,34 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsHatchPlanarSurfaces: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/c78eca67-6b48-51fe-992a-f0154e9d56a8.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/c78eca67-6b48-51fe-992a-f0154e9d56a8.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsHatchPlanarSurfaces · Hatch Planar Surfaces
 
-> Module: Views & Documentation / Annotation & Documentation
+> [rsMenu](./rsMenu) → **Drafting** → Hatch Planar Surfaces
 
 [← Back to command index](/en/commands/)
 
-**Function**: Hatch object generated from planar boundary curve
+**Function**: Turn planar faces into solid hatches for section poche. Fully converted sources are deleted by default. Turn off source deletion first to retain the modelling surfaces.
 
 **Run**: Enter `rsHatchPlanarSurfaces` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsHatchPlanarSurfaces/example.svg'
+</script>
 
-1. Run rsHatchPlanarSurfaces from the command line
-2. Select the plane to convert to fill (Brep)
-3. Toggle Delete Original Faces switch (Yes/No)
-4. After confirmation, the hatch is generated from the plane boundary curve (Hatch)
+## Worked example
 
-**Parameters**:
+Check that the hatch respects the inner loop of a slab opening.
+
+<ClientShot command :image-src="viewportImage" file="rsHatchPlanarSurfaces-en.png" alt="rsHatchPlanarSurfaces · Hatch Planar Surfaces" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Select surfaces or polysurfaces and check the deletion toggle.
+2. Confirm and inspect the openings and any retained source objects.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Delete original faces | DeleteInputSrf (ifDelSrf) | toggle | true |  | Remember the last selection (lastIfDelSrf); option label Chinese Yes/No, English Yes/No |
+| Delete source | Delete source | Option | Yes | Yes / No | Only delete a source after all its faces convert. |
 
-**Notes**: Only Faces[0] of plane Brep will be processed; if turned on, the original faces will be deleted; the fill will be created on the current layer
+**Output**: Creates solid hatches on the current layer.
+
+**Notes**: Each face is tested separately. A partially converted source stays in the model, for example a part with both flat and curved faces.

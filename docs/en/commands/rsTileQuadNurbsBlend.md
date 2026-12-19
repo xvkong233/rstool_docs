@@ -1,43 +1,44 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsTileQuadNurbsBlend: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/77e30eb1-caa6-5f83-ade1-aa6155d419aa.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/77e30eb1-caa6-5f83-ade1-aa6155d419aa.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsTileQuadNurbsBlend · NURBS Panel Tiling and Blending
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsTileQuadNurbsBlend: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/77e30eb1-caa6-5f83-ade1-aa6155d419aa.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/77e30eb1-caa6-5f83-ade1-aa6155d419aa.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsTileQuadNurbsBlend · Generate NURBS Gradient Skin
 
-> Module: Paneling & Facades
+> [rsMenu](./rsMenu) → **Facade** → Generate NURBS Gradient Skin
 
 [← Back to command index](/en/commands/)
 
-**Function**: Flow or blend units across NURBS panels, creating an editable rsNurbsFacade by default.
-
-> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+**Function**: Map a folded panel or louver onto a set of four-sided surfaces. Repeat one unit or blend two units by location.
 
 **Run**: Enter `rsTileQuadNurbsBlend` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
 
-1. Open Tile Quad NURBS Blend and pick the target panels, base surface, and Unit A.
-2. Unit B may be the same as A. For a gradient, provide B and attractor curves, then shape the transition with the embedded GraphMapper or a picked mapping curve.
-3. Set sampling, Rotate 90°, Reverse Z, and Hide Original Panels while checking the live preview.
-4. Keep Generate rsNurbsFacade Object enabled and Apply for an editable facade. Disable it to output ordinary geometry.
-5. Select the finished facade to edit it in Properties, or run rsNurbsFacade for the full editor.
+Destination panels receive the units. The base surface defines the original placement. Align both prototypes to the same base.
 
-**Parameters**:
+<ClientShot command file="rsTileQuadNurbsBlend-en.png" alt="rsTileQuadNurbsBlend · Generate NURBS Gradient Skin" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Try a facade library example or select destination panels followed by the base surface.
+2. Choose A twice to repeat it. For a gradient, choose a matching second prototype B and pick attractor curves.
+3. Check orientation and mirroring in the preview. Add points on the graph to control how fast the shape changes.
+4. Apply. Select the resulting object and open Properties or run [rsNurbsFacade](./rsNurbsFacade) for revisions.
+
+## Example output
+
+![A folded preset on 24 panels with one attractor and center sampling. Compare the fold angle from column to column.](../../assets/rsTileQuadNurbsBlend/result.png)
+*A folded preset on 24 panels with one attractor and center sampling. Compare the fold angle from column to column.*
+
+> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Generate rsNurbsFacade object | Generate rsNurbsFacade object | toggle | true | true / false | Enabled by default. Stores the full inputs and recipe for later editing. Disable for ordinary geometry. |
-| Blend sampling | Blend sampling | list | Flowed A Unit Samples | Flowed A Unit Samples / Target Panel Center | Controls how A/B blend weights are sampled. |
-| Rotate 90° / Reverse Z | Rotate 90° / Reverse Z | toggle | false | true / false | Adjust the base-surface direction and unit orientation. |
-| GraphMapper / mapping curve | GraphMapper / mapping curve | editor | Current panel setting | Embedded editor / Pick curve | Edit the transition in the panel or use a picked mapping curve. |
-| Hide panels | Hide panels | toggle | false | true / false | Controls the visibility of original panels during creation. |
-| Group faces by index | Group faces by index | toggle | false | true / false | Used for ordinary output or later Bake. Dedicated Explode still outputs complete units. |
+| Sampling | Sampling | Option | Flowed A samples | Flowed samples / Panel center | A center sample gives one weight per panel. |
+| Direction / mirror | Direction / mirror | Option | Original / Off | Quarter turns, mirror U or V | Reverse Z for inside-out relief. |
+| Hide panels / group by face index | Hide panels / group by face index | Option | Off / Off | On / Off | Hide the source panels or group matching face indices across units. |
 
-**Output**: An editable rsNurbsFacade containing complete units by default, or ordinary geometry when the parametric-output option is disabled.
+**Output**: Creates a parametric facade by default. Clear the option for ordinary units.
 
-**Notes**: Creation and editing are separate entries: rsTileQuadNurbsBlend creates a facade and rsNurbsFacade edits it. The original creation command remains available. A/B units must have compatible types and structures; Brep, Mesh, and SubD are supported.
-
-The facade stores its units, base surface, panels, and mapping settings internally, so deleting the original inputs does not remove its editing capability. To edit an internal unit, extract it, make your changes, select the facade again, and use Pick and Update. Extracted objects do not update the facade automatically. For a local replacement, pick a facade position and then an undeformed unit. If newly picked panels cannot be matched to existing local replacements, resolve or explicitly clear those replacements.
-
-Bake retains the parametric facade and adds ordinary geometry. Explode, including rsNurbsFacadeExplode, removes the facade and outputs complete Brep, Mesh, or SubD units; one Undo restores it. Use the dedicated explode tool because Rhino Explode does not directly support this parametric object.
-
-Use Read Geometry in Properties for Make2D, duplicate edges, and duplicate borders without baking first. These tools read the saved result. Duplicate Edges rejects mixed inputs containing Mesh geometry. Current-version 3dm files store parameters and exact results. Bake before copying to another document, placing the result in a block, importing or inserting it elsewhere, saving to an older version, or exchanging it with other software. After a model-unit change, cached geometry can still be displayed, baked, or exploded; restore matching units before rebuilding. Legacy one-shot tiling has no complete recipe and must be recreated from its inputs.
+**Notes**: Match unit types and structure by reshaping a copy. Canceling the preview leaves loaded library inputs in the document.
 
 **Tutorial videos**:
 

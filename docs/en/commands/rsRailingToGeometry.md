@@ -1,20 +1,30 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsRailingToGeometry: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/4ff940d5-01c9-594e-b034-46b6ef7f2b6f.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/4ff940d5-01c9-594e-b034-46b6ef7f2b6f.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsRailingToGeometry · Convert Railings to Ordinary Geometry
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsRailingToGeometry: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/4ff940d5-01c9-594e-b034-46b6ef7f2b6f.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/4ff940d5-01c9-594e-b034-46b6ef7f2b6f.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsRailingToGeometry · Convert Railing to Geometry
 
-> Module: Architecture / Building Elements
+> [rsMenu](./rsMenu) → **Architecture** → Convert Railing to Geometry
 
 [← Back to command index](/en/commands/)
 
-**Function**: Convert rsRailing to complete ordinary geometry, removing the source with single-step Undo.
+**Function**: Convert a parametric railing to closed Breps for cutting posts, editing panels or exchanging geometry. Conversion deletes the source railing. Copy it first if you need to retain parameters.
 
 **Run**: Enter `rsRailingToGeometry` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsRailingToGeometry/example.svg'
+</script>
+
+## Worked example
+
+Compare the input on the left with the result on the right. Select the markers for details.
+
+<ClientShot command :image-src="viewportImage" file="rsRailingToGeometry-en.png" alt="rsRailingToGeometry · Convert Railing to Geometry" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Select one or more parametric rsRailing objects and run rsRailingToGeometry.
 2. Outputs all members of the applied design as ordinary closed Breps and removes the parametric sources.
 3. Use Rhino solid-editing tools on the converted result. One Undo restores the parametric railings.
 
-**Parameters**:
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |

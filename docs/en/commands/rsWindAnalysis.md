@@ -1,19 +1,20 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsWindAnalysis: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/48103e7c-9edd-5319-a4fc-80cf6b0eae3e.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/48103e7c-9edd-5319-a4fc-80cf6b0eae3e.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsWindAnalysis · Wind environment analysis
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsWindAnalysis: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/48103e7c-9edd-5319-a4fc-80cf6b0eae3e.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/48103e7c-9edd-5319-a4fc-80cf6b0eae3e.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsWindAnalysis · Wind Environment Analysis
 
-> Module: Analysis / Building Performance Analysis
+> [rsMenu](./rsMenu) → **Analysis** → Wind Environment Analysis
 
 [← Back to command index](/en/commands/)
 
-**Function**: Use a modeless panel to calculate 2D concept or 3D wind fields, preview speed colors, a legend and animated trails, and query sample values. Bake the colored mesh, legend and static direction lines to Rhino when ready.
-
-![An earlier wind analysis panel and horizontal speed slice around buildings](../../assets/rsWindAnalysis/wind-analysis-panel-20260920.png)
-*Earlier interface. The palette highlights low-speed areas and white trails indicate direction. This preview reached its 1,200-step limit before convergence.*
-
-> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+**Function**: Compare building gaps with Concept2D at the same elevation. Switch to EngineeringCFD to study building height and three-dimensional flow.
 
 **Run**: Enter `rsWindAnalysis` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
+
+Switch between the two images to compare controls for the same single-direction study.
+
+<ClientShot command file="rsWindAnalysis-en.png" alt="rsWindAnalysis · Wind Environment Analysis" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Run rsWindAnalysis to open the modeless panel. Defaults are Simple, Concept2D and Quick; select Expert for all parameters.
 2. Use Select / Update Buildings for meshes, Breps, extrusions, SubDs or blocks. Exclude the boundary and previous result planes. Geometry is snapshotted; reselect after editing.
@@ -23,7 +24,14 @@
 6. Inspect the speed colors, legend and status. Use Query Speed to read the nearest sample; enable animated trails, display smoothing or grid diagnostics as needed.
 7. Click Bake / Write to Document to add the colored mesh, legend and static direction lines with Undo support. Diagnostic views cannot be baked, and each result can be baked only once.
 
-**Parameters**:
+## Example output
+
+![An earlier wind analysis panel and horizontal speed slice around buildings](../../assets/rsWindAnalysis/wind-analysis-panel-20260920.png)
+*Earlier interface. The palette highlights low-speed areas and white trails indicate direction. This preview reached its 1,200-step limit before convergence.*
+
+> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+
+## Parameters
 
 ### Common settings
 
@@ -87,7 +95,9 @@ These controls present and inspect results from either mode. Colors, display smo
 | emptyTunnel | emptyTunnel | toggle | Off | On / Off | Excludes buildings from the computation; 3D retains ground and domain. Does not delete Rhino objects. |
 | showGrid | showGrid | toggle | On | On / Off | Temporary grid lines: solver grid in 2D, output grid in 3D; dense grids use a reduced line preview. |
 
-**Notes**: The panel switches its parameter area with the active solver mode. The screenshot shows part of the simple Concept2D interface. Its 48.90-degree direction, 3 m analysis height and 800 trails are example settings rather than defaults.
+**Output**: Use a modeless panel to calculate 2D concept or 3D wind fields, preview speed colors, a legend and animated trails, and query sample values. Bake the colored mesh, legend and static direction lines to Rhino when ready.
+
+**Notes**: The earlier example illustrates colours and trails. See the two solver views above for current controls.
 
 ## Interface layout
 

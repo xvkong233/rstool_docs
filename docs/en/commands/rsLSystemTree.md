@@ -1,19 +1,20 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsLSystemTree: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/1190a0d8-1e10-59fd-b2de-abc3a29c979a.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/1190a0d8-1e10-59fd-b2de-abc3a29c979a.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsLSystemTree · L-system Tree
 
-> Module: Fun / Plant Generation
+> [rsMenu](./rsMenu) → **Fun** → L-system Tree
 
 [← Back to command index](/en/commands/)
 
-**Function**: Generate a naturally branching skeleton or smooth branches from a chosen root, as centerlines, SubD, or mesh. Results are grouped on the current layer.
-
-![rsLSystemTree settings panel and smooth branch preview using the Broad 3D crown preset](../../assets/rsLSystemTree/image1.png)
-*Broad 3D crown example: 3 m height, 6 branch levels, 48° angle, and 100% spatial spread create an open three-dimensional crown. Adjust the shape and output in the panel on the left.*
-
-> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+**Function**: Pick a root to grow branching centerlines or tapered mesh or SubD branches.
 
 **Run**: Enter `rsLSystemTree` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
+
+Start with the crown silhouette. Keep the seed fixed to compare branching levels.
+
+<ClientShot command file="rsLSystemTree-en.png" alt="rsLSystemTree · L-system Tree" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Enter rsLSystemTree and pick the tree root in the viewport to open the settings panel.
 2. Choose a preset close to the desired shape, then adjust height, branching, and branch thickness.
@@ -21,7 +22,17 @@
 4. Choose Centerlines, SubD, or Mesh. Enable Keep centerlines if you want to edit the skeleton later.
 5. Click Create to add grouped results to the current layer, or Cancel to discard the preview.
 
-**Parameters**:
+## Example output
+
+![Branch skeletons with the same seed and 3 levels on the left versus 6 on the right.](../../assets/rsLSystemTree/result.png)
+*Branch skeletons with the same seed and 3 levels on the left versus 6 on the right.*
+
+![rsLSystemTree settings panel and smooth branch preview using the Broad 3D crown preset](../../assets/rsLSystemTree/image1.png)
+*Broad 3D crown example: 3 m height, 6 branch levels, 48° angle, and 100% spatial spread create an open three-dimensional crown. Adjust the shape and output in the panel on the left.*
+
+> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+
+## Parameters
 
 ### Tree shape and branching
 
@@ -60,8 +71,6 @@ Branches with thickness have smooth junctions. Choose an output for your next st
 | Output | Output | option | Mesh | Centerlines / SubD / Mesh | Use centerlines for further modeling, SubD for editing smooth branches, or mesh for scene placement. |
 | Keep centerlines | KeepLines | toggle | Off | On / Off | Also outputs skeleton curves when creating SubD or mesh geometry. |
 
-**Notes**: New seed changes only the random seed; Reset restores the initial settings. This command creates trunks and branches without leaves. The screenshot uses Broad 3D crown, so its values differ from the initial defaults.
+**Output**: Generate a naturally branching skeleton or smooth branches from a chosen root, as centerlines, SubD, or mesh. Results are grouped on the current layer.
 
-More branch levels and higher mesh density increase geometry. Start with fewer levels to establish the silhouette, then add detail. If dimensions or tips are too small, check height, diameter, and document tolerance as prompted. If smooth geometry fails, use Centerlines to retain the skeleton.
-
-Mesh resolution does not change centerline or SubD tree output. After changing the seed or output type, wait for the new preview before generating.
+**Notes**: Try another seed or restore defaults. Trees include trunks and branches without leaves. Lower the level count for lighter geometry. For very thin tips, check dimensions and tolerance or use centerlines.

@@ -1,14 +1,24 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsFlattenBlockElevation: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0e441c46-1bb1-53b6-887e-dc681ae594b5.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0e441c46-1bb1-53b6-887e-dc681ae594b5.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsFlattenBlockElevation · Flatten Block Elevation
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsFlattenBlockElevation: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0e441c46-1bb1-53b6-887e-dc681ae594b5.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0e441c46-1bb1-53b6-887e-dc681ae594b5.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsFlattenBlockElevation · Flatten Elevation
 
-> Module: Utilities / Block Operations
+> [rsMenu](./rsMenu) → **Transform** → Flatten Elevation
 
 [← Back to command index](/en/commands/)
 
-**Function**: Replaces the selected block instances with independent flattened copies whose leaf objects all lie at the specified world Z elevation; unselected instances and original definitions remain unchanged.
+**Function**: Flatten linework at different heights within imported CAD symbols to one elevation. Three-dimensional shapes lose their depth.
 
 **Run**: Enter `rsFlattenBlockElevation` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsFlattenBlockElevation/example.svg'
+</script>
+
+## Worked example
+
+Use this for plan drawings. To move an intact model onto terrain use [rsMoveProject](./rsMoveProject).
+
+<ClientShot command :image-src="viewportImage" file="rsFlattenBlockElevation-en.png" alt="rsFlattenBlockElevation · Flatten Elevation" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Run rsFlattenBlockElevation from the command line
 2. Select one or more block instances to flatten; preselection and group selection are supported, while sub-object selection is disabled
@@ -17,11 +27,13 @@
 5. An independent block definition is created for each selected instance, and the original instance is replaced with the new block
 6. After processing, the new blocks are selected and the command line reports the number processed and the target elevation
 
-**Parameters**:
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
 | Target Elevation | TargetElevation | double | Previous value (0 on first use) | Any valid finite number, in the current Rhino document units | The world Z coordinate of all block contents is set to this value, while the world X and Y coordinates remain unchanged. |
+
+**Output**: Replaces the selected block instances with independent flattened copies whose leaf objects all lie at the specified world Z elevation; unselected instances and original definitions remain unchanged.
 
 **Notes**:
 

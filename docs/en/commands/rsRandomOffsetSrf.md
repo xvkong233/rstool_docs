@@ -1,28 +1,40 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsRandomOffsetSrf: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/a7e47a26-fbc0-5f9b-a4ba-2c0bcf75fefe.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/a7e47a26-fbc0-5f9b-a4ba-2c0bcf75fefe.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsRandomOffsetSrf · Random Offset Surfaces
 
-> Module: Geometry / Surfaces
+> [rsMenu](./rsMenu) → **Surface** → Random Offset Surfaces
 
 [← Back to command index](/en/commands/)
 
-**Function**: New offset surfaces or solids (Brep). The source objects remain; results are grouped and selected.
+**Function**: Give panels different depths along their normals, for example on a feature wall. You can also give the offsets solid thickness.
 
 **Run**: Enter `rsRandomOffsetSrf` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
 
-1. Enter rsRandomOffsetSrf in the Rhino command line to open the Random Offset Surfaces window.
-2. Click Pick Objects, select one or more surfaces or polysurfaces, and press Enter.
-3. Set the minimum and maximum thickness, choose a direction and whether to make solids, then adjust Extend if needed.
-4. Check the translucent viewport preview and click Generate when ready.
+Each object receives one random thickness. Separate the panels into individual objects for independent variation.
 
-**Parameters**:
+<ClientShot command file="rsRandomOffsetSrf-en.png" alt="rsRandomOffsetSrf · Random Offset Surfaces" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Click Pick Objects, select surfaces or polysurfaces and press Enter.
+2. Set minimum and maximum thickness in model units. Preview the positive side and check source normals if the direction looks wrong.
+3. Check side closure and corner joins, review the success count and click Generate.
+
+## Example output
+
+![Computed example. Fifteen panels offset to different depths along positive normals. Colours distinguish the solids.](../../assets/rsRandomOffsetSrf/result.png)
+*Computed example. Fifteen panels offset to different depths along positive normals. Colours distinguish the solids.*
+
+> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Minimum | Minimum | number | 0.1 m (converted to document units) | > 0 and ≤ maximum | Lower end of the random thickness range for each source object. A polysurface receives one thickness as a whole. |
-| Maximum | Maximum | number | 1 m (converted to document units) | ≥ minimum | Upper end of the range. The preview updates as you change it while the random sequence stays stable. |
-| Direction | Direction | option | Positive | Positive / Negative / Both sides (centered) | Offset to one side of the surface normal, or distribute the thickness equally on both sides. |
-| Solid | Solid | toggle | Yes | Yes / No | Create a solid with thickness. When off, create offset surfaces only; centered mode creates a surface on each side. |
-| Extend | Extend | toggle | Yes | Yes / No | Extend adjacent faces while offsetting to help resolve polysurface joins. |
+| Minimum / maximum | Minimum / maximum | Number | 0.1 / 1 m | 0 < minimum ≤ maximum | Initial values are converted to model units. Use equal limits for uniform depth. |
+| Direction | Direction | Option | Positive | Positive, negative or centred | Use Dir to check inconsistent normals. |
+| Solid / extend | Solid / extend | Option | Both on | Independent switches | Solid attempts to close sides. Extend deals with joins between adjacent faces. |
 
-**Notes**: Random thickness is assigned per source object, not per face of a polysurface. If an offset fails, try a smaller thickness or inspect the input surfaces; the window reports the failure count.
+**Output**: Keeps the originals and groups the successful offset surfaces or solids.
+
+**Notes**: Centred mode splits the total thickness. For 20 mm it offsets 10 mm each way. Each object keeps the same random proportion while the panel stays open.

@@ -1,17 +1,29 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsCircularizeSubD: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/45f4b7b0-ada6-533b-94c4-914c8db8b138.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/45f4b7b0-ada6-533b-94c4-914c8db8b138.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsCircularizeSubD · Circularize SubD
 
-> Module: SubD Tools / Editing Tools
+> [rsMenu](./rsMenu) → **SubD Assist** → Circularize SubD
 
 [← Back to command index](/en/commands/)
 
-**Function**: Circularize selected SubD vertex, edge, or face regions for openings and rounded local details.
+**Function**: Round an uneven SubD opening or end using its existing control net.
 
 **Run**: Enter `rsCircularizeSubD` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsCircularizeSubD/example.svg'
+</script>
 
-1. Preselect SubD vertices, edges, or faces using sub-object selection, or select them after running.
-2. Press Enter. Each object and connected region is analyzed, a plane is fitted, and control points are adjusted.
-3. Inspect the SubD and command-line report; use Undo if needed.
+## Worked example
 
-**Notes**: Select sub-objects, not the whole SubD. Each region needs at least three control points, a resolvable boundary, and a stable fitted plane. Degenerate selections fail validation. Boundary points are distributed evenly around a circle and interior points are relaxed by connectivity. This edits the SubD control net; it does not draw an exact NURBS circle. Objects are replaced together only after all preparation succeeds. No settings dialog is used.
+An eight-point loop before and after circularization. The dashed circle guides the eye and solid lines are control edges.
+
+<ClientShot command :image-src="viewportImage" file="rsCircularizeSubD-en.png" alt="rsCircularizeSubD · Circularize SubD" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Select SubD vertices, edges or faces. With points or edges alone, form an unbranched closed loop.
+2. Press Enter to fit a plane and reposition points for each connected region.
+3. Compare the cage and smooth surface for pinched faces around the opening.
+
+**Output**: Updates the SubD and reports region and control point counts.
+
+**Notes**: Each region needs at least three points. If fitting fails, check for missing edges, crossings or nearly collinear points.

@@ -1,6 +1,6 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsElevator: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/4dec889c-c7c5-57e6-bb0c-bff0dc6044c3.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/4dec889c-c7c5-57e6-bb0c-bff0dc6044c3.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsElevator · Elevators (2D / 3D)
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsElevator: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/4dec889c-c7c5-57e6-bb0c-bff0dc6044c3.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/4dec889c-c7c5-57e6-bb0c-bff0dc6044c3.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsElevator · Elevator (2D / 3D)
 
-> Module: Architecture / Building Elements
+> [rsMenu](./rsMenu) → **Architecture** → Elevator (2D / 3D)
 
 [← Back to command index](/en/commands/)
 
@@ -12,18 +12,24 @@ Create 2D and 3D elevators here. rsElevator2D is no longer a standalone command.
 
 :::
 
-**Function**: Place hosted elevators in 2D or 3D walls: plan symbols in 2D, or independent 3D objects with a hollow cabin, top and bottom slabs, frame, and double doors.
+**Function**: Place an elevator against a wall. In 2D it appears as a plan symbol. In 3D it has a cabin, frame and double doors. The wall opening follows the elevator.
 
 **Run**: Enter `rsElevator` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
 
-1. Run rsElevator and choose Automatic or a fixed 2D/3D mode.
-2. Choose a cabin preset or enter cabin width/depth and clear door width; in 3D set cabin and door heights.
-3. Move near a wall, check size, position, and direction in the preview, and click; continue placing.
-4. For precision use From start, From end, or Pier width. Esc or closing the panel finishes placement.
+Size the door first, then check the cabin footprint. Near a corner, the door may fit even when the cabin does not.
 
-**Parameters**:
+<ClientShot command file="rsElevator-en.png" alt="rsElevator · Elevator (2D / 3D)" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Use Auto or select 2D or 3D. Set door width and choose a cabin preset. Check both opening height and cabin height in 3D.
+2. Choose Pier for a fixed gap to a corner. To set the opening center along the wall axis, choose Start or End and then Center.
+3. Hover on the desired cabin side of the wall. Use Flip cabin side if it faces the wrong way.
+4. Check the viewport preview and click to place. Continue placing and press Esc to finish. Placed objects stay in the model.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -36,10 +42,4 @@ Create 2D and 3D elevators here. rsElevator2D is no longer a standalone command.
 
 **Output**: Independent parametric 2D/3D elevators and hosted openings.
 
-**Notes**: Dimensions are displayed in current Rhino model units; mm and m below describe equivalent physical sizes.
-
-No wall preselection is required: move near a wall and click its preview to place repeatedly. Automatic mode detects 2D or 3D walls; a fixed mode is also available. Results are independent parametric objects with host associations; moving, deleting, or editing them updates their wall openings.
-
-Legacy separate 2D commands have been merged into the unified entry while their entitlement keys remain compatible. Sizes must still satisfy wall-end, neighboring-opening, and clearance checks.
-
-`rsElevator2D` is merged into `rsElevator` and is no longer a separate Rhino command. Moving a 3D elevator retargets its host and updates both wall openings; deleting it restores the wall. Elevators can convert between dimensions with their host wall while retaining association and main dimensions.
+**Notes**: Pier width stops at the door edge. If the cabin will not fit near a wall end, move it inward and check its width. Moving a 3D elevator updates the openings in both walls.

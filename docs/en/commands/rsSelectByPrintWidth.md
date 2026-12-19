@@ -1,24 +1,31 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsSelectByPrintWidth: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/29ae1332-901e-55ee-8f8f-cf49ca312b2b.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/29ae1332-901e-55ee-8f8f-cf49ca312b2b.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsSelectByPrintWidth · Select by print width
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsSelectByPrintWidth: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/29ae1332-901e-55ee-8f8f-cf49ca312b2b.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/29ae1332-901e-55ee-8f8f-cf49ca312b2b.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsSelectByPrintWidth · Select By Print Width
 
-> Module: Organization & Selection / Selection
+> [rsMenu](./rsMenu) → **Selection** → Select By Print Width
 
 [← Back to command index](/en/commands/)
 
-**Function**: Selects all objects with the specified valid plot lineweight (with ByLayer resolution)
+**Function**: Find all objects that print at a given width, such as 0.25 mm. Objects set to By Layer use their layer’s print width.
 
 **Run**: Enter `rsSelectByPrintWidth` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
 
-1. Command line input rsSelectByPrintWidth
-2. Programs are grouped by effective line width (including accompanying layers)
-3. Select a line width in the pop-up list box
-4. After confirmation, select all objects of this line width
+The list groups effective print widths. Check counts in parentheses before choosing a row.
 
-**Parameters**:
+<ClientShot command file="rsSelectByPrintWidth-en.png" alt="rsSelectByPrintWidth · Select By Print Width" caption="Select a number for details or click the image to enlarge it." />
 
-| Display name | Parameter | Type | Default | Range | Description |
-| --- | --- | --- | --- | --- | --- |
-| Actual line width | PlotWeight | list | None | &lt;Default&gt; / 0.00mm (very fine / no printing) / specific value (such as 0.13mm) | Dialog options: The program groups by effective line width (including parsing with layers) and then pops up a list selection |
+## Step by step
 
-**Notes**: Use Rhino's native Dialogs.ShowListBox; line width grouping is determined by the actual line width in the scene, no numerical parameters
+1. Run the command to list widths used by selectable objects.
+2. Pick a width such as 0.25 mm and click Select.
+
+## Example output
+
+![Widths are exaggerated for clarity. Choosing the middle weight selects lines two and five.](../../assets/rsSelectByPrintWidth/example.svg)
+*Widths are exaggerated for clarity. Choosing the middle weight selects lines two and five.*
+
+> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+
+**Output**: Matching objects replace the current selection.
+
+**Notes**: Check print properties. Lines with identical screen weights can belong to different print groups.

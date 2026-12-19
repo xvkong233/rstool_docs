@@ -1,28 +1,36 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsThreeBody: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/1afd4c79-b6c6-51ab-bc09-8e9c6d12f0cb.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/1afd4c79-b6c6-51ab-bc09-8e9c6d12f0cb.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsThreeBody · Three-body motion simulation
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsThreeBody: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/1afd4c79-b6c6-51ab-bc09-8e9c6d12f0cb.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/1afd4c79-b6c6-51ab-bc09-8e9c6d12f0cb.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsThreeBody · Three-Body Simulation
 
-> Module: Fun / Interactive Entertainment
+> [rsMenu](./rsMenu) → **Fun** → Three-Body Simulation
 
 [← Back to command index](/en/commands/)
 
-**Function**: Real-time preview of three-body gravitational motion (sphere + trajectory + velocity vector), and Bake trajectory as NURBS curve
+**Function**: Simulate three bodies under gravity and save selected moments as Rhino curves.
+
+**Run**: Enter `rsThreeBody` in the Rhino command line (opens a settings window).
+
+## Panel guide
+
+Start with the figure eight. Set the trail length under Display and trails and bake the result when ready.
+
+<ClientShot command file="rsThreeBody-en.png" alt="rsThreeBody · Three-Body Simulation" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Choose a preset and start. Pause to inspect trails and velocity arrows.
+2. Reset and restart after changing initial speed or Z perturbation.
+3. Enable recording, run the simulation and click Bake trails to save the paths.
+
+## Example output
+
+![Figure eight at steps 180 and 700 of the same run. The three trails trace out the full loop.](../../assets/rsThreeBody/result.png)
+*Figure eight at steps 180 and 700 of the same run. The three trails trace out the full loop.*
 
 ![rsThreeBody Simulation dialog box and running viewport: The title of the Eto window on the right is "Three-Body Motion Simulation (Three-Body)", which is divided into three areas: ① Initial default (drop-down = random) ② Physical parameters (m1=1.000 / m2=1.000 / m3=1.000 / Gravitational constant G=0.8000 / Time step dt=0.0031 / Initial velocity magnification = 1.200 / Z-axis disturbance = 0.000) ③ Display and simulation (display scaling = 30.00 / sphere radius = 1.000 / steps per frame = 4 / trajectory length = 2000 / ✓ record trajectory / ✓ display velocity vector); bottom status line "Default random steps 2820"; button area: pause / reset / Bake trajectory / close; left Rhino The viewport shows three spheres of different colors (green/blue/red) flying around each other along the colored trajectory lines, each with a white speed vector arrow.](../../assets/rsThreeBody/image1.png)
 *Three-body motion simulation: The dialog box sets the 3-body mass + gravitational constant G + time step dt + initial velocity magnification + Z-axis perturbation, real-time preview of the three-ball mutual orbit and supports Bake as a NURBS curve*
 
 > Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
 
-**Run**: Enter `rsThreeBody` in the Rhino command line (opens a settings window).
-
-**Workflow**:
-
-1. Command line input rsThreeBody
-2. Open the three-body simulation Eto window
-3. Select initial preset (Figure 8/Equilateral Triangle/Random)
-4. Adjust physical and display parameters
-5. Click to start/pause real-time preview
-6. (Optional) Click Bake trace to generate as NURBS curve
-
-**Parameters**:
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -41,6 +49,6 @@
 | Show velocity vector | ShowVelocity | toggle | true | on/off | Whether to draw speed direction arrows |
 | Initial default | Preset | list | Figure8 | Figure8/Lagrange/Random | Initial condition preset |
 
-**Notes**: Use RK4 integration; classic default (figure 8/equilateral triangle) is a stable solution
+**Output**: Bakes recorded trails as NURBS curves.
 
-Step count shows simulation progress. Check the separate creation message to confirm that paths were written.
+**Notes**: Changing the preset pauses and resets the simulation. A preview alone creates no objects.

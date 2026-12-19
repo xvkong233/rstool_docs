@@ -1,25 +1,42 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsAutoPlanarSrf：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/3837080f-034d-5a02-b232-be07ba3deeec.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/3837080f-034d-5a02-b232-be07ba3deeec.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsAutoPlanarSrf · 一键封面
 
-> 模块：几何 / 曲面
+> [rsMenu](./rsMenu) → **曲面** → 一键封面
 
 [← 返回命令目录](/commands/)
 
-**功能**：从相交、嵌套或有小缝的平面线稿中识别围合区域，点选需要的部分，一次生成独立平面。
+**功能**：把平面线稿里围住的区域一次做成面。比如导入一张平面图，可以只给需要的房间封面，把中庭留空。
 
 **调用**：在 Rhino 命令行输入 `rsAutoPlanarSrf`（命令行交互）
 
-**交互流程**：
+<script setup>
+import viewportImage from '../assets/rsAutoPlanarSrf/example.svg'
+</script>
 
-1. 选中线稿。彩色区域默认全选，橙线表示自动补缝，红色感叹号提示未解决的问题。
-2. 单击区域内部切换取舍。例如两个套在一起的矩形，点掉中心区域，就能留出一个洞。
-3. 漏面时先检查补缝距离，必要时进入局部修线。重新计算后会再次全选，请复查要留空的位置。
-4. 按 Enter 在当前图层生成独立平面，Esc 取消封面。
+## 操作示意
 
-**参数**：
+在 Rhino 视口里直接点选。下图用颜色区分要生成的面，虚线框表示取消选择的区域。
+
+<ClientShot command :image-src="viewportImage" file="rsAutoPlanarSrf-zh.png" alt="rsAutoPlanarSrf · 一键封面" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 选择轮廓和分隔线，按 Enter。命令会识别线条所在的平面、相交的边界和内圈，命令行会汇报区域数和未处理问题。
+2. 预览默认全选，单击可以取消或恢复某个区域。只想做少数几个房间时，先「全部取消」，再逐个点选。
+3. 遇到漏面，先看缺口。小缝可调整最大补缝距离，复杂线头用「局部修线」。回到预览后检查孔洞和选中数量，按 Enter 生成。
+
+## 效果示例
+
+![实算示例。用外框、内框和三条分隔线生成四块平面，左侧内框留空。颜色仅用于区分结果。](../assets/rsAutoPlanarSrf/result.png)
+*实算示例。用外框、内框和三条分隔线生成四块平面，左侧内框留空。颜色仅用于区分结果。*
+
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 最大补缝距离 | MaxGap | 长度 | 首次为绝对公差的 10 倍 |  | 以模型绝对公差为下限。过大可能封住原本想留的缝。 |
-| 局部修线 | EditCurves | 操作 |  |  | 悬停查看线头修复方案，单击确认。按 Enter 或 Esc 返回封面预览。 |
+| 最大补缝距离 | MaxGap | 数值 | 首次为模型公差的 10 倍 | 不小于模型公差 | 控制自动尝试连接小缺口的范围。 |
+| 区域选择 | SelectAll / SelectNone | 选项 | 全选 | 全选、全不选、单击切换 | 点预览面可反复切换。 |
+| 局部修线 | EditCurves | 选项 | 按需 | 当前选线范围 | 进入 [查找线头](./rsFindCurveGaps) 的交互修复流程。 |
 
-**备注**：自动补缝只在计算副本上进行。手动确认的修线会修改原线，取消封面后仍保留，可单独撤销。
+**输出**：每个选中的区域生成独立平面，保留原始曲线。
+
+**备注**：**局部修线会改动源线。** 退出封面预览后，已经确认的修线仍然保留，可单独撤销。模型中有刻意留出的开口时，别把补缝距离设得过大。

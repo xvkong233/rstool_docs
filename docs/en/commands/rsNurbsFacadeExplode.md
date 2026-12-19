@@ -1,26 +1,29 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsNurbsFacadeExplode: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/c9842c80-5d44-5824-86da-1b9f8cd5cbde.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/c9842c80-5d44-5824-86da-1b9f8cd5cbde.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsNurbsFacadeExplode · Explode a NURBS Facade
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsNurbsFacadeExplode: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/c9842c80-5d44-5824-86da-1b9f8cd5cbde.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/c9842c80-5d44-5824-86da-1b9f8cd5cbde.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsNurbsFacadeExplode · Explode Parametric Facade
 
-> Module: Paneling & Facades
+> [rsMenu](./rsMenu) → **Facade** → Explode Parametric Facade
 
 [← Back to command index](/en/commands/)
 
-**Function**: Convert rsNurbsFacade to complete ordinary geometry, removing the source with single-step Undo.
+**Function**: Convert one parametric facade into individually editable units for a modeling handoff.
 
 **Run**: Enter `rsNurbsFacadeExplode` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsNurbsFacadeExplode/example.svg'
+</script>
 
-1. Select one existing rsNurbsFacade, or run the command and pick one when prompted.
-2. Explode outputs complete ordinary units and removes the source facade.
-3. Use one Undo to restore the parametric source.
+## Worked example
 
-**Parameters**:
+The left side selects as a single facade. On the right each complete unit is independently selectable.
 
-| Display name | Parameter | Type | Default | Range | Description |
-| --- | --- | --- | --- | --- | --- |
-| Source | Source | object | Existing parametric object | rsNurbsFacade | Reads the applied, saved design rather than uncommitted preview changes. |
-| Source handling | Source handling | action | Remove parametric source | Single-step Undo / Redo | Outputs complete ordinary members and removes the parametric source. Parameter editing is no longer available on converted geometry. |
+<ClientShot command :image-src="viewportImage" file="rsNurbsFacadeExplode-en.png" alt="rsNurbsFacadeExplode · Explode Parametric Facade" caption="Select a number for details or click the image to enlarge it." />
 
-**Output**: Complete ordinary Brep, Mesh, or SubD units; the source facade is removed.
+## Step by step
 
-**Notes**: This is the Explode operation from facade Properties. Complete Brep units are not split into separate faces. Use Bake in Properties to add an ordinary copy while retaining the facade. Rhino Explode is not a direct replacement.
+1. Apply pending edits first. Use Bake in Properties instead if you want to keep the source.
+2. Select one rsNurbsFacade object before running the command or pick it when prompted.
+3. Pick an individual unit to check the output.
+
+**Output**: Creates ordinary Brep, mesh or SubD units and removes the original facade.
+
+**Notes**: Use Rhino Undo to restore parametric editing immediately after exploding. Only applied geometry is included.

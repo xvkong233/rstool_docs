@@ -1,21 +1,32 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsIndoorWindAnalysis：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/526bbfd0-c510-52e0-a704-467a4fb097a3.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/526bbfd0-c510-52e0-a704-467a4fb097a3.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsIndoorWindAnalysis · 室内自然通风分析
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsIndoorWindAnalysis：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/526bbfd0-c510-52e0-a704-467a4fb097a3.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/526bbfd0-c510-52e0-a704-467a4fb097a3.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsIndoorWindAnalysis · 室内风环境分析
 
-> 模块：分析 / 建筑物理分析
+> [rsMenu](./rsMenu) → **分析** → 室内风环境分析
 
 [← 返回命令目录](/commands/)
 
-**功能**：预览室内自然通风，查看速度场、开口流量及房间直接进风换气次数。
+**功能**：分析风从哪扇窗进入、能否穿过相邻房间，再看各房间的风速切片和直接室外进风换气次数。
 
 **调用**：在 Rhino 命令行输入 `rsIndoorWindAnalysis`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
+
+下图是插件界面测试中的中文面板。把房间内的空气建成实体，门窗用开口面表示。
+
+<ClientShot command file="rsIndoorWindAnalysis-zh.png" alt="rsIndoorWindAnalysis · 室内风环境分析" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 选择封闭的房间空气体积。窗门通向室外的开口放在房间外壁上，房间之间的连通口放在两房间共用边界上。按需选择家具或封闭障碍物。
 2. 点“检查室内输入”，根据提示修正房间和开口。设置风向、参考风速与体素、输出采样间距。
 3. 点“开始室内分析”。查看室内速度切片、各开口的流量和解析覆盖情况。需要看清被墙挡住的切片时勾选“在模型前显示室内切片”。
 4. 需要把速度切片留在文件内时点 Bake／写入文档。可以先用“打开示例并分析”了解输入和结果。
 
-**参数**：
+## 效果示例
+
+![输入示意。橙线是室外开口，蓝线是两室连通口。右侧箭头只示意空气路径。](../assets/rsIndoorWindAnalysis/example.svg)
+*输入示意。橙线是室外开口，蓝线是两室连通口。右侧箭头只示意空气路径。*
+
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |

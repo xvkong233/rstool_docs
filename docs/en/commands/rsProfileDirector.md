@@ -1,6 +1,6 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsProfileDirector: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/c11eaa75-ee8e-57f9-bdf6-8f7b23a8074e.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/c11eaa75-ee8e-57f9-bdf6-8f7b23a8074e.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsProfileDirector · Profile Director
 
-> Module: Section Management / Profile Director
+> [rsMenu](./rsMenu) → **Assist** → Profile Director
 
 [← Back to command index](/en/commands/)
 
@@ -14,22 +14,30 @@ To apply a complete style, run `rsProfileDirector` in Rhino and click **Open sty
 
 For asset downloads and library management, see [Profile Director Libraries](/en/client/profile-director).
 
-**Function**: Generate profiles, components, and spans along paths. Version 2.0 retains the Rhino parameter panel and unifies the style, component, and profile libraries in the client.
-
-![Profile Director main interface: railing preview generated along the path array in the Rhino view on the left, section/component parameter panel on the right](../../assets/rsProfileDirector/image1.png)
-*Profile Director main interface (array railing sections and vertical components along a curved path)*
-
-> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+**Function**: Build railings, walls or trim along a path. To apply a style, run rsProfileDirector in Rhino and open the style library at the top of the panel.
 
 **Run**: Enter `rsProfileDirector` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
+
+Choose the path and style above. Switch between profiles, components and spans below. The illustration has no assets selected yet. Add an entry to edit its settings.
+
+<ClientShot command file="rsProfileDirector-en.png" alt="rsProfileDirector · Profile Director" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Run rsProfileDirector in the target Rhino file and click Open style library near the top of the panel.
 2. Select a style in the client and click Use style. To replace a single component or profile, select its entry in Rhino first, then open the corresponding library.
 3. In Rhino, click Pick curve path to select an existing curve or Draw path to create one.
 4. Select an item first, then edit its profile, component, span, corner, and distribution settings in the corresponding panel.
 5. Click Preview to check direction and spacing, then click Generate to add the geometry to the model.
+
+## Example output
+
+![Profile Director main interface: railing preview generated along the path array in the Rhino view on the left, section/component parameter panel on the right](../../assets/rsProfileDirector/image1.png)
+*Profile Director main interface (array railing sections and vertical components along a curved path)*
+
+> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
 
 **Output**: Generated section sweeps and component/span instances along path array (can be baked as blocks or independent geometries)
 
@@ -52,7 +60,7 @@ See the [client library guide](/en/client/profile-director) for searching, previ
 <iframe class="rstool-video" src="https://player.bilibili.com/player.html?isOutside=true&aid=116918556236559&bvid=BV1HWNt6FEH5&cid=39940849872&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy" title="RsTool · Profile Director Section Path Array Operation Demonstration (Bilibili)"></iframe>
 *RsTool · Profile Director Section Path Array Operation Demonstration (Bilibili)*
 
-**Parameters**:
+## Parameters
 
 ### Main panel: paths, item lists, and preview
 

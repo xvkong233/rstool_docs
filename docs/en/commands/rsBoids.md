@@ -1,24 +1,33 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsBoids: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0ba85604-d89c-5a66-94f5-1f3fba3c3de2.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0ba85604-d89c-5a66-94f5-1f3fba3c3de2.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsBoids · Boids Simulation
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsBoids: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0ba85604-d89c-5a66-94f5-1f3fba3c3de2.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0ba85604-d89c-5a66-94f5-1f3fba3c3de2.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsBoids · Flocking Simulation
 
-> Module: Physics Simulation / Dynamics
+> [rsMenu](./rsMenu) → **Physical** → Flocking Simulation
 
 [← Back to command index](/en/commands/)
 
-**Function**: Group motion particles (trajectory curve, which can be Bake as NURBS curve; or instance objects can be placed in batches by position)
-
-> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+**Function**: Simulate a flock, extract curves showing collective turns or place instances at the agents’ positions.
 
 **Run**: Enter `rsBoids` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
 
-1. Pop up the group motion simulation form (Eto Forms)
-2. Draw simulation boundary Box
-3. (Optional) Emit particles from surfaces/grids, pick up obstacle avoidance objects, attraction sources and instance objects
-4. Set separation/alignment/aggregation and other group parameters and presets
-5. Start a real-time preview of the simulation, Bake trajectory curves or place instances in batches by particle position
+The boundary box is required. Draw it to start with random positions for a trail study.
 
-**Parameters**:
+<ClientShot command file="rsBoids-en.png" alt="rsBoids · Flocking Simulation" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Draw the bounds and optionally select an emitter surface or mesh inside.
+2. Tune separation, alignment and cohesion. Record trails and start the simulation.
+3. Generate trail curves or choose a source object and generate instances.
+
+## Example output
+
+![Eighteen agents at two stages of the same run. Short initial trails develop into collective turns.](../../assets/rsBoids/result.png)
+*Eighteen agents at two stages of the same run. Short initial trails develop into collective turns.*
+
+> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -34,6 +43,8 @@
 | steps per frame | stepsPerFrame | integer | 1 | 1 – 10 | The number of simulation steps advanced each time the interface is refreshed |
 | track length | trailLength | integer | 500 | 2 – 5000 | The number of track points retained by each particle |
 | Parameter preset | preset | list | Balanced | Balanced / TightFlock / LooseWander / FastSchool | Apply a set of group motion parameters with one click |
+
+**Output**: Group motion particles (trajectory curve, which can be Bake as NURBS curve; or instance objects can be placed in batches by position)
 
 **Notes**: Boundary Box is required; supports emission from surfaces, obstacle avoidance, attraction sources, and Block/SubD instances.
 

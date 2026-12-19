@@ -1,19 +1,25 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsDeleteLayer: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/d414aa18-52b9-5abc-9e85-5282e23b1312.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/d414aa18-52b9-5abc-9e85-5282e23b1312.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDeleteLayer · Delete layer
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsDeleteLayer: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/d414aa18-52b9-5abc-9e85-5282e23b1312.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/d414aa18-52b9-5abc-9e85-5282e23b1312.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDeleteLayer · Delete Layer
 
-> Module: Organization & Selection / Layers
+> [rsMenu](./rsMenu) → **Layer** → Delete Layer
 
 [← Back to command index](/en/commands/)
 
-**Function**: Delete selected layers
+**Function**: Remove unwanted layers and their children. If a layer contains shared block members, instances on other layers may also be removed.
 
 **Run**: Enter `rsDeleteLayer` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
 
-1. Command line input rsDeleteLayer
-2. In the pop-up layer selection dialog box, select the layer you want to delete.
-3. Confirm deletion
+Only Study was selected, but Window-01 also appears in the dialog. Inspect the definitions and outside instances before proceeding.
 
-**Notes**: The layer hierarchy relationship will be processed before deletion. Please pay attention to whether the sublayers are deleted together.
+<ClientShot command file="rsDeleteLayer-en.png" alt="rsDeleteLayer · Delete Layer" caption="Select a number for details or click the image to enlarge it." />
 
-Review the affected items, especially nested blocks and shared instances outside the selection. Scroll or copy a long list before confirming.
+## Step by step
+
+1. Select the layers to delete. Selecting a parent includes all descendants.
+2. Review layer paths, object counts, block names and outside instances. Check the replacement layer if the current layer is included.
+3. Cancel if anything must stay. Otherwise click Delete.
+
+**Output**: Deletes the listed layers, objects and related definitions. Rhino Undo reverts the operation.
+
+**Notes**: Use [rsCloseObjLayer](./rsCloseObjLayer) to hide contents temporarily. Check external references or nested dependencies if deletion is blocked.

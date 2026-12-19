@@ -1,6 +1,6 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsDoubleFlightStairs：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/63bb5137-e912-541e-a874-2ad435f4f59b.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/63bb5137-e912-541e-a874-2ad435f4f59b.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDoubleFlightStairs · 双跑楼梯（二维／三维）
 
-> 模块：建筑 / 楼梯与坡道
+> [rsMenu](./rsMenu) → **建筑** → 双跑楼梯（二维／三维）
 
 [← 返回命令目录](/commands/)
 
@@ -15,18 +15,24 @@
 **功能**：统一生成双跑平面楼梯或三维楼梯。设置层高、期望步高、步深、梯宽和平台，预览会显示实际级数与步高。
 
 ![含平台和扶手的三维双跑楼梯](../assets/rsDoubleFlightStairs/image1.png)
-*双跑楼梯的三维效果。2.0 可先预览，再在同一窗口生成二维或三维楼梯。*
+*双跑楼梯的三维效果。2.0 可先预览，再在同一窗口生成二维或三维楼梯。 图中为旧版效果示例，新面板见下方。*
 
 **调用**：在 Rhino 命令行输入 `rsDoubleFlightStairs`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
+
+适合两跑之间有一个休息平台的折返楼梯。想放进现有楼梯间，先核对两跑梯宽加梯井净宽，再看平台够不够深。
+
+<ClientShot command file="rsDoubleFlightStairs-zh.png" alt="rsDoubleFlightStairs · 双跑楼梯（二维／三维）" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 输入 rsDoubleFlightStairs，在同一窗口选择二维绘图或三维建模。
 2. 拾取基点和方向点；切换模式时可保留该定位。
 3. 设置层高、踏步和平台，查看实际级数与步高；三维另设底厚与扶手。
 4. 预览确认后点击“生成”。生成参数对象后可在属性面板继续调整。
 
-**参数**：
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
@@ -48,8 +54,6 @@
 `rsStair2D` 已合并到该入口；首次默认二维，以后记住成功模式。二维用独立平面算法，不是把三维楼梯投影下来。
 
 三维双跑参数对象支持 `PointsOn`：两个基础线控制点用于改基点与朝向，梯长仍由踏步和平台尺寸决定。
-
-配图或视频可能来自旧版界面，2.0 请以本文的入口、模式和参数说明为准。
 
 切换已有楼梯的二维／三维表示时，在“楼梯参数”选目标表示，再点“转为二维楼梯”或“转为三维楼梯”。有未提交的尺寸修改时先应用或取消。三维参数楼梯若需要单独选取、随梯更新的扶手，可用 [rsStairRailing](/commands/rsStairRailing)。
 

@@ -1,33 +1,47 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsImageToCurve: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0b6eff7c-3113-5a27-bcd1-50d4c039566c.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0b6eff7c-3113-5a27-bcd1-50d4c039566c.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsImageToCurve · Convert image to curve
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsImageToCurve: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0b6eff7c-3113-5a27-bcd1-50d4c039566c.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0b6eff7c-3113-5a27-bcd1-50d4c039566c.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsImageToCurve · Image To Curve
 
-> Module: Geometry / Curves
+> [rsMenu](./rsMenu) → **Curve** → Image To Curve
 
 [← Back to command index](/en/commands/)
 
-**Function**: Trace an image into editable curves, from a complete architectural drawing to the outline of one selected region.
+**Function**: Trace images into editable Rhino curves. Turn an architectural photograph into linework, isolate one object or trace a black-and-white logo.
 
 **Run**: Enter `rsImageToCurve` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
 
-1. Choose an image. Try Threshold mask or VTracer for monochrome artwork, Structure edges for a facade photo, or Selected regions for one object.
-2. When selecting regions, leave some background in the box. Green points include and red points exclude. Use local Lineart or TEED for a full drawing.
-3. Check the yellow preview and adjust the threshold, speckles and target width. Click Generate and pick the insertion point to write curves to the mode’s layer.
+Choose an image and mode at the top left. The controls change with the mode. Look in the Rhino viewport for the yellow preview. Switch between four common setups below.
 
-**Parameters**:
+<ClientShot command file="rsImageToCurve-en.png" alt="rsImageToCurve · Image To Curve" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Choose an image and tracing mode. Set the width the artwork should have in your model.
+2. Start with the main outline. Adjust the threshold first, then filter speckles, texture or short fragments where available.
+3. For one object, use Selected regions and leave some background inside the box. Add green points to keep separate parts and red points to exclude the background.
+4. Inspect the preview, click Generate and pick an insertion point. Review the curves on the layer for that mode.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Trace mode | Trace mode | option |  | Threshold mask / Color edges / VTracer / Structure edges / Selected regions / Lineart / TEED | The available controls depend on the selected mode. |
-| Threshold | Threshold | option |  |  | Controls edge strength for structure or color edges, color tolerance for regions, and the brightness cutoff for threshold and VTracer. |
-| Noise filter | Speckles | double | 2 | 0-100 | Filter small area noise (0-100). The larger the value, the more fine areas will be ignored. |
-| Smooth corners | SmoothCorners | double | 1.0 | 0.00-1.34 | Corner smoothing strength, the larger the value, the smoother the corner. |
-| Optimize | Optimize | double | 0.20 | 0.00-1.00 | The degree of curve simplification. The larger the value, the fewer control points. |
-| reverse color | Invert | toggle | false |  | Invert foreground/background selection |
-| Contains edges | IncludeBorder | toggle | true |  | Whether to retain contours that adhere to the edges of the image |
-| target width | TargetWidth | double | 100.0 | 0.001-1000000.0 | Target width of generated curves in Rhino (model units) |
-| Texture suppression | Texture suppression | option |  |  | Suppress material textures in Structure edges or Selected regions. |
-| Min length and gap | Min length and gap | option |  |  | Reduce short fragments and bridge gaps. Excessive filtering can lose details such as window frames. |
-| Lineart resolution | Lineart resolution | option |  | 256–1024 px | Sets the longest inference side while preserving the aspect ratio. |
+| Target width | Target width | Number | 100 | 0.001–1,000,000 | Width of the entire image in model units. |
+| Threshold | Threshold | Number | Varies by mode | 0–100% | Lineart starts at 30% and TEED at 65%. Higher thresholds keep fewer lines in these modes. |
+| Speckles | Speckles | Number | 6 | 0–100 | Check small holes as you remove speckles. |
+| Smooth corners | Smooth corners | Number | 0 | 0–1.34 | Use less smoothing for sharp corners. |
+| Optimise | Optimise | Number | 0.05 | 0–1 | Check fine details after increasing simplification. |
+| Texture suppression | Texture suppression | Number | 1.8 | 0–4 | Reduce surface detail when tracing photos. |
+| Minimum length / bridge gaps | Minimum length / bridge gaps | Number | 4 / 2 in Lineart and TEED | 0–200 / 0–8 | Filter short lines first. Bridge gaps gradually and inspect corners. |
+| Lineart resolution | Lineart resolution | Number | 768 px | 256–1024 px | Increase resolution after checking the main outline. |
+| Invert / include border | Invert / include border | Option | Both off | Mode-specific | Invert pale artwork on dark backgrounds. Check the frame for objects touching the border. |
 
-**Notes**: Lineart and TEED can export the raw drawing as PNG. Raising the curve threshold reduces extracted lines and leaves the PNG unchanged. If saving fails, keep the outlines and use Save As.
+**Output**: Creates editable curves. Lineart and TEED can also export the raw prediction as a PNG, unaffected by the curve threshold.
+
+**Notes**:
+
+### Choosing among seven modes
+
+- **Full image.** Use Lineart for an overall drawing or TEED to retain more structural edges. Both run locally.
+- **Façades and colour blocks.** Structure edges suppresses texture before tracing continuous lines. Color edges finds boundaries between colours. Raising either threshold keeps stronger edges.
+- **Single object.** Selected regions uses colour and edges. A box alone keeps the largest connected region. Sensitivity sets colour tolerance.
+- **Monochrome logos.** Try Threshold mask or VTracer contours. The threshold sets the foreground brightness cutoff.

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <path d="M81 64h58v76h-58Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <path d="M166 64h58v76h-58Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <path d="M251 64h58v76h-58Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <path d="M81 179h58v76h-58Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <path d="M166 179h58v76h-58Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <path d="M251 179h58v76h-58Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <path d="M63 43h192v233h-192Z" stroke="#df5722" stroke-width="3" stroke-dasharray="9 6"/>
+    <path d="M491 64h58v76h-58Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <path d="M576 64h58v76h-58Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <path d="M661 64h58v76h-58Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <path d="M491 179h58v76h-58Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <path d="M576 179h58v76h-58Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <path d="M661 179h58v76h-58Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <path d="M473 43h192v233h-192Z" stroke="#df5722" stroke-width="3" stroke-dasharray="9 6"/>
+    <path d="M667 40h81v240h-81Z" stroke="#f8fafc" stroke-width="1" fill="#f8fafc"/>
+  </g>
+</svg>

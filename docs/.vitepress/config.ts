@@ -56,7 +56,7 @@ const slug = (name: string) =>
         .replace(/^-+|-+$/g, '')
     : name)
 
-function groupCommands(items: CmdItem[], geometry: string, fun: string) {
+function groupCommands(items: CmdItem[]) {
   const groups: CatGroup[] = []
   const indexes: Record<string, number> = {}
   for (const item of items) {
@@ -78,20 +78,6 @@ function groupCommands(items: CmdItem[], geometry: string, fun: string) {
     }
   }
 
-  const geometryGroup = groups.find((group) => group.cat === geometry)
-  if (geometryGroup) {
-    const sourcePriority = ['点', '曲线', '曲面', '网格', '对象变换']
-    const translatedPriority = sourcePriority.map(
-      (name) => english.subcategories[name] || name
-    )
-    const priority = geometry === '几何' ? sourcePriority : translatedPriority
-    geometryGroup.subOrder.sort(
-      (a, b) => priority.indexOf(a) - priority.indexOf(b)
-    )
-  }
-
-  const funIndex = groups.findIndex((group) => group.cat === fun)
-  if (funIndex >= 0) groups.push(groups.splice(funIndex, 1)[0])
   return groups
 }
 
@@ -103,12 +89,9 @@ const enItems = zhItems.map((item) => ({
   zh: english.commands[item.name]?.title || item.zh,
   desc: english.commands[item.name]?.desc || item.desc
 }))
-const zhGroups = groupCommands(zhItems, '几何', '趣味')
-const enGroups = groupCommands(
-  enItems,
-  english.categories['几何'] || 'Geometry',
-  english.categories['趣味'] || 'Fun'
-)
+// rsMenu gets its own shortcut above the menu categories.
+const zhGroups = groupCommands(zhItems.filter((item) => item.name !== 'rsMenu'))
+const enGroups = groupCommands(enItems.filter((item) => item.name !== 'rsMenu'))
 
 const commandText = (item: CmdItem, locale: 'zh' | 'en') => {
   const label =
@@ -164,6 +147,13 @@ const zhCommandSidebar = [
       { text: '客户端工具', link: '/client/' },
       { text: '2.0 升级对照', link: '/commands/v2' },
       { text: '总目录', link: '/commands/' },
+      {
+        text: commandText(
+          zhItems.find((item) => item.name === 'rsMenu')!,
+          'zh'
+        ),
+        link: '/commands/rsMenu'
+      },
       ...zhGroups
         .filter((group) => group.cat !== 'GH组件')
         .map((group) => ({
@@ -194,6 +184,13 @@ const enCommandSidebar = [
       { text: 'Client Tools', link: '/en/client/' },
       { text: 'Upgrade to 2.0', link: '/en/commands/v2' },
       { text: 'All Commands', link: '/en/commands/' },
+      {
+        text: commandText(
+          enItems.find((item) => item.name === 'rsMenu')!,
+          'en'
+        ),
+        link: '/en/commands/rsMenu'
+      },
       ...enGroups
         .filter((group) => group.cat !== english.categories['GH组件'])
         .map((group) => ({

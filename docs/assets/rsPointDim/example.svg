@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <path d="M69 241V210" stroke="#008ac9" stroke-width="2" />
+    <circle cx="69" cy="224" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <path d="M149 241V210" stroke="#008ac9" stroke-width="2" />
+    <circle cx="149" cy="224" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <path d="M321 241V210" stroke="#008ac9" stroke-width="2" />
+    <circle cx="321" cy="224" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <path d="M69 224h252" stroke="#284565" stroke-width="4" />
+    <path d="M479 241V86" stroke="#008ac9" stroke-width="2" />
+    <circle cx="479" cy="224" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <path d="M471 117l16 -16" stroke="#284565" stroke-width="4" />
+    <path d="M559 241V86" stroke="#008ac9" stroke-width="2" />
+    <circle cx="559" cy="224" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <path d="M551 117l16 -16" stroke="#284565" stroke-width="4" />
+    <path d="M731 241V86" stroke="#008ac9" stroke-width="2" />
+    <circle cx="731" cy="224" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <path d="M723 117l16 -16" stroke="#284565" stroke-width="4" />
+    <path d="M479 224h252" stroke="#284565" stroke-width="4" />
+    <path d="M469 109h272" stroke="#284565" stroke-width="2" />
+    <text x="519" y="94" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">400</text>
+    <text x="645" y="94" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">860</text>
+  </g>
+</svg>

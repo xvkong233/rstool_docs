@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <path d="M79 58h232v208h-232Z" stroke="#284565" stroke-width="3" fill="#d7e2e9"/>
+    <path d="M79 58h232m-232 0M79 58v208M108 58v208M137 58v208M166 58v208M195 58v208M224 58v208M253 58v208M282 58v208" stroke="#284565" stroke-width="1.7" />
+    <path d="M79 84h232m-232 0M79 58v208M108 58v208M137 58v208M166 58v208M195 58v208M224 58v208M253 58v208M282 58v208" stroke="#284565" stroke-width="1.7" />
+    <path d="M79 110h232m-232 0M79 58v208M108 58v208M137 58v208M166 58v208M195 58v208M224 58v208M253 58v208M282 58v208" stroke="#284565" stroke-width="1.7" />
+    <path d="M79 136h232m-232 0M79 58v208M108 58v208M137 58v208M166 58v208M195 58v208M224 58v208M253 58v208M282 58v208" stroke="#284565" stroke-width="1.7" />
+    <path d="M79 162h232m-232 0M79 58v208M108 58v208M137 58v208M166 58v208M195 58v208M224 58v208M253 58v208M282 58v208" stroke="#284565" stroke-width="1.7" />
+    <path d="M79 188h232m-232 0M79 58v208M108 58v208M137 58v208M166 58v208M195 58v208M224 58v208M253 58v208M282 58v208" stroke="#284565" stroke-width="1.7" />
+    <path d="M79 214h232m-232 0M79 58v208M108 58v208M137 58v208M166 58v208M195 58v208M224 58v208M253 58v208M282 58v208" stroke="#284565" stroke-width="1.7" />
+    <path d="M79 240h232m-232 0M79 58v208M108 58v208M137 58v208M166 58v208M195 58v208M224 58v208M253 58v208M282 58v208" stroke="#284565" stroke-width="1.7" />
+    <text x="195" y="298" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">1×</text>
+    <path d="M489 58h232v208h-232Z" stroke="#284565" stroke-width="3" fill="#d7e2e9"/>
+    <path d="M489 58h232m-232 0M489 58v208M547 58v208M605 58v208M663 58v208" stroke="#284565" stroke-width="1.7" />
+    <path d="M489 110h232m-232 0M489 58v208M547 58v208M605 58v208M663 58v208" stroke="#284565" stroke-width="1.7" />
+    <path d="M489 162h232m-232 0M489 58v208M547 58v208M605 58v208M663 58v208" stroke="#284565" stroke-width="1.7" />
+    <path d="M489 214h232m-232 0M489 58v208M547 58v208M605 58v208M663 58v208" stroke="#284565" stroke-width="1.7" />
+    <text x="605" y="298" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">2×</text>
+  </g>
+</svg>

@@ -1,32 +1,45 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsSubdivideMesh: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/e8d79d3b-b944-56f1-be02-664d9a8c6a1f.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/e8d79d3b-b944-56f1-be02-664d9a8c6a1f.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsSubdivideMesh · Subdivide Mesh
 
-> Module: Geometry / Meshes
+> [rsMenu](./rsMenu) → **Mesh** → Subdivide Mesh
 
 [← Back to command index](/en/commands/)
 
-**Function**: Catmull-Clark subdivided mesh
-
-![rsSubdivideMesh Before subdivision: original mesh (wireframe is sparse)](../../assets/rsSubdivideMesh/image1.png)
-*Original mesh before subdivision (Before): Rhino 8 viewport, a gray surface body occupying most of the field of view in the center of the screen, with default gradient backgrounds on the left and right sides (no UI panel); the mesh wireframe is sparse and the quadrilateral face is large, serving as the input object for Catmull-Clark subdivision*
-
-![rsSubdivideMesh After subdivision: Catmull-Clark subdivision mesh (wireframe density is about 1.5 times)](../../assets/rsSubdivideMesh/image2.png)
-*Catmull-Clark subdivided mesh (After): the same viewport and the same object as Example 1 (68 rows of 102 rows of outlines in the two images are consistent at the pixel level); the mesh line density is increased by about 50%, each quadrilateral face is divided into four, the number of faces is doubled, and the edges and corners are subdivided and smoothed*
-
-> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+**Function**: Round a coarse mesh with Catmull–Clark subdivision. Establish the form at low resolution before adding detail.
 
 **Run**: Enter `rsSubdivideMesh` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsSubdivideMesh/result.png'
+</script>
 
-1. Select mesh
-2. Loop: Append the Boundary option and enter the number of subdivisions (can switch boundary modes repeatedly)
-3. Performing Catmull-Clark Segmentation
+## Before and after
 
-**Parameters**:
+Compare the corners and silhouette of the box after two passes.
+
+<ClientShot command :image-src="viewportImage" file="rsSubdivideMesh-en.png" alt="rsSubdivideMesh · Subdivide Mesh" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Select a mesh and start with one pass.
+2. For open meshes, choose free borders, fixed corners or fixed edges and confirm.
+
+## Example output
+
+![A coarse funnel with sharp transitions.](../../assets/rsSubdivideMesh/image1.png)
+*A coarse funnel with sharp transitions.*
+
+![Smoother transitions after subdivision.](../../assets/rsSubdivideMesh/image2.png)
+*Smoother transitions after subdivision.*
+
+> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Number of subdivisions | Iterations | integer | 1 | 1–6 |  |
-| Boundary processing | Boundary | list | FixCorners | Free/FixCorners/FixEdges | AddOptionList; default index 1 (FixCorners), remember the last selection _lastModeIndex |
+| Passes | Passes | Number | 1 | 1–6 | Each pass adds faces. Inspect one pass at a time. |
+| Boundary | Boundary | Option | Fixed corners | Free / Fixed corners / Fixed edges | Fix edges to preserve the entire seam. |
 
-**Notes**: Implemented via SubD subdivisions
+**Output**: Creates a denser, smoother mesh and hides the original.
+
+**Notes**: Fixed edges applies to open boundaries. It does not lock every crease on a closed box.

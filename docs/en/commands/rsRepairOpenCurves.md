@@ -1,24 +1,35 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsRepairOpenCurves: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/123b2116-1005-5452-8420-e4aed93d53fe.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/123b2116-1005-5452-8420-e4aed93d53fe.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsRepairOpenCurves · Repair open curves
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsRepairOpenCurves: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/123b2116-1005-5452-8420-e4aed93d53fe.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/123b2116-1005-5452-8420-e4aed93d53fe.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsRepairOpenCurves · Repair Open Curves
 
-> Module: Geometry / Curves
+> [rsMenu](./rsMenu) → **Curve** → Repair Open Curves
 
 [← Back to command index](/en/commands/)
 
-**Function**: The curve after repair (closed or connected) retains the layer and color of the first selected object; counts the number of selected/generated/closed objects
+**Function**: Join broken outlines by endpoint distance. This is useful for imported CAD linework that looks continuous but cannot form a closed boundary.
 
 **Run**: Enter `rsRepairOpenCurves` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsRepairOpenCurves/example.svg'
+</script>
 
-1. Command line input rsRepairOpenCurves
-2. Select open curves that need to be repaired/closed
-3. Set the repair threshold (or press Enter to use the default)
-4. Generate repaired/closed curves and delete original curves
+## Worked example
 
-**Parameters**:
+For a 0.3 mm gap in a millimetre model, try 0.5. **The selection is rebuilt with the first input curve’s attributes.** Process layers or colours separately if you need to preserve them.
+
+<ClientShot command :image-src="viewportImage" file="rsRepairOpenCurves-en.png" alt="rsRepairOpenCurves · Repair Open Curves" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Select the pieces of one outline. Exclude intentional openings such as doorways.
+2. Set Threshold just above the gap size and press Enter.
+3. Inspect the joins and use Rhino SelOpenCrv to locate paths that remain open.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Repair threshold | Threshold | double | Model absolute tolerance (>=ZeroTolerance) | >0 (lower limit ZeroTolerance, upper limit double.MaxValue) | Distance tolerance for connecting/closing open curves; default max(ModelAbsoluteTolerance, ZeroTolerance) |
+| Threshold | Threshold | Number | Model absolute tolerance | Positive | Joins neighbouring curves first, then tries to close remaining ends within the threshold. |
 
-**Notes**: Delete the original curve first and then write the repair result; closed curves are counted as closed.
+**Output**: Replaces the whole selection with repaired curves. Larger gaps can remain open.
+
+**Notes**: For crowded endpoints, inspect individual solutions with [rsFindCurveGaps](./rsFindCurveGaps) before increasing the threshold.

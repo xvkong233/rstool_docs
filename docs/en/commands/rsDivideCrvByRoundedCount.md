@@ -1,25 +1,36 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsDivideCrvByRoundedCount: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/b35d546d-dd66-5374-afaa-162392f61154.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/b35d546d-dd66-5374-afaa-162392f61154.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDivideCrvByRoundedCount · Divide Curve by Rounded Count
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsDivideCrvByRoundedCount: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/b35d546d-dd66-5374-afaa-162392f61154.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/b35d546d-dd66-5374-afaa-162392f61154.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDivideCrvByRoundedCount · Divide Curve By Rounded Count
 
-> Module: Geometry / Points
+> [rsMenu](./rsMenu) → **Curve** → Divide Curve By Rounded Count
 
 [← Back to command index](/en/commands/)
 
-**Function**: Approximately divide the curve into equal parts according to the rounded number of "curve length ÷ reference spacing" and generate points (optional group)
+**Function**: Place division points near a target spacing without leaving a short final interval. For railing posts, set an approximate spacing and spread the intervals over the full run.
 
 **Run**: Enter `rsDivideCrvByRoundedCount` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsDivideCrvByRoundedCount/example.svg'
+</script>
 
-1. Command line input rsDivideCrvByRoundedCount
-2. Select the target curve (Curve, GetObject, multi-selectable/pre-selectable)
-3. Use options to set reference spacing and whether to group during selection
-4. The system divides the curve length by the reference spacing and rounds it to get the number of parts, divides it into equal parts and generates points (can be grouped)
+## Worked example
 
-**Parameters**:
+For a 10 m open path with a requested spacing of 1.5 m, the diagram shows why you get seven intervals and eight points.
+
+<ClientShot command :image-src="viewportImage" file="rsDivideCrvByRoundedCount-en.png" alt="rsDivideCrvByRoundedCount · Divide Curve By Rounded Count" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Set RefDistance during selection. Enter 1500 for 1.5 m in a millimetre model.
+2. Choose whether to group points, select one or more curves and press Enter.
+3. Check spacing along the curve. Each curve rounds independently, so actual spacing can vary.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Reference spacing | RefDistance | double | 1.5 | >=0.01 | Reference segment length (meters); the actual default value is converted to 1.5*unitValue according to the document unit, and is internally rounded according to the curve length/spacing to obtain the number of equal parts (lastDivLength memory, default 1.5) |
-| group | Group | toggle | Yes(true) | Yes / No | Whether the generated points are added to the group |
+| RefDistance | RefDistance | Number | Initially 1.5 m | Positive | Length divided by spacing is rounded to the nearest integer. Reduce spacing if the result is zero. |
+| Group | Group | Option | Yes | Yes or no | Groups the points of each source separately. |
 
-**Notes**: Rounding is used to approximate equal intervals rather than strictly equidistant; default spacing is in meters and converted according to the document's unit system.
+**Output**: Creates point objects and leaves the curves intact.
+
+**Notes**: Check the actual spacing if a maximum applies. Rounding can produce intervals wider than the target.

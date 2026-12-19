@@ -1,30 +1,43 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsSubdivideMesh：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/e8d79d3b-b944-56f1-be02-664d9a8c6a1f.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/e8d79d3b-b944-56f1-be02-664d9a8c6a1f.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsSubdivideMesh · 细分网格
 
-> 模块：几何 / 网格
+> [rsMenu](./rsMenu) → **网格** → 细分网格
 
 [← 返回命令目录](/commands/)
 
-**功能**：Catmull-Clark 细分后的网格
-
-![rsSubdivideMesh 细分前：原网格（线框较疏）](../assets/rsSubdivideMesh/image1.png)
-*细分前的原始网格（Before）：Rhino 8 视口，画面中央一块占据大部分视野的灰色曲面体，左右两侧是默认的渐变背景（无 UI 面板）；网格线框较疏、四边形面较大，作为 Catmull-Clark 细分的输入对象*
-
-![rsSubdivideMesh 细分后：Catmull-Clark 细分网格（线框密度约 1.5 倍）](../assets/rsSubdivideMesh/image2.png)
-*Catmull-Clark 细分后的网格（After）：与示例 1 同一视口、同一物体（两图轮廓 102 行中 68 行像素级一致）；网格线密度提升约 50%，每个四边形面被一分为四、面数成倍增加，棱角与折边被细分平滑*
+**功能**：用 Catmull–Clark 细分把粗糙的网格体量变得圆润。先用少量面定形，最后再加密。
 
 **调用**：在 Rhino 命令行输入 `rsSubdivideMesh`（命令行交互）
 
-**交互流程**：
+<script setup>
+import viewportImage from '../assets/rsSubdivideMesh/result.png'
+</script>
 
-1. 选择网格
-2. 循环：附加 Boundary 选项并输入细分次数（可重复切换边界模式）
-3. 执行 Catmull-Clark 细分
+## 效果对比
 
-**参数**：
+盒子连续细分两次，观察转角变圆后轮廓的变化。
+
+<ClientShot command :image-src="viewportImage" file="rsSubdivideMesh-zh.png" alt="rsSubdivideMesh · 细分网格" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 选一张网格，先把细分次数设为 1。
+2. 有开放边界时，选择自由、固定角点或固定边缘。回车确认。
+
+## 效果示例
+
+![低面数漏斗，转折处呈直角。](../assets/rsSubdivideMesh/image1.png)
+*低面数漏斗，转折处呈直角。*
+
+![细分后，漏斗口过渡更平滑。](../assets/rsSubdivideMesh/image2.png)
+*细分后，漏斗口过渡更平滑。*
+
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 细分次数 | Iterations | integer | 1 | 1–6 |  |
-| 边界处理 | Boundary | list | 固定角点 (FixCorners) | 自由(Free) / 固定角点(FixCorners) / 固定边缘(FixEdges) | AddOptionList；默认索引 1(FixCorners)，记忆上次选择 _lastModeIndex |
+| 次数 | Passes | 数值 | 1 | 1–6 | 每轮都会增加面数，建议逐次检查。 |
+| 边界 | Boundary | 选项 | 固定角点 | 自由 / 固定角点 / 固定边缘 | 要保留整条接缝时选固定边缘。 |
 
-**备注**：通过 SubD 细分实现
+**输出**：生成更细密的平滑网格，隐藏原网格。
+
+**备注**：固定边缘针对开放边界。处理闭合盒子时，它不会锁住盒子上所有的棱。

@@ -1,14 +1,24 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsProfileDirectorAddProfile: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/1d4f3e3c-0e6d-5151-ad9a-dad4070cbc1f.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/1d4f3e3c-0e6d-5151-ad9a-dad4070cbc1f.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsProfileDirectorAddProfile · Add Profile
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsProfileDirectorAddProfile: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/1d4f3e3c-0e6d-5151-ad9a-dad4070cbc1f.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/1d4f3e3c-0e6d-5151-ad9a-dad4070cbc1f.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsProfileDirectorAddProfile · Add Profile to Profile Director
 
-> Module: Section Management / Profile Director
+> [rsMenu](./rsMenu) → **Assist** → Add Profile to Profile Director
 
 [← Back to command index](/en/commands/)
 
-**Function**: Save a closed planar curve to the profile library, then browse and use it in the client ProfileDirector library.
+**Function**: Save a custom trim outline in the profile library and reuse it along other paths.
 
 **Run**: Enter `rsProfileDirectorAddProfile` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsProfileDirectorAddProfile/example.svg'
+</script>
+
+## Worked example
+
+The anchor determines how the profile sits on the path. This example uses the lower left.
+
+<ClientShot command :image-src="viewportImage" file="rsProfileDirectorAddProfile-en.png" alt="rsProfileDirectorAddProfile · Add Profile to Profile Director" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Run rsProfileDirectorAddProfile and select a closed planar outline.
 2. Pick the profile reference point and enter a name.

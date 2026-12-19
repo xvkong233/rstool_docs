@@ -1,38 +1,40 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsArchiGrid: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/64d3e883-2e8d-5ccf-b971-50d16d557954.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/64d3e883-2e8d-5ccf-b971-50d16d557954.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsArchiGrid · Smart Architectural Grid
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsArchiGrid: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/64d3e883-2e8d-5ccf-b971-50d16d557954.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/64d3e883-2e8d-5ccf-b971-50d16d557954.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsArchiGrid · Smart Grid
 
-> Module: Architecture / Grids
+> [rsMenu](./rsMenu) → **Architecture** → Smart Grid
 
 [← Back to command index](/en/commands/)
 
-**Function**: Architectural grid (grid lines, axis number circles and text numbers, spans and total dimensions), classified into the RsTool/ArchiGrid layer group
+**Function**: Build a labeled architectural grid from bay widths and depths, with optional dimensions. Draw individual straight or curved axes as needed.
 
-![Screenshot of drawing building grid window](../../assets/rsArchiGrid/image1.png)
-*Non-modal "Drawing Building Grid" window: Four tabs up/down/left/right control the spacing of digital axes. You can add spans one by one or preset commonly used spans. The lower part uniformly sets the axis number height, circle diameter, manual axis number, and automatic span and total dimension labeling switches, and provides an interactive entrance for manual straight lines/manual arcs.*
+**Run**: Enter `rsArchiGrid` in the Rhino command line (opens a settings window).
 
-> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+## Panel guide
 
-**Run**: Enter `rsArchiGrid` in the Rhino command line (command-line interaction).
+The left side previews the bays you add on the right. In a meter model, clear Top Openings and click **6**, **6** and **4.2**. Three bays produce four numbered axes.
 
-**Workflow**:
+<ClientShot command file="rsArchiGrid-en.png" alt="rsArchiGrid · Smart Grid" caption="Select a number for details or click the image to enlarge it." />
 
-1. Command line input rsArchiGrid
-2. The "Draw Building Grid" window pops up (non-modal)
-3. Add axis spacing span by span in the four paginations (open up/down/left/right). You can click the common span preset button
-4. Set the axis number font height, circle diameter, manual axis number, and check whether to automatically add span and total dimensions.
-5. Click "Generate Grid" and specify the base point of the grid in the viewport (or click "Manual Line"/"Manual Arc" to enter GetLine/GetArc interaction)
-6. Generate orthogonal axis network straight lines, axis number circles, numbered text and dimensions
+## Step by step
 
-**Parameters**:
+1. Add bays at the top or bottom, then set the depths at the left or right.
+2. Check the preview. Remove an incorrect spacing from the list and add the bays you need.
+3. Scroll down to check labels, dimension spacing and bubble gap. Enable bay and overall dimensions if needed.
+4. Click Generate and pick a base point. Use Draw Line or Draw Arc to add a single axis.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Spacing between upper bays | UpSpans | text | 6 x3 |  | Text list, comma/semicolon/space separated; supports "value x quantity" repetition syntax (such as 6x3); default 6m×3 span |
-| Spacing between lower bays | DownSpans | text |  |  | The format is the same as above, default is empty |
-| Left advance distance | LeftSpans | text | 6 x3 |  | The format is the same as UpSpans, the default is 6m×3 span |
-| right advance distance | RightSpans | text |  |  | The format is the same as above, default is empty |
-| Axis size font height | TextHeight | double | 0.6 | >Model tolerance | The unit depends on the model unit, the default is 0.6m |
-| Axis number circle diameter | BubbleRadius | double | 0.4 | >Model tolerance | The input in the window is the diameter, and the internal storage is the radius; the default is 0.4m |
+| Top / bottom | Top / bottom | Option | Top, three 6 m bays |  | Define numbered axes. Matching positions merge. |
+| Left / right | Left / right | Option | Left, three 6 m bays |  | Define lettered axes. |
+| Label height / bubble diameter | Label height / bubble diameter | Length | 0.6 m / 0.8 m |  | Enter the diameter in document units. |
+| Dimension spacing | Dimension spacing | Length | 1.2 m |  | Offsets the bay dimensions from the grid and the overall dimensions from the bay dimensions. |
+| Bubble gap | Bubble gap | Length | 1.2 m |  | Measured to the bubble edge from the outermost dimension line, or the grid edge without dimensions. |
 | Manual axis number | ManualAxisLabel | text |  |  | If left blank, press A/B/C… and 1/2/3… for automatic numbering. |
 | Automatic dimensioning | AddDimensions | toggle | true |  | Whether to generate branch span and total dimensions next to the grid |
 
-**Notes**: Non-modal window, you can still specify the base point in the viewport after clicking to generate; manual straight lines/arcs are drawn interactively; axes with the same cumulative position are automatically merged
+**Output**: Grid lines, bubbles, labels and optional dimensions.
+
+**Notes**: A preset adds a bay immediately. Check the units beside New spacing. A 6 m bay is 6000 in a millimeter model.
+
+To draw walls along the finished grid, set the baseline to Center in [rsWall](./rsWall).

@@ -1,26 +1,29 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsNurbsFacadeExplode：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/c9842c80-5d44-5824-86da-1b9f8cd5cbde.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/c9842c80-5d44-5824-86da-1b9f8cd5cbde.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsNurbsFacadeExplode · 分解 NURBS 参数表皮
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsNurbsFacadeExplode：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/c9842c80-5d44-5824-86da-1b9f8cd5cbde.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/c9842c80-5d44-5824-86da-1b9f8cd5cbde.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsNurbsFacadeExplode · 分解参数表皮
 
-> 模块：铺装表皮
+> [rsMenu](./rsMenu) → **表皮** → 分解参数表皮
 
 [← 返回命令目录](/commands/)
 
-**功能**：将 rsNurbsFacade 参数对象转为完整普通几何，删除源对象，可一次撤销恢复。
+**功能**：把一件参数表皮变成可单独编辑的普通构件，适合定稿后交给其他人继续建模。
 
 **调用**：在 Rhino 命令行输入 `rsNurbsFacadeExplode`（命令行交互）
 
-**交互流程**：
+<script setup>
+import viewportImage from '../assets/rsNurbsFacadeExplode/example.svg'
+</script>
 
-1. 选择一个已有 rsNurbsFacade；也可先运行命令再按提示选择。
-2. 执行分解，输出每个完整普通单元并删除源表皮。
-3. 需要恢复参数对象时，执行一次 Undo。
+## 操作示意
 
-**参数**：
+左图整片一起选，右图可以单独选其中一块。分解保留每块构件的完整形状。
 
-| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| 输入对象 | Source | object | 已有参数对象 | rsNurbsFacade | 读取已经应用并保存的造型，不会把未应用的预览当作输出。 |
-| 源对象处理 | Source handling | action | 删除源参数对象 | 一次 Undo / Redo | 输出完整普通构件，并删除参数源；转换后不再通过原参数页修改。 |
+<ClientShot command :image-src="viewportImage" file="rsNurbsFacadeExplode-zh.png" alt="rsNurbsFacadeExplode · 分解参数表皮" caption="点数字查看对应区域的用法，点图片空白处放大。" />
 
-**输出**：普通 Brep、Mesh、SubD 完整单元；删除源参数表皮。
+## 操作步骤
 
-**备注**：这就是参数表皮属性页的“分解”操作。不会把 Brep 单元拆成一堆单面。只想另出一份普通几何、还要保留参数时，请改用属性页 Bake。Rhino 自带 Explode 不支持直接替代本命令。
+1. 先在编辑器里应用需要保留的修改。若想保留参数源，改用属性页的 Bake。
+2. 选一件 rsNurbsFacade 参数表皮执行命令，或启动命令后按提示点选。
+3. 在视口点一块构件，检查能否独立编辑。
+
+**输出**：生成普通 Brep、网格或 SubD 单元，删除原来的参数表皮。
+
+**备注**：刚分解完想恢复参数编辑时，可用 Rhino 撤销。只读取已应用的造型，未提交的预览不会带入。

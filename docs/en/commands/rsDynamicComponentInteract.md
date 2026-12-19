@@ -1,19 +1,29 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsDynamicComponentInteract: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/44ba278e-5a47-5c5f-95b4-40057158a1c3.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/44ba278e-5a47-5c5f-95b4-40057158a1c3.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDynamicComponentInteract · Dynamic component interaction
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsDynamicComponentInteract: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/44ba278e-5a47-5c5f-95b4-40057158a1c3.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/44ba278e-5a47-5c5f-95b4-40057158a1c3.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDynamicComponentInteract · Interact With Dynamic Component
 
-> Module: Dynamic Components / Interaction
+> [rsMenu](./rsMenu) → **Dynamic Components** → Interact With Dynamic Component
 
 [← Back to command index](/en/commands/)
 
-**Function**: Modify component parameters and rebuild instances by action (only one Rhino undo record is formed for one execution); the command line reports the number of executed instances.
+**Function**: Run an action defined in a template, such as opening several doors of the same type together.
 
 **Run**: Enter `rsDynamicComponentInteract` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsDynamicComponentInteract/example.svg'
+</script>
 
-1. Get the currently selected dynamic component instance; if not selected, you will be prompted to select the instance to perform interactive actions.
-2. If multiple instances are selected at one time and the templates are inconsistent, it will prompt that only instances of the same template can be processed and aborted.
-3. If the template does not define any actions, you will be prompted to add and save them in "Component Editor → Interactive Actions", and the panel will automatically open.
-4. When there is more than one action, the command line lists available actions for selection (a single action is executed directly).
-5. Execute the selected action and echo "'action name' has been executed on N dynamic component instances".
+## Worked example
 
-**Notes**: Five safety actions: switch Boolean parameters, set parameter values, cycle options, cycle parameter values, and display prompt messages. The action only changes parameters, does not execute C#/scripts, does not access files or networks; it is rebuilt frame by frame when smooth transition animation is enabled. See the "Interactive Actions" page of rsDynamicComponentGuide for details.
+The double-door teaching example uses a toggle action. Dashed arcs show the swing.
+
+<ClientShot command :image-src="viewportImage" file="rsDynamicComponentInteract-en.png" alt="rsDynamicComponentInteract · Interact With Dynamic Component" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Pick one or more instances from one template.
+2. A single action runs directly. With multiple actions, use the command line to pick one.
+3. Check that the handles follow the leaves and review the instance count.
+
+**Output**: Updates the action state and geometry of the selected instances.
+
+**Notes**: If no actions exist, add and save one in the [component editor](./rsDynamicComponent).

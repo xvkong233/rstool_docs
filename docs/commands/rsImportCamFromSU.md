@@ -1,17 +1,29 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsImportCamFromSU：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/b9293776-c4dc-563e-b51d-a3c03115e25a.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/b9293776-c4dc-563e-b51d-a3c03115e25a.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsImportCamFromSU · 从 SketchUp 导入相机
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsImportCamFromSU：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/b9293776-c4dc-563e-b51d-a3c03115e25a.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/b9293776-c4dc-563e-b51d-a3c03115e25a.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsImportCamFromSU · 从SU导入相机
 
-> 模块：视图出图 / 视图相机
+> [rsMenu](./rsMenu) → **视角** → 从SU导入相机
 
 [← 返回命令目录](/commands/)
 
-**功能**：设置当前视图相机 (同步 SketchUp 相机参数)
+**功能**：把 SketchUp 里调好的构图带回当前 Rhino 视口，方便两边对照同一个角度。
 
 **调用**：在 Rhino 命令行输入 `rsImportCamFromSU`（命令行交互）
 
-**交互流程**：
+<script setup>
+import viewportImage from '../assets/rsImportCamFromSU/example.svg'
+</script>
 
-1. 命令行运行 rsImportCamFromSU
-2. 从剪贴板读取 SketchUp 相机 JSON
-3. 解析 eye/target/up/fov/viewHeight 并设置当前视图
+## 操作示意
 
-**备注**：从剪贴板读取 JSON；支持 Perspective/Parallel/TwoPoint；坐标按 毫米→文档单位 缩放；视图高度同步缩放
+先装好 [Rhino 与 SketchUp 同步扩展](./rsSendToSU)。两边模型的原点和方向要对应。
+
+<ClientShot command :image-src="viewportImage" file="rsImportCamFromSU-zh.png" alt="rsImportCamFromSU · 从SU导入相机" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 在 SketchUp 调好视图，点同步扩展的「复制相机到 Rhino」。
+2. 激活 Rhino 目标视口，运行本命令。
+3. 核对投影和构图。画面有裁切时比较两边视窗的宽高比。
+
+**输出**：更新当前视图相机。
+
+**备注**：优先读取相机同步文件，读取失败时再尝试剪贴板。若导入的是旧机位，请从 SketchUp 重新复制。

@@ -1,24 +1,29 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsElevationPanel: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/1f62fe36-5c5e-51eb-bb22-1ef48e8a09cc.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/1f62fe36-5c5e-51eb-bb22-1ef48e8a09cc.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsElevationPanel · Elevation panel
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsElevationPanel: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/1f62fe36-5c5e-51eb-bb22-1ef48e8a09cc.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/1f62fe36-5c5e-51eb-bb22-1ef48e8a09cc.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsElevationPanel · Elevation Panel
 
-> Module: Architecture / Elevations & Areas
+> [rsMenu](./rsMenu) → **Architecture** → Elevation Panel
 
 [← Back to command index](/en/commands/)
 
-**Function**: Manage floors, cut heights, plan styles and results in Rhino. Linked 2D plans and live floor views can coexist.
-
-![Floor list and visibility range in the previous Elevation window](../../assets/rsElevationPanel/image1.png)
-*Previous interface. In 2.0, use Floor Plans in the dockable Elevation panel to create a linked 2D plan or open a live floor view.*
+**Function**: Manage floor elevations in a dockable Rhino panel and create linked 2D plans or live floor views from a 3D model.
 
 > Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
 
 **Run**: Enter `rsElevationPanel` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
+
+Use the upper controls for levels and model visibility and the lower controls for plans. If a window is missing, check whether the plan cut passes through its opening.
+
+<ClientShot command file="rsElevationPanel-en.png" alt="rsElevationPanel · Elevation Panel" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Run rsElevationPanel to open the dockable Elevation panel. Add, pick or select existing floors from the elevation list.
 2. Select one or more floors. Under Floor Plans, set the relative cut height or absolute cut elevation, range above and below the floor, and fill style.
 3. Choose Generate New 2D Plan and pick an insertion point for a plan you can edit and annotate independently. Choose Open Plan to view and select building objects in place.
 4. Use Update Plan to refresh existing linked results after changing the 3D model. Live floor views also update as the source model changes.
+
+**Output**: Manage floors, cut heights, plan styles and results in Rhino. Linked 2D plans and live floor views can coexist.
 
 **Notes**:
 

@@ -1,21 +1,31 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsEditProfile：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/40c2e794-3e17-59b4-9adb-f66c27dff672.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/40c2e794-3e17-59b4-9adb-f66c27dff672.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsEditProfile · 编辑建筑构件立面轮廓
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsEditProfile：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/40c2e794-3e17-59b4-9adb-f66c27dff672.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/40c2e794-3e17-59b4-9adb-f66c27dff672.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsEditProfile · 编辑立面轮廓
 
-> 模块：建筑 / 墙体与编辑
+> [rsMenu](./rsMenu) → **建筑** → 编辑立面轮廓
 
 [← 返回命令目录](/commands/)
 
-**功能**：编辑三维墙、幕墙或窗的轮廓，可用闭合曲线做异形边。
+**功能**：在 Rhino 视口里改墙、幕墙或窗的外轮廓。可以画斜墙顶、把矩形窗改成拱窗，也可以把自定义轮廓嵌成幕墙。
 
-**调用**：在 Rhino 命令行输入 `rsEditProfile`（打开设置窗口）
+**调用**：在 Rhino 命令行输入 `rsEditProfile`（命令行交互）
 
-**交互流程**：
+<script setup>
+import viewportImage from '../assets/rsEditProfile/example.svg'
+</script>
 
-1. 选择一件三维参数墙、幕墙或窗，也可从该对象的属性面板启动轮廓编辑。
-2. 可输出当前轮廓作参考，修改后选取闭合曲线替换。也可以使用面板的绘制工具直接绘制。
-3. 弧墙先选合适的轮廓基准。沿墙绘制按实际展开弧长定位，正投影视角按墙基线起终点的弦向定位。
-4. 检查边界和原有洞口后确认。需要在墙体异形开口放入玻璃分格时，选择“嵌入幕墙”。
+## 操作示意
 
-**参数**：
+左图展示操作前的状态，右图展示结果。点数字查看「画目标外轮廓」和「核对新轮廓」的说明。
+
+<ClientShot command :image-src="viewportImage" file="rsEditProfile-zh.png" alt="rsEditProfile · 编辑立面轮廓" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 选择一件三维参数墙、幕墙或窗。接下来看 Rhino 命令行，选项会随对象变化。
+2. 弧墙选 OnWall 沿实际弧长定位，或选 Project 按起终点的弦向正投影。
+3. 有闭合曲线用 Pick，现场画用 Draw。要在现有轮廓上改，先用 Unroll 输出展开线，修改并闭合后再用 Pick。
+4. 做圆拱可选 Arch。普通墙要嵌幕墙时选 Embed，用 Style 选样式，FlipExterior 调室外侧。检查洞口后确认。需要恢复时选 Reset。
+
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |

@@ -1,22 +1,32 @@
 # <span class="rstool-command-icon rstool-command-icon--heading rstool-command-icon--missing" title="No icon in the current toolbar" aria-hidden="true"></span> rsMeshFacadeExplode · Explode a Mesh Facade
 
-> Module: Paneling & Facades
+> Run from the Rhino command line.
 
 [← Back to command index](/en/commands/)
 
 > The current toolbar has no icon for this command. The dash is a placeholder, not a toolbar icon; run the command by name.
 
-**Function**: Convert rsMeshFacade to complete ordinary geometry, removing the source with single-step Undo.
+**Function**: Replace a parametric facade with ordinary mesh or SubD units. This removes the source facade.
 
 **Run**: Enter `rsMeshFacadeExplode` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsMeshFacadeExplode/example.svg'
+</script>
+
+## Worked example
+
+To keep both the parametric facade and ordinary geometry, use Bake in [rsMeshFacade](./rsMeshFacade) Properties.
+
+<ClientShot command :image-src="viewportImage" file="rsMeshFacadeExplode-en.png" alt="rsMeshFacadeExplode · Explode a Mesh Facade" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Select one existing rsMeshFacade and run the command, or follow the command-line prompt to pick one facade.
 2. Outputs complete Mesh/SubD units and removes the parametric source.
 3. Use one Undo to restore the parametric object.
 
-**Parameters**:
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |

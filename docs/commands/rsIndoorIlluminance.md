@@ -1,14 +1,20 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsIndoorIlluminance：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/a7419455-f1e3-5e39-b520-65c0e514ca54.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/a7419455-f1e3-5e39-b520-65c0e514ca54.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsIndoorIlluminance · 室内照度与采光分析
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsIndoorIlluminance：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/a7419455-f1e3-5e39-b520-65c0e514ca54.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/a7419455-f1e3-5e39-b520-65c0e514ca54.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsIndoorIlluminance · 室内照度分析
 
-> 模块：分析 / 建筑物理分析
+> [rsMenu](./rsMenu) → **分析** → 室内照度分析
 
 [← 返回命令目录](/commands/)
 
-**功能**：对室内分析区域计算时点照度、采光系数或日累计照度，用彩色网格和统计结果比较采光方案。
+**功能**：比较窗边和房间深处的自然光差异。可以看某一刻的照度、采光系数，也能看一天的累计照度。
 
 **调用**：在 Rhino 命令行输入 `rsIndoorIlluminance`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
+
+做办公空间时先定桌面高度，再比较玻璃和开窗。让两次分析使用同一片工作面。
+
+<ClientShot command file="rsIndoorIlluminance-zh.png" alt="rsIndoorIlluminance · 室内照度分析" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 选择分析区域、各组玻璃以及围护与遮挡物；不同玻璃性能可新增类型分别指定。
 2. 在「分析」中选模式；时点或日累计模式先检查 Rhino Sun 的日期、位置、时区和北向。
@@ -16,7 +22,7 @@
 4. 点击「计算」，检查色彩图、图例和统计；可取消计算，大范围建议先用低质量粗网格试算。
 5. 确认后点「生成结果」写入文档；参数或模型变化后重新选择/计算，不沿用旧结果。
 
-**参数**：
+## 参数
 
 ### 输入与玻璃类型
 
@@ -58,6 +64,8 @@
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | 显示单元数值 | showLabels | bool | 关闭 | 开启 / 关闭 | 密集网格上文字容易重叠，可先看色彩图。 |
+
+**输出**：对室内分析区域计算时点照度、采光系数或日累计照度，用彩色网格和统计结果比较采光方案。
 
 **备注**：主要用于自然采光方案比较，不是灯具布光或规范验收结论。时点值、DF 和日累计的单位不同，不能直接混比。改变网格、玻璃或天空等输入后必须重算；过密网格会显著增加计算量，程序也可能按网格预算调整采样，请留意状态提示。获取 Rhino 太阳设置时会启用 Rhino Sun。
 

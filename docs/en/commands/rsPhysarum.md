@@ -1,20 +1,33 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsPhysarum: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/b4bd2ebc-f8e4-5352-9f89-71d57de04e29.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/b4bd2ebc-f8e4-5352-9f89-71d57de04e29.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsPhysarum · Slime mold simulation
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsPhysarum: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/b4bd2ebc-f8e4-5352-9f89-71d57de04e29.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/b4bd2ebc-f8e4-5352-9f89-71d57de04e29.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsPhysarum · Physarum
 
-> Module: Physics Simulation / Dynamics
+> [rsMenu](./rsMenu) → **Physical** → Physarum
 
 [← Back to command index](/en/commands/)
 
-**Function**: Simulate slime mold in a plane or volume and extract representative particle paths.
+**Function**: Simulate slime mould trails. Guide branches with attractors or extract planar contours for network and pattern studies.
 
 **Run**: Enter `rsPhysarum` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
+
+Start with a 2D rectangle. Scroll for more parameters and distinguish emission sources from attractors.
+
+<ClientShot command file="rsPhysarum-en.png" alt="rsPhysarum · Physarum" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Choose a 2D rectangle or 3D box, set the bounds and optionally add attractors and emission sources.
 2. Start with a preset. Let the paths develop and check the estimate on the creation button.
 3. 2D runs without emitters produce paths and contours. 3D runs or runs with emitters produce paths.
 
-**Parameters**:
+## Example output
+
+![Two stages of a 2D solve. Contours at the same threshold reveal how shorter segments join.](../../assets/rsPhysarum/result.png)
+*Two stages of a 2D solve. Contours at the same threshold reveal how shorter segments join.*
+
+> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -35,5 +48,7 @@
 | shuttle coefficient | teleportFactor | double | 0.2 | 0.0 – 1.0 in increments of 0.05, 2 decimal places | The trigger radius ratio of teleporting to other attraction points after reaching the attraction point; 0 = no shuttle |
 | Track history points | pathHistoryPoints | integer | 1200 | 50 – 10000 in increments of 100 | Each represents the number of nearest trajectory points retained by the particle |
 | Explore steps | explorationSteps | integer | 300 | 0 – 2000 in increments of 50 | The emitter mode starts with omnidirectional free diffusion steps, and then enables attraction and competition. |
+
+**Output**: Simulate slime mold in a plane or volume and extract representative particle paths.
 
 **Notes**: Run a few more steps for longer paths. Contours depend on the current field and threshold and can be empty.

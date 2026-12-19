@@ -1065,6 +1065,288 @@ export const clientRegions: Record<string, Region[]> = {
       ]
     }
   ],
+  workbench: [
+    {
+      box: [0.3, 10.2, 4.7, 23.5],
+      pin: [2.6, 13],
+      zh: [
+        '左侧导航',
+        '从上往下依次是工作台、创作工具、资源社区、我的资源、团队资源和 Simple Coin。想找新素材点指南针，找已收藏的素材点文件夹。'
+      ],
+      en: [
+        'Sidebar',
+        'From the top, open Workspace, Creative tools, Resource community, My resources, Team resources or Simple Coin. The compass leads to new resources and the folder to your favorites.'
+      ]
+    },
+    {
+      box: [69.3, 4.2, 21.6, 4.2],
+      pin: [72, 6.3],
+      zh: [
+        '选择 Rhino 文件',
+        '同时打开多个模型时，从下拉框选目标文件。列表里没看到刚打开的文件，可以点旁边的刷新按钮。'
+      ],
+      en: [
+        'Rhino document',
+        'Use the list to choose the model you want to work on. If a newly opened document is missing, refresh the list beside it.'
+      ]
+    },
+    {
+      box: [61, 14.2, 19.8, 6.9],
+      pin: [65, 18],
+      zh: [
+        '云空间与资源',
+        '这里能看云空间用了多少。点「在线收藏」回到收藏列表，点「已安装」查看下载和安装记录。'
+      ],
+      en: [
+        'Storage and resources',
+        'Check cloud storage usage, open your online favorites or select Installed to view download and installation records.'
+      ]
+    },
+    {
+      box: [80.8, 14.2, 15, 6.9],
+      pin: [92, 18],
+      zh: [
+        'Simple Coin',
+        '这里显示当前可用的额度。想看上一笔 AI 任务花了多少，点余额进入 Simple Coin 的收支明细。'
+      ],
+      en: [
+        'Simple Coin',
+        'This shows the available amount. Click the balance to see the transaction history and check the cost of a recent AI task.'
+      ]
+    },
+    {
+      box: [7.6, 24.6, 89.3, 16.8],
+      pin: [44, 32],
+      zh: [
+        '创作工具',
+        '点常用工具卡片直接打开。找不到白板、PDF 工具或工作室时，点第二排最右边的「全部工具」。'
+      ],
+      en: [
+        'Tool shortcuts',
+        'Click a shortcut to launch a tool. For Whiteboard, PDF Tools or the studios, choose All tools at the right end of the second row.'
+      ]
+    },
+    {
+      box: [7.6, 42.7, 68.2, 57],
+      pin: [34, 64],
+      zh: [
+        '设计资讯',
+        '点感兴趣的封面查看设计案例。想换一批最新资讯，点这一区域右上角的刷新图标。'
+      ],
+      en: [
+        'Design news',
+        'Open a cover to read about a design project. Use the refresh icon at the top right of this section to check for new articles.'
+      ]
+    },
+    {
+      box: [77, 42.7, 20, 18],
+      pin: [93, 50],
+      zh: [
+        '继续设计',
+        '这里显示当前文档名和 Rhino 版本。核对文件后点「浏览创作工具」，就可以挑选接下来要用的工具。'
+      ],
+      en: [
+        'Continue designing',
+        'Check the active document and Rhino version here. Click Browse tools to choose what to do next.'
+      ]
+    },
+    {
+      box: [77, 62, 20, 37.7],
+      pin: [81, 82],
+      zh: [
+        '最近使用',
+        '点名称重新查看用过的资源。要找更早的记录，点「全部」前往「我的资源」中的「最近使用」。'
+      ],
+      en: [
+        'Recently used',
+        'Click a resource name to reopen its details. Choose All for the longer history under My resources.'
+      ]
+    }
+  ],
+  'resource-community': [
+    {
+      box: [59.5, 18.6, 14.6, 4.2],
+      pin: [65, 21],
+      zh: [
+        '资源类型',
+        '图中只显示 rsProfileDirector 样式。想找家具模型或材质，先换这里的资源类型，再输入关键词。'
+      ],
+      en: [
+        'Resource type',
+        'This view shows only rsProfileDirector styles. Switch the type to models or materials before searching for furniture or a finish.'
+      ]
+    },
+    {
+      box: [7.5, 25, 70, 3.6],
+      pin: [18, 27],
+      zh: [
+        '样式分类',
+        '选「扶手栏杆」看栏杆，选「景观构件」找室外构件。这里的「全部」只取消分类限制，其他筛选条件仍然生效。'
+      ],
+      en: [
+        'Style categories',
+        'Choose a category such as railings or landscape elements. All in this row clears the category while leaving the other filters in place.'
+      ]
+    },
+    {
+      box: [44.5, 18.6, 14, 4.2],
+      pin: [47, 20.8],
+      zh: [
+        '价格',
+        '选「免费」只看免费资源，选「收费」查看标价的资源。要同时比较两种，切回「全部价格」。'
+      ],
+      en: [
+        'Price',
+        'Filter by Free or Paid. Select All prices to compare both kinds in one list.'
+      ]
+    },
+    {
+      box: [74.5, 18.6, 22.4, 4.2],
+      pin: [86, 21],
+      zh: [
+        '关键词',
+        '输入资源名或说明中的词，点放大镜搜索。如果搜不到，先看下方还有哪些筛选条件，再点「清除筛选」试一次。'
+      ],
+      en: [
+        'Search',
+        'Enter a word from the name or description and click the magnifier. If no results appear, check the active filters below or choose Clear filters.'
+      ]
+    },
+    {
+      box: [7.6, 35, 16.9, 35.8],
+      pin: [17, 45],
+      zh: [
+        '资源卡片',
+        '先看预览、名称和标价，再点卡片看详情。图中第一款玻璃栏杆标价 10 SC。收藏后可以在「我的资源」里找回。'
+      ],
+      en: [
+        'Resource card',
+        'Review the preview, name and price, then open the card for details. The glass railing shown here is listed at 10 SC. Save a favorite to return to it in My resources.'
+      ]
+    },
+    {
+      box: [43.7, 35, 16.9, 35.8],
+      pin: [56, 55],
+      zh: [
+        '免费素材',
+        '这款廊架带有绿色「免费」标记。打开详情，点「下载并安装」，就能在「下载与安装」里查看进度。'
+      ],
+      en: [
+        'Free resources',
+        'The green label marks this pergola as free. Open its details and choose Download and install. Track progress in Downloads and installations.'
+      ]
+    },
+    {
+      box: [87.8, 8.9, 9.1, 4.2],
+      pin: [95, 10.9],
+      zh: [
+        '发布资源',
+        '想分享自己做的素材，从这里开始。选择资源类型，填写名称和说明，按提示上传资源包。以后可到「我的资源 → 我的发布」管理。'
+      ],
+      en: [
+        'Publish',
+        'Start here to share your own work. Select a type, add a name and description, then follow the prompts to upload the package. Manage it from My resources.'
+      ]
+    }
+  ],
+  'simple-coin': [
+    {
+      box: [9.7, 24.6, 21.3, 10.1],
+      pin: [28, 29],
+      zh: [
+        '可用余额',
+        '现在可以使用的 SC。购买收费素材前，把确认窗口里的价格和这项余额对照一下。'
+      ],
+      en: [
+        'Available balance',
+        'These credits are ready to use. Compare the price in the purchase confirmation with this balance.'
+      ]
+    },
+    {
+      box: [31, 24.6, 21.3, 10.1],
+      pin: [44, 29],
+      zh: [
+        '预留额度',
+        '任务先暂时占用的额度。结算时从这里扣掉实际用量，多余部分释放回可用余额。'
+      ],
+      en: [
+        'Reserved balance',
+        'Tasks set credits aside here. The actual cost comes out of the reservation, and unused credits return to your available balance.'
+      ]
+    },
+    {
+      box: [52.3, 24.6, 42.5, 10.1],
+      pin: [68, 29],
+      zh: [
+        '累计获得与消耗',
+        '这两项是累计数。要查某一次消费，往下看收支明细里的任务名称、时间和变动金额。'
+      ],
+      en: [
+        'Account totals',
+        'Total earned and Total spent are cumulative. To check a single charge, look for its name, time and amount in the transactions below.'
+      ]
+    },
+    {
+      box: [75.2, 37.2, 19.7, 3.8],
+      pin: [83, 39],
+      zh: [
+        '筛选明细',
+        '选「收入」查到账记录，选「支出」查实际花费。想按时间还原任务从预留到退回的过程，切回「全部」。'
+      ],
+      en: [
+        'Filter transactions',
+        'Use Income for credits and Spending for charges. Switch back to All to follow a task from reservation through release.'
+      ]
+    },
+    {
+      box: [9.7, 62.8, 85.1, 9.1],
+      pin: [31, 67],
+      zh: [
+        '先预留',
+        '先看这一行。可用额度减少 5.7344 SC，预留额度增加相同数量。此时还不知道任务最终会用掉多少。'
+      ],
+      en: [
+        'Reserve',
+        'Start with this row. Available credits fell by 5.7344 SC and reserved credits rose by the same amount. The final cost was still unknown.'
+      ]
+    },
+    {
+      box: [9.7, 52.5, 85.1, 9.1],
+      pin: [56, 57],
+      zh: [
+        '再结算',
+        '任务实际用了 0.4548 SC，从预留中扣除。「可用变动」为 0，表示结算时没有再从可用余额扣一次。'
+      ],
+      en: [
+        'Settle',
+        'The task used 0.4548 SC from the reservation. The zero change in available funds shows that settlement did not charge the available balance again.'
+      ]
+    },
+    {
+      box: [9.7, 42.3, 85.1, 9.1],
+      pin: [32, 47],
+      zh: [
+        '退回余量',
+        '原先预留的 5.7344 SC 减去实际花费的 0.4548 SC，剩下 5.2796 SC 回到可用余额。'
+      ],
+      en: [
+        'Release',
+        'Subtract the 0.4548 SC charge from the 5.7344 SC reservation. The remaining 5.2796 SC is available again.'
+      ]
+    },
+    {
+      box: [82.4, 19.2, 12.6, 4.1],
+      pin: [89, 21],
+      zh: [
+        '充值与刷新',
+        '「充值」会打开浏览器。完成后回到这里点「刷新」，重新读取账户余额和收支明细。'
+      ],
+      en: [
+        'Top up and refresh',
+        'Top up opens your browser. When you return, choose Refresh to update both balances and transactions.'
+      ]
+    }
+  ],
   'creative-tools': [
     {
       box: [22.9, 49.5, 23.9, 14.7],

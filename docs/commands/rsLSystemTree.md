@@ -1,17 +1,20 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsLSystemTree：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/1190a0d8-1e10-59fd-b2de-abc3a29c979a.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/1190a0d8-1e10-59fd-b2de-abc3a29c979a.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsLSystemTree · L-system 树枝
 
-> 模块：趣味 / 植物生成
+> [rsMenu](./rsMenu) → **趣味** → L-system 树枝
 
 [← 返回命令目录](/commands/)
 
-**功能**：从指定根部生成自然分叉的树枝骨架或圆滑枝条，支持中心线、SubD、网格三种输出；结果写入当前图层并成组。
-
-![rsLSystemTree 宽冠三维树预设的设置面板和圆滑树枝预览](../assets/rsLSystemTree/image1.png)
-*宽冠三维树示例：高度 3 米、分叉 6 层、角度 48°、空间展开 100%，形成舒展的立体树冠；左侧面板可实时调整枝形和输出。*
+**功能**：指定树根，生成一棵分叉的树。可以只留枝条中心线，也可以输出带粗细变化的网格或 SubD。
 
 **调用**：在 Rhino 命令行输入 `rsLSystemTree`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
+
+先看树冠轮廓，再加分叉和细节。用同一个随机种子对比不同层数。
+
+<ClientShot command file="rsLSystemTree-zh.png" alt="rsLSystemTree · L-system 树枝" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 输入 rsLSystemTree，在视口中点选树枝根部位置，打开设置面板。
 2. 先选一个接近目标效果的树形预设，再调整高度、分叉和枝条粗细。
@@ -19,7 +22,15 @@
 4. 选择中心线、SubD 或网格输出；需要后续编辑骨架时勾选“保留中心线”。
 5. 预览满意后点“生成”，结果写入当前图层并成组；点“取消”放弃本次预览。
 
-**参数**：
+## 效果示例
+
+![树枝骨架对比。固定随机种子，左图分叉 3 层，右图 6 层。](../assets/rsLSystemTree/result.png)
+*树枝骨架对比。固定随机种子，左图分叉 3 层，右图 6 层。*
+
+![rsLSystemTree 宽冠三维树预设的设置面板和圆滑树枝预览](../assets/rsLSystemTree/image1.png)
+*宽冠三维树示例：高度 3 米、分叉 6 层、角度 48°、空间展开 100%，形成舒展的立体树冠；左侧面板可实时调整枝形和输出。*
+
+## 参数
 
 ### 树形与分叉
 
@@ -58,8 +69,6 @@
 | 输出 | Output | 选项 | 网格 | 中心线 / SubD / 网格 | 中心线适合继续编辑或二次建模；SubD 适合调整圆滑枝形；网格适合直接用于场景。 |
 | 保留中心线 | KeepLines | 开关 | 关闭 | 开启 / 关闭 | 输出 SubD 或网格时，额外保留树枝骨架曲线。 |
 
-**备注**：“换一棵”只更换随机种子，“恢复默认”回到初始设置。当前命令生成树干和枝条，不含叶片。截图使用宽冠三维树预设，因此参数与初始默认值不同。
+**输出**：从指定根部生成自然分叉的树枝骨架或圆滑枝条，支持中心线、SubD、网格三种输出；结果写入当前图层并成组。
 
-分叉层数高、网格精度高时生成量会增加；建议先用较低层数确定轮廓，再逐步加细。尺寸太小或末端太细时，按窗口提示检查高度、直径和文档公差；圆滑枝条无法生成时，可切换中心线输出保留骨架。
-
-选中心线或 SubD 时，网格精度不会改变生成的枝形。换种子、换输出后，等新的预览完成再生成。
+**备注**：“换一棵”只改随机种子，“恢复默认”回到初始设置。命令生成树干和枝条，不含叶片。生成量过大时先降低分叉层数。末端太细时，检查尺寸和文档公差，或改用中心线。

@@ -1,6 +1,6 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsWall2D: menu icon shared with rsWall" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/5bdc5dd8-c655-5558-81ce-4212e1c6f673.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/5bdc5dd8-c655-5558-81ce-4212e1c6f673.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsWall2D · 2D Wall Shortcut
 
-> Module: Architecture / Walls and Editing
+> Run from the Rhino command line.
 
 [← Back to command index](/en/commands/)
 
@@ -12,42 +12,47 @@ This shortcut is retained. It opens the unified wall panel initially in 2D, and 
 
 :::
 
-> Open this command from the RSTool menu or enter its name in Rhino. The menu uses the same icon as [rsWall](./rsWall).
+> Enter `rsWall2D` in Rhino. This entry shares the icon of [rsWall](./rsWall).
 
-**Function**: Open the unified wall panel directly in 2D mode, sharing thickness, baseline, and fill settings with rsWall and allowing a switch to 3D.
+**Function**: Start walls in plan. Trace existing linework or draw new walls with a specified thickness.
 
 > Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
 
 **Run**: Enter `rsWall2D` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
 
-1. Run rsWall2D to open Draw walls in 2D mode.
-2. Set thickness, baseline, and hatch, then pick points continuously.
-3. Enter starts another chain; Esc finishes. Other operations match rsWall.
+This opens [rsWall](./rsWall) in 2D. Check which side takes the wall thickness before tracing the plan.
 
-**Parameters**:
+<ClientShot command file="rsWall2D-en.png" alt="rsWall2D · 2D Wall Shortcut" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. The panel starts in 2D drawing mode. Switch to 3D if needed.
+2. Set thickness and baseline. Choose a hatch for plan walls or height and base elevation for 3D.
+3. Draw lines or three-point arcs. For a control point curve, place the controls and press Enter. Use Pick curve for one existing horizontal path or Convert curves for several.
+4. Use New start to draw elsewhere. Click Finish and close when done.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Output mode | OutputMode | enum | 2D initially; then last successful mode | 2D / 3D | Switching affects subsequent drawing. Use object properties to change an existing object. |
-| Drawing method | DrawingMode | enum | Line | Line / Arc / Free curve | Draw arcs with three points and free curves through picked points. |
+| OutputMode | OutputMode | Option | 2D | 2D / 3D | This shortcut starts in 2D. Switching affects subsequent drawing. |
+| Drawing method | Drawing method | Option | Line | Line / Arc / Control point curve / Pick curve | Control points shape the curve. Existing paths must be horizontal. |
 | Wall thickness | Width | double | 200 mm | > model tolerance | Enter a thickness or use a preset button. |
 | Baseline and offset | Baseline | group | Center / 0 | Center / Left / Right; signed offset | Left and right follow drawing direction; positive offset is left. Thickness edits preserve the chosen baseline. |
 | 2D fill | Fill | group | No fill | None / Solid / document hatch patterns | Set scale and rotation for the 2D hatch. |
-| 3D height and base elevation | HeightElevation | group | 3000 mm / 0 | Height > model tolerance; signed elevation | Available in 3D modeling mode. |
+| Height and base elevation | Height and base elevation | Length | 3000 mm / current construction plane | Height above model tolerance | A manually entered base elevation is absolute. |
 
 **Output**: Parametric 2D walls, or 3D walls after switching modes.
 
-**Notes**: Dimensions are displayed in current Rhino model units; mm and m below describe equivalent physical sizes.
+**Notes**: Switching dimensions keeps completed walls and discards the unfinished segment. To convert existing walls, use Wall representation in Properties and click Convert selected walls.
 
-`rsWall` opens the unified 2D/3D drawing panel. `rsWall2D` remains a direct shortcut to its 2D mode. Completed walls remain; switching discards only the unfinished segment and does not convert existing walls. Walls of different dimensions do not join.
+## Actions in the panel
 
-The panel also supports curve conversion and editing existing 2D walls. In 3D, Boolean opening uses closed cutters and keeps them. Remove openings clears only free Boolean cuts, retaining hosted door, window, and elevator openings.
-
-To convert existing walls, select them and use Wall representation and Convert selected walls in Properties. Supported hosted doors, windows, and elevators retain their association. Current 2D double doors and passages cannot be converted to 3D doors.
-
-Images or videos may show the old interface. For 2.0, follow the entries, modes, and parameter descriptions on this page.
+- **Edit walls** applies thickness and fill to existing plan walls. For thickness alone use [rsWall2DProperties](./rsWall2DProperties).
+- **Cut openings** uses closed solids on 3D walls. **Successful cutters are deleted.** Copy any solids you need to keep first.
+- **Remove cuts** fills custom cuts and preserves hosted openings. It does not bring deleted cutters back.
 
 **Tutorial videos**:
 

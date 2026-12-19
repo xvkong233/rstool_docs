@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <text x="195" y="63" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">A</text>
+    <path d="M86.5 97h217v68h-217Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <text x="195" y="138" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">Rhino 8</text>
+    <path d="M86.5 197h217v50h-217Z" stroke="#008577" stroke-width="3" fill="#008577" fill-opacity=".14"/>
+    <text x="195" y="229" fill="#008577" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">.rssettings</text>
+    <path d="M195 166v28l-8 -11m8 11 8 -11" stroke="#df5722" stroke-width="4" />
+    <text x="605" y="63" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">B</text>
+    <path d="M496.5 97h217v68h-217Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <text x="605" y="138" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">Rhino 8</text>
+    <path d="M496.5 197h217v50h-217Z" stroke="#008577" stroke-width="3" fill="#008577" fill-opacity=".14"/>
+    <text x="605" y="229" fill="#008577" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">.rssettings</text>
+    <path d="M605 195v-27l-8 11m8 -11 8 11" stroke="#df5722" stroke-width="4" />
+  </g>
+</svg>

@@ -1,6 +1,6 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsWallAttach：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/e21649df-5d5d-5e77-a74a-69e4012b171d.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/e21649df-5d5d-5e77-a74a-69e4012b171d.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsWallAttach · 墙体附着至楼板或曲面
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsWallAttach：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/e21649df-5d5d-5e77-a74a-69e4012b171d.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/e21649df-5d5d-5e77-a74a-69e4012b171d.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsWallAttach · 墙体附着
 
-> 模块：建筑 / 墙体与编辑
+> [rsMenu](./rsMenu) → **建筑** → 墙体附着
 
 [← 返回命令目录](/commands/)
 
@@ -8,13 +8,23 @@
 
 **调用**：在 Rhino 命令行输入 `rsWallAttach`（命令行交互）
 
-**交互流程**：
+<script setup>
+import viewportImage from '../assets/rsWallAttach/example.svg'
+</script>
+
+## 操作示意
+
+左图展示操作前的状态，右图展示结果。点数字查看「指定墙顶」和「贴合屋面」的说明。
+
+<ClientShot command :image-src="viewportImage" file="rsWallAttach-zh.png" alt="rsWallAttach · 墙体附着" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 选中需要调整的一道或多道三维参数墙、幕墙。
 2. 在命令行选 Top（顶部）或 Base（底部），再拾取楼板、曲面，或用 Ctrl+Shift 选子面。连续面可多选。
-3. 按 Enter 检查橙色预览，再按 Enter 确认，或按 Esc 取消。顶部和底部可分别设置。
+3. 按 Enter 检查橙色预览。贴楼板时如果墙头穿到板面，切换楼板面，确认贴到了板底后再按 Enter。Esc 取消。
 
-**参数**：
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |

@@ -1,14 +1,20 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsIndoorIlluminance: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/a7419455-f1e3-5e39-b520-65c0e514ca54.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/a7419455-f1e3-5e39-b520-65c0e514ca54.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsIndoorIlluminance · Indoor Illuminance and Daylight
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsIndoorIlluminance: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/a7419455-f1e3-5e39-b520-65c0e514ca54.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/a7419455-f1e3-5e39-b520-65c0e514ca54.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsIndoorIlluminance · Indoor Illuminance Analysis
 
-> Module: Analysis / Building Performance Analysis
+> [rsMenu](./rsMenu) → **Analysis** → Indoor Illuminance Analysis
 
 [← Back to command index](/en/commands/)
 
-**Function**: Compare indoor daylight schemes using point-in-time illuminance, daylight factor, or daily cumulative illuminance, with colored grids and statistics.
+**Function**: Compare daylight near a window and deep in a room using point-in-time illuminance, daylight factor or daily totals.
 
 **Run**: Enter `rsIndoorIlluminance` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
+
+Set desk height first for an office study. Compare glazing and openings on the same workplane.
+
+<ClientShot command file="rsIndoorIlluminance-en.png" alt="rsIndoorIlluminance · Indoor Illuminance Analysis" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Select analysis regions, glazing groups, and opaque enclosure/obstructions. Create separate glass types for different optical properties.
 2. Choose a mode. For point-in-time or daily analysis, check Rhino Sun’s date, location, time zone, and north direction.
@@ -16,7 +22,7 @@
 4. Click Analyze, inspect the color map, legend, and statistics, or cancel if necessary. Start large regions at low quality with a coarse grid.
 5. Use Bake to write results to the document. Reselect/recalculate after changing geometry or inputs rather than relying on old results.
 
-**Parameters**:
+## Parameters
 
 ### Input and glazing
 
@@ -58,6 +64,8 @@ Inspect overall distribution before enabling labels. Bake commits the preview to
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
 | Show cell values | showLabels | bool | Off | On / Off | Labels can overlap on dense grids; inspect the color map first. |
+
+**Output**: Compare indoor daylight schemes using point-in-time illuminance, daylight factor, or daily cumulative illuminance, with colored grids and statistics.
 
 **Notes**: Intended for daylight scheme comparisons, not luminaire design or compliance certification. Point-in-time illuminance, DF, and daily accumulation have different units and are not directly interchangeable. Recalculate after changing grid, glazing, or sky inputs. Dense grids are expensive and sampling may be adjusted to the grid budget; read status messages. Getting Rhino Sun settings enables Rhino Sun.
 

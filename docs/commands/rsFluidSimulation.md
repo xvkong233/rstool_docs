@@ -1,14 +1,20 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsFluidSimulation：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/72347c39-63f2-509e-9d1f-fabaaeda87dc.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/72347c39-63f2-509e-9d1f-fabaaeda87dc.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsFluidSimulation · 流体模拟
 
-> 模块：物理模拟 / 动力学
+> [rsMenu](./rsMenu) → **物理模拟** → 流体模拟
 
 [← 返回命令目录](/commands/)
 
-**功能**：在 Rhino 中布置喷口、降雨和碰撞物，预览水流运动，并把暂停时的水体生成网格。
+**功能**：从喷口放出水流，看看水会落到哪里，遇到池壁又会怎样散开。适合试喷泉、水帘和降雨。
 
 **调用**：在 Rhino 命令行输入 `rsFluidSimulation`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
+
+做喷泉时先放一个点喷口，用单步确认朝向，最后才加密水滴。
+
+<ClientShot command file="rsFluidSimulation-zh.png" alt="rsFluidSimulation · 流体模拟" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 先设置有效的 Rhino 文档长度单位，运行命令，添加点喷口、面喷口或降雨区域。
 2. 编辑发射器方向、速度和出水方式，选择碰撞物，按需要绘制模拟 Box 或使用自动范围。
@@ -17,7 +23,12 @@
 5. 「停止出水」只停止新增水，已有水仍继续运动；需要从头模拟时使用「重置」。
 6. 暂停到合适时刻，点击「生成水体网格」写入文档；建面过慢时可取消。
 
-**参数**：
+## 效果示例
+
+![同一个斜向喷口在两个时刻的粒子位置。示例按各帧范围缩放，展示出水方向与落点趋势。](../assets/rsFluidSimulation/result.png)
+*同一个斜向喷口在两个时刻的粒子位置。示例按各帧范围缩放，展示出水方向与落点趋势。*
+
+## 参数
 
 ### 场景与发射器
 
@@ -62,5 +73,7 @@
 | 水面连贯度 | continuity | double | 1 | 0–1 | 平顺有粒子支持的水层；需要方向适应大于 0，只重新建面。 |
 | 水面平滑次数 | smoothing | int | 2 | 0–5 | 仅平滑输出网格；0 关闭，不改变粒子。 |
 | 薄层补孔半径 | sheetClosing | int | 1 个网格单元 | 0–2 个网格单元 | 只补有平面粒子支持的小孔，不保证输出水体严格体积守恒。 |
+
+**输出**：在 Rhino 中布置喷口、降雨和碰撞物，预览水流运动，并把暂停时的水体生成网格。
 
 **备注**：模拟范围边界是开放的，水离开范围不等于遇到实体水槽；要蓄水需有正确碰撞物。FLIP 对开放碰撞面采用约两个粒子间距厚的碰撞层，接触太悬浮时先检查间距。此工具用于形态与效果预览，不应代替工程水力计算；生成的水面网格也需检查后再用于后续建模。修改文档单位后请重开并重设模拟。

@@ -1,23 +1,29 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsNoiseAnalysis：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/e601c36e-aeae-5894-a601-280ea1f88e70.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/e601c36e-aeae-5894-a601-280ea1f88e70.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsNoiseAnalysis · 场地噪声分析
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsNoiseAnalysis：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/e601c36e-aeae-5894-a601-280ea1f88e70.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/e601c36e-aeae-5894-a601-280ea1f88e70.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsNoiseAnalysis · 场地噪声
 
-> 模块：分析 / 建筑物理分析
+> [rsMenu](./rsMenu) → **分析** → 场地噪声
 
 [← 返回命令目录](/commands/)
 
-**功能**：预览建筑表面 LAeq,T 声级云图和“基准－方案”降噪图；生成带图例的结果网格，统计各建筑的面积加权能量平均值、最大声级和可选的超目标面积比例。CSV 包含全部方案、接收点坐标、声源贡献及计算诊断。
+**功能**：比较住宅靠路一侧和背街一侧的噪声，再加一道声屏障，看看哪些楼层的改善更明显。
 
 **调用**：在 Rhino 命令行输入 `rsNoiseAnalysis`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
 
-1. 在 Rhino 命令行输入 rsNoiseAnalysis，打开“场地噪声分析”窗口；也可从 RSTool → 地形 → 分析进入。
+先建基准，再做方案。措施加到哪一组，取决于当前方案和措施归属。
+
+<ClientShot command file="rsNoiseAnalysis-zh.png" alt="rsNoiseAnalysis · 场地噪声" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 打开面板，第一次可以在空文档里用「一键生成并计算演示案例」。
 2. 在“对象”页选择分析建筑和可选的周边障碍，确认模型单位，设置采样间距，点击“检查法线／采样点”确认箭头朝外。
 3. 在“声源”页先选预设，再添加点／曲线或拾取点声源位置。逐个填写参考声级、参考距离、运行比例等，点击“应用声源设置”。
 4. 在“结果”页新建、复制或重命名方案；回到“措施”页，把屏障、绿化分配到“基准已有措施”或“当前方案新增措施”，应用并预览。
 5. 点击底部“计算全部方案”。完成后在“结果”页对比基准、方案声级和降噪量，点击建筑检查局部值及各声源贡献。
 6. 确认后点击“生成结果”写入带图例的彩色网格，或导出所有方案 CSV；需要下次继续时，保存项目设置到 3dm，并在 Rhino 中保存文件。
 
-**参数**：
+## 参数
 
 ### 对象页：建筑与采样
 
@@ -76,6 +82,8 @@
 | 声级色标上下限 | ColorRange | double | 35–85 dB(A) | 下限 −100–179；上限至少高1且不超过180 | 各方案共用色标便于比较；这组上下限用于声级图，降噪图使用独立的正负色标。 |
 | 仅平滑显示 | SmoothDisplay | bool | 关闭 | 开启 / 关闭 | 只影响云图显示，不改变接收点原始值或统计；点击“更新显示与统计”应用。 |
 | 面积目标／目标声级 | TargetLevel | bool / double | 未启用；输入框 55 dB(A) | 开启 / 关闭；0–180 dB(A) | 启用后统计高于目标的建筑采样面积比例；不会自动判断规范是否达标。 |
+
+**输出**：预览建筑表面 LAeq,T 声级云图和“基准－方案”降噪图；生成带图例的结果网格，统计各建筑的面积加权能量平均值、最大声级和可选的超目标面积比例。CSV 包含全部方案、接收点坐标、声源贡献及计算诊断。
 
 **备注**：
 

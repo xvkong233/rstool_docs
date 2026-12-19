@@ -1,6 +1,6 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsMultiFlightStairs：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/b264f22e-d4e0-5ceb-a932-6b7c156012bf.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/b264f22e-d4e0-5ceb-a932-6b7c156012bf.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsMultiFlightStairs · 多跑楼梯（二维／三维）
 
-> 模块：建筑 / 楼梯与坡道
+> [rsMenu](./rsMenu) → **建筑** → 多跑楼梯（二维／三维）
 
 [← 返回命令目录](/commands/)
 
@@ -12,21 +12,27 @@
 
 :::
 
-**功能**：按折线路径绘制多跑楼梯，可明确指定梯段与平台、路径靠左居中靠右，以及固定踏宽或目标步高，支持二维／三维输出。
+**功能**：按预设或自绘路径布置直跑、L 形、U 形和多跑楼梯。转弯处可以做平台，也能排扇形踏步。
 
 ![沿折线路径布置的三维多跑楼梯](../assets/rsMultiFlightStairs/image1.png)
-*三维多跑楼梯效果。转折处可按分段方式明确设置梯段和平台。*
+*三维多跑楼梯效果。转折处可按分段方式明确设置梯段和平台。 图中为旧版效果示例，新面板见下方。*
 
 **调用**：在 Rhino 命令行输入 `rsMultiFlightStairs`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
 
-1. 输入 rsMultiFlightStairs，选择二维／三维、路径基准和踏步控制方式。
-2. 手动指定下一段是梯段还是平台，或开启自动交替，然后在视口逐点画路径。
-3. 回车完成路径；检查上楼方向、转角平台与实际踏步，必要时撤回上一点或重画。
+规则的转角楼梯可以直接选 **L 形** 或 **U 形**。遇到弧形中庭，改用 **自绘**，沿中庭边画弧线或拾取已有曲线。图中选的是三维模式。
+
+<ClientShot command file="rsMultiFlightStairs-zh.png" alt="rsMultiFlightStairs · 多跑楼梯（二维／三维）" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 选二维或三维，再选布局预设。自绘时可以画折线、圆弧、自由曲线，也可以拾取已有路径。
+2. 设路径基准、梯宽和层高，选择固定踏宽或目标步高。自绘时手动指定梯段和平台，或开启自动交替。
+3. 完成路径后，检查上楼方向和左右位置。转角选平台或扇形踏步，使用扇形踏步时再设级数。
 4. 三维设置梯板和扶手，确认后点“生成”；参数对象可通过属性页继续调整。
 
-**参数**：
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
@@ -38,6 +44,8 @@
 | 上楼方向／左右翻转 | Directions | group | 反向上楼 / 不翻转 | 沿绘制方向上楼 / 反向上楼；可翻转左右 | 反向上楼保留实际占地。 |
 | 三维梯板／扶手 | ThicknessRail | group | 0.15 m / 0.9 m | 梯板有效正值；扶手0关闭 | 三维专属设置。 |
 | 生成参数楼梯对象 | GenerateObject | bool | 开启 | 开启 / 关闭（三维） | 开启后可在属性页改参数；关闭输出普通 Brep。 |
+| 布局预设 | Layout | 设置 | 自绘 | 自绘、直跑、L 形、U 形、三跑 | 先选布局，再按视口提示定位。 |
+| 转角 | Turn | 设置 | 水平平台 | 平台或扇形踏步 | 扇形踏步可指定转角级数。 |
 
 **输出**：参数二维／三维多跑楼梯，或普通三维 Brep。
 
@@ -50,8 +58,6 @@
 `rsPolylineStair2D` 已合并到该入口，首次默认二维。二维与三维共用布局，不靠三维投影生成平面。
 
 三维参数对象的 `PointsOn` 控制点可修改实际梯段与平台路径。路径自交、折返、占地重叠或短段容不下平台时会拒绝生成。
-
-配图或视频可能来自旧版界面，2.0 请以本文的入口、模式和参数说明为准。
 
 切换已有楼梯的二维／三维表示时，在“楼梯参数”选目标表示，再点“转为二维楼梯”或“转为三维楼梯”。有未提交的尺寸修改时先应用或取消。三维参数楼梯若需要单独选取、随梯更新的扶手，可用 [rsStairRailing](/commands/rsStairRailing)。
 

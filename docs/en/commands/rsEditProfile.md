@@ -1,21 +1,31 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsEditProfile: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/40c2e794-3e17-59b4-9adb-f66c27dff672.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/40c2e794-3e17-59b4-9adb-f66c27dff672.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsEditProfile · Edit Elevation Profile
 
-> Module: Architecture / Walls and Editing
+> [rsMenu](./rsMenu) → **Architecture** → Edit Elevation Profile
 
 [← Back to command index](/en/commands/)
 
-**Function**: Edit the elevation outline of a 3D wall, curtain wall or window using closed curves.
+**Function**: Reshape a wall, curtain wall or window in the viewport. Draw a sloping wall top, arch a window or embed a curtain wall in a custom outline.
 
-**Run**: Enter `rsEditProfile` in the Rhino command line (opens a settings window).
+**Run**: Enter `rsEditProfile` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsEditProfile/example.svg'
+</script>
 
-1. Select a parametric 3D wall, curtain wall or window, or start profile editing from its Properties panel.
-2. Export the current outline for reference, edit it and select the closed replacement curve. You can also draw using the panel tools.
-3. For curved walls, choose the reference that suits the drawing. Draw on the wall to use the developed arc length. The projected front view uses the chord between the baseline endpoints.
-4. Confirm after checking the boundary and existing openings. Choose Infill to put a curtain wall into a shaped wall opening.
+## Worked example
 
-**Parameters**:
+Compare the input on the left with the result on the right. Select the markers for details.
+
+<ClientShot command :image-src="viewportImage" file="rsEditProfile-en.png" alt="rsEditProfile · Edit Elevation Profile" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Select one 3D wall, curtain wall or window. Follow the options in the Rhino command line for that object.
+2. For curved walls choose OnWall for the true arc length or Project for a projection along the chord.
+3. Use Pick for a closed curve or Draw to sketch. To adapt an existing outline, use Unroll, edit and close the developed curve, then Pick it.
+4. Use Arch for an arch. On a wall, Embed inserts a curtain wall. Set Style and FlipExterior, check the openings and confirm. Use Reset to restore the profile.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |

@@ -1,14 +1,20 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsDiscreteCity: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/2b5d29f1-7332-5e49-880c-91b6ecd270ce.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/2b5d29f1-7332-5e49-880c-91b6ecd270ce.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDiscreteCity · Discrete City
 
-> Module: Architecture / Building Elements
+> [rsMenu](./rsMenu) → **Architecture** → Discrete City
 
 [← Back to command index](/en/commands/)
 
-**Function**: Arrange building modules on a grid under interface, support, and access constraints, compare schemes, then bake Rhino blocks.
+**Function**: Assemble building modules on a grid and compare layouts under different density, height and access rules. Try a preset before using your own site and modules.
 
 **Run**: Enter `rsDiscreteCity` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
+
+Start with **Garden neighborhood** and select **Preview preset**. For your own project, begin on the **Site** tab shown here and bake only after reviewing the layout.
+
+<ClientShot command file="rsDiscreteCity-en.png" alt="rsDiscreteCity · Discrete City" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Start with Garden Community, Courtyard, Terraced Settlement, or Waterfront and click Preview Preset to explore examples.
 2. For a custom project, use Site to set a horizontal closed boundary, grid dimensions, levels, exclusions, entries, paths, and form.
@@ -17,7 +23,7 @@
 5. In Solutions, change seed, generate batches, or compare side by side. Lock modules, inspect/replace instances, or recalculate a region.
 6. Read diagnostics and audit the scheme, then Bake to Rhino. Save a project or module library to continue later.
 
-**Parameters**:
+## Parameters
 
 ### Site: bounds, grid, and form
 
@@ -55,7 +61,16 @@ Weights and density explore form without guaranteeing targets. Start small; limi
 | Seed / batch count | seedBatch | int | 1 / 4 | Nonnegative integer seed; batch 1–20 | Fixed inputs and budgets help reproduce results; new seeds explore variants. |
 | Attempts / backtracks per attempt | searchBudget | int | 8 / 2000 | 1–100 / 0–100000 | Exhausting the budget means no scheme was found in that search, not proof of impossibility. |
 
+**Output**: Arrange building modules on a grid under interface, support, and access constraints, compare schemes, then bake Rhino blocks.
+
 **Notes**:
+
+## Working across the four tabs
+
+- **Site** sets boundaries, exclusion zones and grid size.
+- **Modules** sets occupancy and connectors. Check that each footprint fits the available cells.
+- **Rules** checks neighbours, support and circulation. Change one constraint at a time to isolate conflicts.
+- **Solutions** compares seeds or batches. Lock the parts to retain before recalculating a smaller area.
 
 ### Preview, bake, and save
 

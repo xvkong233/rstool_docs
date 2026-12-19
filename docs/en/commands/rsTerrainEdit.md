@@ -1,32 +1,37 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsTerrainEdit: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/c79850b4-c259-530a-8bf1-57d099ebaf4c.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/c79850b4-c259-530a-8bf1-57d099ebaf4c.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsTerrainEdit · Edit terrain
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsTerrainEdit: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/c79850b4-c259-530a-8bf1-57d099ebaf4c.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/c79850b4-c259-530a-8bf1-57d099ebaf4c.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsTerrainEdit · Edit Terrain
 
-> Module: Terrain / Acquisition & Editing
+> [rsMenu](./rsMenu) → **Site & Terrain** → Edit Terrain
 
 [← Back to command index](/en/commands/)
 
-**Function**: Modified terrain mesh (dug or leveled)
-
-![rsTerrainEdit · CutAndFill mode cut and fill leveling effect](../../assets/rsTerrainEdit/image1.png)
-*CutAndFill mode: The elliptical area is cut and filled at a specified angle to form a horizontal plane.*
-
-> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+**Function**: Outline part of a terrain mesh with closed curves. Use Hole for a vertical-sided pit or CutAndFill to grade the edges back to the original terrain.
 
 **Run**: Enter `rsTerrainEdit` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsTerrainEdit/image1.png'
+</script>
 
-1. Select the terrain mesh to edit
-2. Select one or more closed boundary curves (for burrowing or cut-and-fill)
-3. Switch modes and adjust parameters in the command line options, and generate a new terrain mesh after confirmation.
+## Viewport example
 
-**Parameters**:
+Use the Rhino command line. Select the markers to see how the boundary relates to the mesh. **The result replaces the selected terrain. Duplicate it first if you need a before-and-after comparison.**
+
+<ClientShot command :image-src="viewportImage" file="rsTerrainEdit-en.png" alt="rsTerrainEdit · Edit Terrain" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Select one editable terrain mesh. Change Mode while picking the mesh or the boundaries.
+2. Pick one or more closed curves. Enter a depth for a pit or a slope angle for grading. Leave room for the slope outside the boundary.
+3. Press Enter, compare the reported success count with the number of outlines and inspect the pit floor, walls or slope toe.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Processing method | Mode | list | Hole | Hole / CutAndFill | Hole=dig a hole in the terrain; CutAndFill=cut and fill at an angle (the site is flat) |
-| Digging depth | HoleDepth | double | 0.0 |  | Only valid in Hole mode, the sinking depth of the hole bottom relative to the original terrain |
-| cut and fill angle | CutAndFillAngle | double | 45.0 |  | Only valid in CutAndFill mode, slope angle (degrees) |
+| Mode | Mode | Option | Choose at prompt | Hole / CutAndFill | Build walls and a floor, or grade out from the outline. |
+| HoleDepth | HoleDepth | Number | Initially 0, enter a value | Over twice the model tolerance | Enter model units. The last successful depth is remembered across unit changes. |
+| CutAndFillAngle | CutAndFillAngle | Number | 45° | Between 0° and 90°, exclusive | At the same height difference, a gentler slope takes more space. |
 
-**Notes**: The boundary curve must be a closed curve, otherwise the clipping area cannot be calculated correctly.
+**Output**: Replaces the terrain with the edited mesh and keeps the input curves.
 
-Enter the hole depth in the current model units. A successful edit remembers the physical depth. For example, after using 2000 mm in a millimeter model, the next meter-based model shows 2 m.
+**Notes**: If a region is missing, check for an open outline. Compare the backup and edited meshes with [rsTerrainBalance](./rsTerrainBalance) to estimate cut and fill.

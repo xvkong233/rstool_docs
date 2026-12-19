@@ -1,39 +1,37 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsRainFlowSimulation：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/f882ee83-483b-55bf-b0cf-d2a4d904138d.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/f882ee83-483b-55bf-b0cf-d2a4d904138d.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsRainFlowSimulation · 雨流分析
 
-> 模块：地形 / 分析与模拟
+> [rsMenu](./rsMenu) → **场地与地形** → 雨流分析
 
 [← 返回命令目录](/commands/)
 
-**功能**：从各起点出发、沿地形最陡坡向累积的雨水流线（曲线组），每条曲线对应一个起点的完整径流路径
-
-![rsRainFlowSimulation 雨流模拟实例：上方圆点状均匀分布的雨水起点阵列投影到下方地形网格上，沿各起点沿最陡下降路径汇成径流网络，山脊和山谷骨架清晰可见](../assets/rsRainFlowSimulation/image1.png)
-*在 Delaunay 地形网格（rsTerrain 输出）上布置 N×N 均匀降雨阵列作为起点，沿最陡下降法迭代 moveSteps 步，得到地表径流线网，可一眼看出汇水通道与山脊位置*
+**功能**：在地形上放一组起点，沿下坡方向追踪雨水可能经过的路线。几条线汇在一起的地方，可以重点检查排水。
 
 **调用**：在 Rhino 命令行输入 `rsRainFlowSimulation`（命令行交互）
 
-**交互流程**：
+<script setup>
+import viewportImage from '../assets/rsRainFlowSimulation/image1.png'
+</script>
 
-1. 选择地形对象（网格或曲面 Brep）
-2. 若为曲面，输入网格化精度
-3. 在地形上选择若干起点（点）
-4. 输入水流移动距离（步长）
-5. 输入移动步数（迭代次数），开始模拟
-6. 生成每个起点的雨水流线
+## 视口示例
 
-**参数**：
+图中上方的一排排点决定雨从哪里落下，地形上的折线记录水往哪里走。起点要先在 Rhino 里建好，参数在命令行设置。
+
+<ClientShot command :image-src="viewportImage" file="rsRainFlowSimulation-zh.png" alt="rsRainFlowSimulation · 雨流分析" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 选地形网格或曲面、多重曲面。用曲面时按提示设置转网格精度。
+2. 选已有的 Rhino 点对象。它们沿世界 Z 轴投到地形上，落在地形外的点会跳过。
+3. 输入每步移动距离和步数。局部沟谷转折多时，把步长减半、步数加倍，再对比流线。
+
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 转网格精度 | meshPrecision | double | 1.0 | >0 | 仅当输入为 Brep/曲面时提示；静态默认 lastMeshPrecision=1 |
-| 移动距离 | moveDis | double | 1.0 | >0 | 每一步水流沿最陡下坡前进的距离；静态默认 lastMoveDis=1 |
-| 移动步数 | moveSteps | integer | 50 | ≥1 | 模拟迭代次数；静态默认 50 |
+| 起点数 | Starting points | 数值 | 手动选择 | 1–10000 | 先稀疏布点，看清主方向后局部加密。 |
+| 移动距离 | Step length | 数值 | 1 m | 大于 0 | 按模型单位输入，步长越短越容易跟上细小地形变化。 |
+| 移动步数 | Step count | 数值 | 50 | 1–100000 | 所有起点的总步数不能超过 200 万。每次运行恢复默认值。 |
 
-**备注**：命令行为 cli 流程：先选地形（Mesh 直用、Brep/曲面按 meshPrecision 临时转网格），再点若干起点，最后按 moveDis/moveSteps 沿地形最陡坡向下迭代推进；步长与步数越大流线越细越长，但耗时线性增加。
+**输出**：生成径流折线。每步 0.5 米、走 100 步，计划追踪距离约为 50 米，实际路线可能提前结束。
 
-核心算法采用最陡下降法（Steepest Descent）：每一步在起点所处三角面片上对四个量做线性插值求梯度，取沿 -∇z 方向（即坡度最大方向）；当跨越到下一个三角面片时用相邻边的坡向量再插值一次，保证跨面片不折返。Brep 曲面输入时按 meshPrecision 先转成 Rhino Mesh 缓存一份，纯 Mesh 输入直接用。
-
-参数三件套（meshPrecision / moveDis / moveSteps）按模型单位缩放：meshPrecision 默认 1.0，越小地形越接近原曲面、但顶点更多变慢；moveDis 是每步前进距离，按 rsTerrain 的 samplingLength 同量级即可；moveSteps 默认 50，大地形可放到 100–200 看完整汇流、过小可能导致流线在抵达河谷前截断。
-
-起点布点策略决定结果形态：单点用于追一条径流走向；多点（沿屋面、沿道路、沿山坡等高线）合成流域；规则 N×M 网格（如图中所示）一次性撒下大量起点，可以一眼看到山脊/沟谷骨架以及潜在积水点；起点最少 1 个，理论上无上限，受计时影响建议单次 ≤ 500 个。
-
-结果判读：流线越密 = 汇水量越大；流线在某点消失（走到模型边界外或落入盆地）= 该处排水不利；多条流线显著汇聚 = 主排水通道，可用于布置截洪沟/集水井；多条流线均匀分布 = 排水均匀，无明显汇水。生成结果以普通 Rhino 曲线输出，可加粗、按层级分层着不同颜色分组，也可直接 Bake 到出图图层。
+**备注**：流线密度受起点分布影响，不能据此读出水量或积水深度。要看上游汇水面积，可用 [rsTerrainAnalysis](./rsTerrainAnalysis) 的汇流量。

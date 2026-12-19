@@ -1,14 +1,20 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsDiscreteCity：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/2b5d29f1-7332-5e49-880c-91b6ecd270ce.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/2b5d29f1-7332-5e49-880c-91b6ecd270ce.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDiscreteCity · 离散建筑组团
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsDiscreteCity：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/2b5d29f1-7332-5e49-880c-91b6ecd270ce.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/2b5d29f1-7332-5e49-880c-91b6ecd270ce.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDiscreteCity · 离散建筑
 
-> 模块：建筑 / 建筑构件
+> [rsMenu](./rsMenu) → **建筑** → 离散建筑
 
 [← 返回命令目录](/commands/)
 
-**功能**：把建筑模块放进规则网格中，按接口、支承与通行约束生成组团，比较方案后再写入 Rhino 图块。
+**功能**：把建筑模块按网格拼成组团，比较不同密度、层数和通行规则下的布局。先用预设看效果，再换成自己的场地和模块。
 
 **调用**：在 Rhino 命令行输入 `rsDiscreteCity`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
+
+第一次用，可以先在顶部选 **花园社区**，点 **预览预设**。换成自己的用地时，从下图的 **场地** 页开始，最后再决定是否写入 Rhino。
+
+<ClientShot command file="rsDiscreteCity-zh.png" alt="rsDiscreteCity · 离散建筑" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 第一次使用可选「花园社区、围合庭院、退台聚落、水上街区」并点「预览预设」，先看可生成的组团效果。
 2. 自定义时在「场地」页选水平闭合边界，设置网格尺寸、层数、禁建区、入口、步道和形态。
@@ -17,7 +23,7 @@
 5. 在「方案」页换种子、批量生成或并排对比；可锁定模块、点选查看/替换，或指定范围做局部重算。
 6. 查看诊断并检查当前方案，确认后「写入 Rhino」；需要下次继续时另存项目或模块库。
 
-**参数**：
+## 参数
 
 ### 场地页：范围、网格和形态
 
@@ -55,7 +61,16 @@
 | 随机种子 / 批量数量 | seedBatch | int | 1 / 4 | 种子非负整数；批量 1–20 | 固定输入与预算便于复现，换种子用于探索变体。 |
 | 尝试次数 / 每次回溯 | searchBudget | int | 8 / 2000 | 1–100 / 0–100000 | 预算耗尽表示这次没搜到方案，不代表数学上无解。 |
 
+**输出**：把建筑模块放进规则网格中，按接口、支承与通行约束生成组团，比较方案后再写入 Rhino 图块。
+
 **备注**：
+
+## 四个页签怎么配合
+
+- **场地** 先用边界和禁建区限定可放置的位置，再定网格大小。
+- **模块** 决定每种单元占几格、哪一面能连接。放不进去时，先看占用格是否比空地还大。
+- **规则** 检查相邻接口、上下支承和通行。只改一项再预览，比较容易找到卡住的位置。
+- **方案** 想比较不同排法就换种子或批量生成。只想改一小片，先锁定要保留的模块，再做局部重算。
 
 ### 预览、写入与保存
 

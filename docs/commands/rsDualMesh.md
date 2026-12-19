@@ -1,19 +1,31 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsDualMesh：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/ff71dd5b-d76d-54e3-aa06-173201f13f54.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/ff71dd5b-d76d-54e3-aa06-173201f13f54.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDualMesh · 对偶网格
 
-> 模块：几何 / 网格
+> [rsMenu](./rsMenu) → **网格** → 对偶网格
 
 [← 返回命令目录](/commands/)
 
-**功能**：将网格每个面转化为一个顶点的对偶网格
+**功能**：围绕原来的顶点重新分格。原来几块面交汇的地方，现在会变成一块新面，适合试做多边形表皮。
 
 **调用**：在 Rhino 命令行输入 `rsDualMesh`（命令行交互）
 
-**交互流程**：
+<script setup>
+import viewportImage from '../assets/rsDualMesh/result.png'
+</script>
 
-1. 选择网格
-2. 生成对偶网格（面中心 → 顶点）
+## 效果对比
 
-**备注**：无可调参数
+沿着左图的一个顶点，看看右图中相邻面的中心如何围成一圈。
+
+<ClientShot command :image-src="viewportImage" file="rsDualMesh-zh.png" alt="rsDualMesh · 对偶网格" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 选一张网格，打开网格边线显示。
+2. 确认后检查交点密集处，再看开放边界的补面。
+
+**输出**：新建对偶网格，原件隐藏。
+
+**备注**：想让分格沿斜向延伸，可以对同一份原网格试试 [rsDiamondMesh](./rsDiamondMesh)。
 
 **教学视频**：
 

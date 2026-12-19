@@ -1,20 +1,29 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsMoveLayerObjs: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/56949ccf-e721-546f-a0a2-462365762cab.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/56949ccf-e721-546f-a0a2-462365762cab.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsMoveLayerObjs · Move layer objects
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsMoveLayerObjs: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/56949ccf-e721-546f-a0a2-462365762cab.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/56949ccf-e721-546f-a0a2-462365762cab.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsMoveLayerObjs · Move Layer Objects
 
-> Module: Organization & Selection / Layers
+> [rsMenu](./rsMenu) → **Layer** → Move Layer Objects
 
 [← Back to command index](/en/commands/)
 
-**Function**: Move the objects in all source layers involved in the selected object and its blocks to the target layer, and solidify the accompanying layer materials to the objects.
+**Function**: Identify layers by picking reference objects, then move every object on those layers to one destination while preserving layer-based material appearance.
 
 **Run**: Enter `rsMoveLayerObjs` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsMoveLayerObjs/example.svg'
+</script>
 
-1. Command line input rsMoveLayerObjs
-2. Select the reference object (automatically identify the source layer involved in it and the internal tiles)
-3. Select the target layer in the pop-up layer selection dialog box
-4. The program moves the objects involved in the model space and block definitions in the layer into the target layer (curing the layer-by-layer material)
+## Worked example
 
-**Notes**: Process nested blocks recursively; objects with the layer material checked will be converted to follow the object material and then moved; the target layer is selected using ShowSelectLayerDialog
+A contains two objects and B contains one. Pick one from each layer and all three move to C.
 
-Review the affected items, especially nested blocks and shared instances outside the selection. Scroll or copy a long list before confirming.
+<ClientShot command :image-src="viewportImage" file="rsMoveLayerObjs-en.png" alt="rsMoveLayerObjs · Move Layer Objects" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Check the reference layers. Picking a block also includes layers of its nested contents.
+2. Pick reference objects and press Enter. Choose one visible, unlocked destination in Rhino’s layer list.
+3. After confirming the target, inspect both layers and check materials in a rendered view.
+
+**Output**: Source layers remain. Layer-based materials become object assignments.
+
+**Notes**: To move just the selected objects, use Rhino Properties. Editing shared block members affects other instances.

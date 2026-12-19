@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <path d="M103 79h184v52h-184Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <text x="195" y="112" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">.dwg</text>
+    <path d="M121 225h148" stroke="#284565" stroke-width="4" />
+    <path d="M121 225v-72h148v72" stroke="#284565" stroke-width="4" />
+    <path d="M121 225l148 0" stroke="#df5722" stroke-width="6" />
+    <path d="M513 79h184v52h-184Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <text x="605" y="112" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">A  /  B</text>
+    <path d="M531 225h148" stroke="#284565" stroke-width="4" />
+    <path d="M531 225v-72h148v72" stroke="#284565" stroke-width="4" />
+    <path d="M531 225l70 -62" stroke="#df5722" stroke-width="6" />
+    <path d="M531 225h96" stroke="#008ac9" stroke-width="2" stroke-dasharray="7 6"/>
+  </g>
+</svg>

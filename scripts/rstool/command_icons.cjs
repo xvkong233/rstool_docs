@@ -79,8 +79,8 @@ function commandIconNote(name, locale) {
   if (icon.kind === 'menu-shared') {
     const button = buttonCommand(icon)
     return locale === 'en'
-      ? `Open this command from the RSTool menu or enter its name in Rhino. The menu uses the same icon as [${button}](./${button}).`
-      : `在 RSTool 菜单中打开此命令，或在 Rhino 里输入命令名。菜单中的图标与 [${button}](./${button}) 相同。`
+      ? `Enter \`${name}\` in Rhino. This entry shares the icon of [${button}](./${button}).`
+      : `在 Rhino 输入 \`${name}\`。此入口与 [${button}](./${button}) 共用图标。`
   }
   return ''
 }

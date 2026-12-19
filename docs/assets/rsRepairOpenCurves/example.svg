@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <path d="M165 80H70V243H306V80H211" stroke="#284565" stroke-width="4" />
+    <path d="M165 80h46" stroke="#df5722" stroke-width="2" stroke-dasharray="5 6"/>
+    <circle cx="165" cy="80" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="211" cy="80" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <path d="M494 80H730V243H494Z" stroke="#008577" stroke-width="4" />
+    <path d="M165 53v-9m0 4h46m0 5v-9" stroke="#df5722" stroke-width="2" />
+    <text x="188" y="33" fill="#df5722" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">0.3 mm</text>
+    <text x="188" y="170" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">≤ 0.5 mm</text>
+    <path d="M586 161l18 19 36 -41" stroke="#008577" stroke-width="6" />
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <path d="M164 65.5h62v55h-62Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <text x="195" y="100" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">↑</text>
+    <path d="M86 131.5h62v55h-62Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <text x="117" y="166" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">←</text>
+    <path d="M164 131.5h62v55h-62Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <text x="195" y="166" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">↓</text>
+    <path d="M242 131.5h62v55h-62Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <text x="273" y="166" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">→</text>
+    <text x="195" y="250" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">Y    /    –    /    X</text>
+    <path d="M589 185h120l-12 -9m12 9 -12 9" stroke="#df5722" stroke-width="4" />
+    <path d="M589 185v-113l-9 12m9 -12 9 12" stroke="#008577" stroke-width="4" />
+    <path d="M589 185l-75 57" stroke="#008ac9" stroke-width="4" />
+    <text x="707" y="219" fill="#df5722" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">X</text>
+    <text x="589" y="57" fill="#008577" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">Z</text>
+    <text x="493" y="251" fill="#008ac9" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">Y</text>
+    <circle cx="589" cy="185" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+  </g>
+</svg>

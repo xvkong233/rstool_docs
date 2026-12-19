@@ -1,6 +1,6 @@
 # <span class="rstool-command-icon rstool-command-icon--heading rstool-command-icon--missing" title="当前工具栏中无对应图标" aria-hidden="true"></span> rsMeshFacade · 编辑网格参数表皮
 
-> 模块：铺装表皮
+> 可直接在 Rhino 命令行输入。
 
 [← 返回命令目录](/commands/)
 
@@ -14,11 +14,17 @@
 
 > 当前工具栏中没有此命令的对应图标。横线仅表示暂无图标，不是实际按钮；请通过命令行调用。
 
-**功能**：在对象属性里继续编辑距离或顶点颜色驱动的网格表皮，支持内部单元和颜色网格回写。
+**功能**：选中已有的参数化网格表皮，换单元、改铺装方向，或只调整某几块的造型。
 
 **调用**：在 Rhino 命令行输入 `rsMeshFacade`（进入对象属性编辑）
 
-**交互流程**：
+## 界面怎么用
+
+在 Rhino 对象属性里找「参数化网格表皮」。下图用 24 个单元举例，两种界面由创建时的驱动方式决定。
+
+<ClientShot command file="rsMeshFacade-zh.png" alt="rsMeshFacade · 编辑网格参数表皮" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 先用 rsTileMeshBlend 或 rsTileMeshBlendByColor 创建，并保持“生成可编辑 rsMeshFacade 表皮”勾选。
 2. 选择表皮运行 rsMeshFacade，进入 Rhino 对象属性中的“参数化网格表皮”页；此命令不再弹独立编辑窗。
@@ -26,7 +32,7 @@
 4. 修改内部单元时先提取，改完再“拾取并更新”；颜色表皮可用“编辑颜色网格”提取后绘制并回写。
 5. 局部替换、读取几何和普通输出集中在同一属性页，Bake 保留参数，分解则转成普通单元。
 
-**参数**：
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |

@@ -1,14 +1,20 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsExportLayoutToDwg：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/838eee3e-bbd4-5b4e-b244-85792de76f93.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/838eee3e-bbd4-5b4e-b244-85792de76f93.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsExportLayoutToDwg · 布局导出 DWG
 
-> 模块：视图出图 / 标注出图
+> [rsMenu](./rsMenu) → **出图** → 布局导出 DWG
 
 [← 返回命令目录](/commands/)
 
-**功能**：每个选中的 Layout 生成一个按布局名称命名的 AutoCAD 2018 格式 DWG。整张图纸压平到 DWG 模型空间的 Z=0 平面，按纸面毫米排布，而不是导出原始三维模型或保留 CAD 布局视口。
+**功能**：把布局里的图框、标注和各个细节视图放到同一张 CAD 图里。每页单独生成一个 DWG，按图纸上的毫米数读尺寸。
 
 **调用**：在 Rhino 命令行输入 `rsExportLayoutToDwg`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
+
+图中只导出 A-01。先打开一张试导出的 DWG，量一下图框外边，再批量导出整套图。
+
+<ClientShot command file="rsExportLayoutToDwg-zh.png" alt="rsExportLayoutToDwg · 布局导出 DWG" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 先在 Rhino 中准备好 Layout：调整纸张尺寸、Detail 视图的投影与比例、图层可见性，以及纸面上的文字、尺寸和图框。命令没有可用布局时会直接提示并结束。
 2. 输入 rsExportLayoutToDwg，打开“布局导出 DWG”窗口。也可从 RSTool → 视图出图 → 标注出图 → 布局导出 DWG，或 rsMenu → 出图 → 布局导出 DWG 打开。
@@ -16,7 +22,7 @@
 4. 通过“浏览…”选择导出目录，或填写完整的绝对路径。矢量精度默认 1200 DPI；一般先保持默认。只有确实需要替换旧图纸时，再勾选“覆盖已有同名 DWG”。
 5. 点击“导出 DWG”，每页会分别处理。Rhino 命令行显示成功路径、失败原因和最终汇总；单页失败后继续下一页。按 Esc 可在当前处理步骤结束后停止，已完成的 DWG 会保留。
 
-**参数**：
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
@@ -24,6 +30,8 @@
 | 导出目录 | OutputDirectory | 文件夹路径 | 优先使用本会话上次有效目录，否则使用当前模型所在目录 | 有效的绝对文件夹路径 | 每个 Layout 的 DWG 都写入此目录。模型未保存且没有可用历史目录时需自行指定；目录不存在时尝试创建，仍需有写入权限。 |
 | 矢量精度（DPI） | Dpi | 整数 | 1200 | 300–9600；步长 300 | 控制矢量打印的坐标精度，不是截图分辨率。输出仍是二维 CAD 对象；提高数值不会把栅格或渲染视图自动变成线稿。 |
 | 覆盖已有同名 DWG | Overwrite | 开关 | 关闭 | 开启 / 关闭 | 默认保留旧文件，自动添加 (2)、(3) 等编号。开启才允许替换已有文件；同一批内的不同布局仍分别命名。 |
+
+**输出**：每个选中的 Layout 生成一个按布局名称命名的 AutoCAD 2018 格式 DWG。整张图纸压平到 DWG 模型空间的 Z=0 平面，按纸面毫米排布，而不是导出原始三维模型或保留 CAD 布局视口。
 
 **备注**：
 

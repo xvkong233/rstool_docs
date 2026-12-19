@@ -1,14 +1,20 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsFluidSimulation: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/72347c39-63f2-509e-9d1f-fabaaeda87dc.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/72347c39-63f2-509e-9d1f-fabaaeda87dc.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsFluidSimulation · Fluid Simulation
 
-> Module: Physics Simulation / Dynamics
+> [rsMenu](./rsMenu) → **Physical** → Fluid Simulation
 
 [← Back to command index](/en/commands/)
 
-**Function**: Arrange emitters, rain, and colliders in Rhino, preview fluid motion, and bake a paused water surface as a mesh.
+**Function**: Preview a jet, water curtain or rainfall. Follow where water lands and how it spreads against obstacles.
 
 **Run**: Enter `rsFluidSimulation` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
+
+Start a fountain with one point emitter. Step through its direction before increasing detail.
+
+<ClientShot command file="rsFluidSimulation-en.png" alt="rsFluidSimulation · Fluid Simulation" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Set standard Rhino length units, run the command, and add point nozzles, surface nozzles, or rain regions.
 2. Edit emitter direction, speed, and emission behavior, select colliders, and draw a simulation box or use automatic bounds.
@@ -17,7 +23,14 @@
 5. Stop Emission prevents new water while existing water continues moving; Reset restarts the simulation.
 6. Pause at the desired moment and use Bake Water Mesh. Meshing can be cancelled if too expensive.
 
-**Parameters**:
+## Example output
+
+![Particle positions from one angled jet at two times. Each frame is fitted independently to show the emerging arc.](../../assets/rsFluidSimulation/result.png)
+*Particle positions from one angled jet at two times. Each frame is fitted independently to show the emerging arc.*
+
+> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+
+## Parameters
 
 ### Scene and emitters
 
@@ -62,5 +75,7 @@ These mostly affect paused previews and output meshes, not existing particle pat
 | Surface continuity | continuity | double | 1 | 0–1 | Smooths supported water layers; requires nonzero anisotropy and only rebuilds the surface. |
 | Surface smoothing | smoothing | int | 2 | 0–5 | Smooths the output mesh only; zero disables it without changing particles. |
 | Sheet closing radius | sheetClosing | int | 1 cell | 0–2 cells | Closes small supported holes; does not guarantee exact reconstructed volume conservation. |
+
+**Output**: Arrange emitters, rain, and colliders in Rhino, preview fluid motion, and bake a paused water surface as a mesh.
 
 **Notes**: Domain boundaries are open, not physical tank walls; use valid colliders to contain water. FLIP treats open colliders as a shell about two particle spacings thick, so inspect spacing if contact appears offset. This is a form/effect preview, not an engineering hydraulic solver. Inspect baked meshes before downstream modeling. Reopen and reconfigure after changing document units.

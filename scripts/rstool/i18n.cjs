@@ -14,6 +14,7 @@ function translatableSource(item, detail) {
       desc: item.desc || ''
     },
     detail: {
+      panel: detail.panel,
       flow: Array.isArray(detail.flow) ? detail.flow : [],
       params: Array.isArray(detail.params)
         ? detail.params.map((param) => ({
@@ -95,6 +96,7 @@ function localizeCommand(item, detail, translations) {
     },
     detail: {
       ...detail,
+      panel: translatedDetail.panel,
       flow: translatedDetail.flow || [],
       params: localizedParams,
       paramSections: localizedParamSections,

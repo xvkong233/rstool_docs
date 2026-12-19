@@ -1,30 +1,36 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsFitArcChain：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/593bb4c2-4e92-500d-9443-ed2230b625b8.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/593bb4c2-4e92-500d-9443-ed2230b625b8.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsFitArcChain · 相切圆弧拟合
 
-> 模块：几何 / 曲线
+> [rsMenu](./rsMenu) → **曲线** → 相切圆弧拟合
 
 [← 返回命令目录](/commands/)
 
-**功能**：用相切(同向 G1 连续)圆弧/直线链拟合出的曲线，原曲线保留，新增拟合曲线
+**功能**：把自由曲线换成顺着原轮廓衔接的圆弧和直线。比如做弧形幕墙，可以先限定段数看接缝，再按加工要求控制半径和偏差。
 
 **调用**：在 Rhino 命令行输入 `rsFitArcChain`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
 
-1. 命令行输入 rsFitArcChain
-2. 选择要拟合的曲线(可多选)
-3. 在 Eto 窗口选择拟合模式
-4. 设置段数 / 段长范围 / 最大偏差参数
-5. 点击"更新预览"查看实时预览(误差绿-黄-红着色)
-6. 点击"生成"写出相切圆弧链
+下图用同一条曲线演示两种做法。第一张控制段数，第二张限制偏差、把半径约束到两位小数，并开启半径标注。
 
-**参数**：
+<ClientShot command file="rsFitArcChain-zh.png" alt="rsFitArcChain · 相切圆弧拟合" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 选择一条或多条曲线。先想好要控制接缝数量、单段长度，还是与原轮廓的最大偏差。
+2. 选对应模式填数值，点「更新预览」。从绿到红表示偏差逐渐增大，白点是相切接缝，红线标出偏差最大的位置。
+3. 在下方核对实际段长和偏差。有加工要求时再选半径精度、端点和标注选项，更新预览后点「生成」。
+
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 拟合模式 | Mode | list | 指定段数(By segment count) | 指定段数/指定段长范围/指定最大偏差 | 0=BySegmentCount,1=ByLengthRange,2=ByMaximumDeviation |
-| 每条曲线段数 | SegmentCount | integer | 6 | 2-64 (闭合曲线下界为 3) | 仅"指定段数"模式生效；常量 DefaultSegmentCount=6 |
-| 最短段长 | MinimumSegmentLength | double | max(模型绝对公差*10, 平均长度/20) | 0.000001-1000000000.0 | 仅"指定段长范围"模式生效；默认由所选曲线平均长度估算 |
-| 最长段长 | MaximumSegmentLength | double | max(最短段长, 平均长度/6) | 0.000001-1000000000.0 | 仅"指定段长范围"模式生效；默认由平均长度估算 |
-| 目标最大偏差 | TargetMaximumDeviation | double | max(模型绝对公差*5, 平均长度/100) | 0.000001-1000000000.0 | 仅"指定最大偏差"模式生效；默认由平均长度估算 |
+| 指定段数 | Segments per curve | 数值 | 6 | 开放 2–64，闭合 3–64 | 按每条曲线分别计算，转弯急的地方可能分得更密。 |
+| 最短／最长段长 | Minimum / maximum length | 数值 | 按选线长度估算 | 正数，最长不小于最短 | 约束每一段的长度，适合限定加工尺寸。 |
+| 目标最大偏差 | Target maximum deviation | 数值 | 随选线估算 | 大于 0 | 优先控制离原线最远处的距离。 |
+| 半径精度 | Radius precision | 选项 | 不限精度 | 不限或 0–8 位小数 | 约束模型单位下的实际圆弧半径。 |
+| 固定开放曲线端点 | Fix open endpoints | 选项 | 开启 | 限制半径时 | 条件冲突时，首尾圆弧可放宽半径限制来保持端点。 |
+| 标注圆弧半径 | Dimension arc radii | 选项 | 关闭 | 开或关 | 只给圆弧段标半径。 |
 
-**备注**：段长相关默认值随所选曲线平均长度动态计算并受文档绝对公差约束；长度相关 NumericStepper 精度 4 位小数。
+**输出**：保留输入，新增拟合曲线和可选的半径标注。
+
+**备注**：若找不到满足要求的结果，先取消半径精度限制再预览。仍然不合适时，尝试增加段数或放宽段长范围。

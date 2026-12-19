@@ -1,28 +1,37 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsAutoBoxMapping: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/54bda5ce-c4c9-5793-85b3-8f1a2799a45d.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/54bda5ce-c4c9-5793-85b3-8f1a2799a45d.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsAutoBoxMapping · Automatic box mapping
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsAutoBoxMapping: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/54bda5ce-c4c9-5793-85b3-8f1a2799a45d.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/54bda5ce-c4c9-5793-85b3-8f1a2799a45d.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsAutoBoxMapping · Auto Box Mapping
 
-> Module: Organization & Selection / Material Tools
+> [rsMenu](./rsMenu) → **Material** → Auto Box Mapping
 
 [← Back to command index](/en/commands/)
 
-**Function**: Generate and apply Box Map (with local XYZ preview axes) for selected object (surface/polysurface/extrusion/mesh)
+**Function**: Set a consistent texture scale on walls, columns or panels. Increase mapping size for larger bricks or rotate the axes to align grain.
 
 **Run**: Enter `rsAutoBoxMapping` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsAutoBoxMapping/example.svg'
+</script>
 
-1. Command line input rsAutoBoxMapping
-2. Select the object to assign the Box map axis to
-3. Set size/rotation X, Y, Z/random displacement on command line (with real-time preview)
-4. Press Enter to confirm the application of the Box sticker
+## Worked example
 
-**Parameters**:
+With the same texture and repeat settings, doubling the box size halves the repeats across this wall.
+
+<ClientShot command :image-src="viewportImage" file="rsAutoBoxMapping-en.png" alt="rsAutoBoxMapping · Auto Box Mapping" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Select surfaces, polysurfaces, extrusions or meshes and press Enter to preview.
+2. Set size first and adjust X, Y and Z rotations. Add a random offset to break up repeated patterns.
+3. Inspect in a textured display mode and press Enter to accept.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Size | Size | double | 1.0×Unit conversion (meters) or last value | >0 (actually \|size\|, the minimum is about 0.001) | OptionDouble; AcceptNumber can be input directly; memory _lastInputSize |
-| RotateX | RotateX | double | 0 | Angle (degrees) |  |
-| Rotate Y | RotateY | double | 0 | Angle (degrees) |  |
-| Rotate Z | RotateZ | double | 0 | Angle (degrees) |  |
-| random displacement | RandomOffset | double | 0 | >=0 | Each axis is offset from the origin of the map by a random coefficient of 0~1 × the range. |
+| Size | Size | Number | Initially 1 m | Above tolerance | Enter in document units. |
+| Rotation X / Y / Z | Rotation X / Y / Z | Number | 0° | Degrees | Rotate about the local mapping axes in sequence. |
+| Random offset | Random offset | Number | 0 | ≥ 0 | Shifts the mapping origin without moving geometry. |
 
-**Notes**: The texture plane is intelligently aligned by geometry; parameters have real-time preview; the initial texture is restored when canceling
+**Output**: Writes box mapping to texture channel 1.
+
+**Notes**: Preview axes are omitted above 200 objects. Check the texture channel and repeats if the material looks unchanged.

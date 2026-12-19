@@ -1,6 +1,6 @@
 # <span class="rstool-command-icon rstool-command-icon--heading rstool-command-icon--missing" title="No icon in the current toolbar" aria-hidden="true"></span> rsMeshFacade · Edit a Parametric Mesh Facade
 
-> Module: Paneling & Facades
+> Run from the Rhino command line.
 
 [← Back to command index](/en/commands/)
 
@@ -14,11 +14,17 @@ Supports persistent editing of parametric objects in their Properties page. Use 
 
 > The current toolbar has no icon for this command. The dash is a placeholder, not a toolbar icon; run the command by name.
 
-**Function**: Edit distance-driven or vertex-color-driven mesh facades in Properties, including stored units and color-mesh updates.
+**Function**: Change units or orientation on an existing parametric mesh facade, or override individual panels.
 
 **Run**: Enter `rsMeshFacade` in the Rhino command line (opens object properties for editing).
 
-**Workflow**:
+## Panel guide
+
+Find the mesh facade page in Rhino Properties. The two examples use 24 units. The driver chosen at creation determines which controls appear.
+
+<ClientShot command file="rsMeshFacade-en.png" alt="rsMeshFacade · Edit a Parametric Mesh Facade" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Create a facade with rsTileMeshBlend or rsTileMeshBlendByColor and keep Create Editable rsMeshFacade enabled.
 2. Select the facade and run rsMeshFacade to open the Parametric Mesh Facade Properties page. There is no separate editor window.
@@ -26,7 +32,7 @@ Supports persistent editing of parametric objects in their Properties page. Use 
 4. Extract internal units for editing and use Pick and Update to write them back. For a color facade, Edit Color Mesh extracts the stored target for painting and updating.
 5. Use the same page for local replacement, geometry reading, and output. Bake retains parameters; Explode converts the result to ordinary units.
 
-**Parameters**:
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |

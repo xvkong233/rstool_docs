@@ -1,14 +1,14 @@
 # <span class="rstool-command-icon rstool-command-icon--heading rstool-command-icon--missing" title="No icon in the current toolbar" aria-hidden="true"></span> rsModelingCompanionSettings · Modeling companion settings
 
-> Module: Productivity / Productivity
+> Run from the Rhino command line.
 
 [← Back to command index](/en/commands/)
 
 > The current toolbar has no icon for this command. The dash is a placeholder, not a toolbar icon; run the command by name.
 
-Open the client settings for Modeling Companion from Rhino.
+Configure Modeling Companion in the desktop client.
 
-Open the tool from **Creative Tools** in the RSTool client. If your Rhino plug-in version includes the shortcut, you can also run `rsModelingCompanionSettings` in Rhino.
+Run `rsModelingCompanionSettings` in Rhino for companion settings. Use `rsModelingCompanion` to start a conversation. The image below shows the conversation workspace.
 
 <span id="what-is-it"></span>
 <span id="what-is-it-1"></span>
@@ -19,5 +19,7 @@ Open the tool from **Creative Tools** in the RSTool client. If your Rhino plug-i
 <span id="focus-function-focus"></span>
 <span id="context-and-enhancement"></span>
 <span id="image-and-personality"></span>
+
+<ClientShot file="modeling-companion-en.jpg" alt="Modeling Companion" caption="Select a number for details or click the image to enlarge it." />
 
 See [Modeling Companion](/en/client/modeling-companion) for the workflow and settings.

@@ -1,10 +1,26 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsVisibilityAnalysis：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/74061106-f292-5d86-b46c-fc3850605064.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/74061106-f292-5d86-b46c-fc3850605064.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsVisibilityAnalysis · 可见性分析
 
-> 模块：分析 / 建筑物理分析
+> [rsMenu](./rsMenu) → **分析** → 可见性分析
 
 [← 返回命令目录](/commands/)
 
-**功能**：可见性百分比顶点着色网格 + 图例
+**功能**：想找最容易看到地标的街段，选观察面模式。想知道地标的哪一面最显眼，改用被观察建筑模式。
+
+**调用**：在 Rhino 命令行输入 `rsVisibilityAnalysis`（打开设置窗口）
+
+## 界面怎么用
+
+这两种模式的着色对象不同，文末有一组结果图可以对照。
+
+<ClientShot command file="rsVisibilityAnalysis-zh.png" alt="rsVisibilityAnalysis · 可见性分析" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 在面板里分别选目标、观察面和可选遮挡物。
+2. 选择分析模式，限制距离或保留 0，核对两组法线筛选。
+3. 生成分析副本，按图例看可见比例。
+
+## 效果示例
 
 ![观察面模式下的可见度结果网格](../assets/rsVisibilityAnalysis/image1.jpg)
 *观察面模式：结果用颜色表示从观察面各点能够看到的目标面积比例。该图的图例上限为 50%。*
@@ -12,17 +28,7 @@
 ![目标建筑模式下的立面可见度结果](../assets/rsVisibilityAnalysis/image2.jpg)
 *被观察建筑模式：目标侧的着色显示哪些面更容易从观察面看到。该图的图例上限为 15.8%。*
 
-**调用**：在 Rhino 命令行输入 `rsVisibilityAnalysis`（打开设置窗口）
-
-**交互流程**：
-
-1. 弹出 Eto 对话框（VisibilityAnalysisSettingsDialog）
-2. 选择分析模式（观察面 / 被观察建筑）
-3. 根据模式分别拾取观察面网格与被观察目标网格
-4. 设置最大距离、平滑、配色与背向过滤选项
-5. 确认后计算可见性百分比并写入顶点色，附图例
-
-**参数**：
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
@@ -32,6 +38,8 @@
 | 结果色带 | ColorSchemeIndex | list | 5 | SunlightColorSchemes 方案列表 | 默认取索引 5 |
 | 忽略观察面背向点 | FilterObserverBackfaces | toggle | true |  | 观察面模式下是否跳过背向点 |
 | 只统计朝向观察面的目标点 | FilterTargetBackfaces | toggle | true |  | 被观察建筑模式下是否仅统计法线朝向观察者的点 |
+
+**输出**：可见性百分比顶点着色网格 + 图例
 
 **备注**：通过射线-网格遮挡判定可见性；最大距离 0 表示不限制。
 

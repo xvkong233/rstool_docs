@@ -1,14 +1,24 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsFlattenBlockElevation：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0e441c46-1bb1-53b6-887e-dc681ae594b5.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0e441c46-1bb1-53b6-887e-dc681ae594b5.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsFlattenBlockElevation · 图块统一标高
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsFlattenBlockElevation：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0e441c46-1bb1-53b6-887e-dc681ae594b5.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0e441c46-1bb1-53b6-887e-dc681ae594b5.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsFlattenBlockElevation · 统一标高
 
-> 模块：辅助工具 / 块操作
+> [rsMenu](./rsMenu) → **变动** → 统一标高
 
 [← 返回命令目录](/commands/)
 
-**功能**：将所选图块实例替换为独立的拍平副本；其中全部叶子物体位于指定的世界 Z 标高，未选实例和原块定义保持不变。
+**功能**：处理从 CAD 导入的二维图例，把块内散落在不同高度的线条一起压到指定标高。三维形体会失去高度。
 
 **调用**：在 Rhino 命令行输入 `rsFlattenBlockElevation`（命令行交互）
 
-**交互流程**：
+<script setup>
+import viewportImage from '../assets/rsFlattenBlockElevation/example.svg'
+</script>
+
+## 操作示意
+
+这适合整理平面图。只想把一个立体模型搬到地面，改用 [rsMoveProject](./rsMoveProject)。
+
+<ClientShot command :image-src="viewportImage" file="rsFlattenBlockElevation-zh.png" alt="rsFlattenBlockElevation · 统一标高" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 命令行输入 rsFlattenBlockElevation
 2. 选择一个或多个需要统一标高的图块实例；支持预选和组选择，不支持子对象选择
@@ -17,11 +27,13 @@
 5. 为每个所选实例创建独立的新块定义，并用新块替换原实例
 6. 处理完成后自动选中新块，命令行报告处理数量和目标标高
 
-**参数**：
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | 目标标高 | TargetElevation | double | 上次输入值（首次为 0） | 有效有限数值，单位随当前 Rhino 文档 | 所有图块内容的世界 Z 坐标都会统一为该值；世界 X、Y 坐标保持不变。 |
+
+**输出**：将所选图块实例替换为独立的拍平副本；其中全部叶子物体位于指定的世界 Z 标高，未选实例和原块定义保持不变。
 
 **备注**：
 

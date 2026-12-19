@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <path d="M65 55h260" stroke="#284565" stroke-width="2" />
+    <path d="M65 78h260" stroke="#284565" stroke-width="2" />
+    <path d="M65 101h260" stroke="#284565" stroke-width="2" />
+    <path d="M65 124h260" stroke="#284565" stroke-width="2" />
+    <path d="M65 147h260" stroke="#284565" stroke-width="2" />
+    <path d="M65 170h260" stroke="#284565" stroke-width="2" />
+    <path d="M65 193h260" stroke="#284565" stroke-width="2" />
+    <path d="M65 216h260" stroke="#284565" stroke-width="2" />
+    <path d="M65 239h260" stroke="#284565" stroke-width="2" />
+    <path d="M65 262h260" stroke="#284565" stroke-width="2" />
+    <text x="195" y="164" fill="#df5722" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">A – 03</text>
+    <path d="M475 55h260" stroke="#284565" stroke-width="2" />
+    <path d="M475 78h260" stroke="#284565" stroke-width="2" />
+    <path d="M475 101h260" stroke="#284565" stroke-width="2" />
+    <path d="M475 124h260" stroke="#284565" stroke-width="2" />
+    <path d="M475 147h260" stroke="#284565" stroke-width="2" />
+    <path d="M475 170h260" stroke="#284565" stroke-width="2" />
+    <path d="M475 193h260" stroke="#284565" stroke-width="2" />
+    <path d="M475 216h260" stroke="#284565" stroke-width="2" />
+    <path d="M475 239h260" stroke="#284565" stroke-width="2" />
+    <path d="M475 262h260" stroke="#284565" stroke-width="2" />
+    <path d="M516 111h178v88h-178Z" stroke="#008ac9" stroke-width="2" fill="#f8fafc" stroke-dasharray="7 5"/>
+    <text x="605" y="164" fill="#df5722" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">A – 03</text>
+  </g>
+</svg>

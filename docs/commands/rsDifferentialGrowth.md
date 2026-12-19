@@ -1,14 +1,20 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsDifferentialGrowth：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/29a3ea8d-bbb8-5b85-a4d4-762ed05b74e7.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/29a3ea8d-bbb8-5b85-a4d4-762ed05b74e7.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDifferentialGrowth · 差异生长线条
 
-> 模块：物理模拟 / 找形与松弛
+> [rsMenu](./rsMenu) → **物理模拟** → 差异生长线条
 
 [← 返回命令目录](/commands/)
 
-**功能**：在指定平面边界内模拟线条增长和自然回折，生成迷宫、褶皱式曲线图案；支持平滑曲线或模拟折线输出，结果写入当前图层并可一次撤销。
+**功能**：让一条曲线在限定区域里逐渐变长。周围空间越紧，线条越容易回折，可以用来做褶皱和迷宫纹样。
 
 **调用**：在 Rhino 命令行输入 `rsDifferentialGrowth`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
+
+图中使用圆形边界。先固定种子，比较不同间距下的折返密度。
+
+<ClientShot command file="rsDifferentialGrowth-zh.png" alt="rsDifferentialGrowth · 差异生长线条" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 输入 rsDifferentialGrowth，选择一条没有自交的平面闭合曲线作为生长边界，打开面板。边界可以位于任意平面。
 2. 选择图案预设。默认会在区域内建立自动初始线，也可以点击“选择初始曲线”，选择边界内的一条或多条共面曲线。
@@ -16,7 +22,12 @@
 4. 点击“暂停”检查当前形态；选择“平滑曲线”或“模拟折线”输出。可以继续开始，也可以重置后重新生长。
 5. 点击“生成曲线”，将当前结果写入文档的当前图层。面板保持打开，可继续模拟并生成不同阶段的结果；每次生成可一次撤销。
 
-**参数**：
+## 效果示例
+
+![求解示例。蓝色圆是边界，橙线从左侧的初始轮廓逐步长成右侧的回折图案。](../assets/rsDifferentialGrowth/result.png)
+*求解示例。蓝色圆是边界，橙线从左侧的初始轮廓逐步长成右侧的回折图案。*
+
+## 参数
 
 ### 图案预设与初始形态
 
@@ -46,6 +57,8 @@
 | --- | --- | --- | --- | --- | --- |
 | 计算速度 | SimulationSpeed | 选项 | 快速预览 | 逐步观察 / 快速预览 / 尽快生成 | 控制每次刷新预览前计算多少步。逐步观察适合看过程，尽快生成适合快速得到结果；不会改变每一步的生长规律。 |
 | 输出 | Output | 选项 | 平滑曲线 | 平滑曲线 / 模拟折线 | 运行中显示模拟折线；暂停或生成时检查平滑结果。若平滑后无法满足边界、间距或无交叉要求，会保留有效折线并提示。切换输出会暂停模拟。 |
+
+**输出**：在指定平面边界内模拟线条增长和自然回折，生成迷宫、褶皱式曲线图案；支持平滑曲线或模拟折线输出，结果写入当前图层并可一次撤销。
 
 **备注**：
 

@@ -1,14 +1,20 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsSectionPositionPanel：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/5cd74cf9-a004-5d7f-b0d8-367ef828ab7b.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/5cd74cf9-a004-5d7f-b0d8-367ef828ab7b.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsSectionPositionPanel · 建筑剖切面板
 
-> 模块：视图出图 / 标注出图
+> [rsMenu](./rsMenu) → **出图** → 建筑剖切面板
 
 [← 返回命令目录](/commands/)
 
-**功能**：打开建筑剖切管理面板，并在各 Rhino 视口中独立管理建筑折线剖切的激活状态。
+**功能**：把同一栋楼的几个剖面保存在列表里。双击编号切换剖切位置，每个视口可以看不同的剖面。
 
 **调用**：在 Rhino 命令行输入 `rsSectionPositionPanel`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
+
+示例列表里有三个剖面。切换到「新增剖切」看两种创建方式。
+
+<ClientShot command file="rsSectionPositionPanel-zh.png" alt="rsSectionPositionPanel · 建筑剖切面板" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 命令行输入 rsSectionPositionPanel，打开可停靠的“建筑剖切面板”
 2. 面板列出当前文档中的建筑剖切线；状态列显示“●”时，表示该剖切已在当前活动视口中启用
@@ -17,7 +23,7 @@
 5. 使用 Move、Rotate、Gumball 或控制点调整剖切位置和折点，面板会自动更新位置与观察方向
 6. 按需改编号、翻转观察方向、删除剖切，或关闭当前视口中的活动剖切
 
-**参数**：
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
@@ -31,6 +37,8 @@
 | 激活并选择 | ActivateAndSelect | button | — | 单选 | 在当前活动视口启用所选剖切，同时选中其曲线，便于继续移动、旋转或编辑控制点。 |
 | 翻转方向 | FlipDirection | button | — | 单选 | 反转所选剖切的观察侧，并立即更新剖切方向。 |
 | 关闭当前剖切 | DeactivateCurrentViewport | button | — | 当前活动视口 | 只关闭当前活动视口中的建筑剖切，不删除剖切线，也不影响其他视口。 |
+
+**输出**：打开建筑剖切管理面板，并在各 Rhino 视口中独立管理建筑折线剖切的激活状态。
 
 **备注**：
 

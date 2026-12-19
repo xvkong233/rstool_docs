@@ -1,6 +1,6 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsProfileDirector：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/c11eaa75-ee8e-57f9-bdf6-8f7b23a8074e.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/c11eaa75-ee8e-57f9-bdf6-8f7b23a8074e.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsProfileDirector · Profile Director
 
-> 模块：截面管理 / Profile Director
+> [rsMenu](./rsMenu) → **辅助** → Profile Director
 
 [← 返回命令目录](/commands/)
 
@@ -14,20 +14,28 @@
 
 素材下载和库管理见 [Profile Director 素材库](/client/profile-director)。
 
-**功能**：沿路径生成截面、组件与跨件；2.0 保留 Rhino 参数主面板，将样式库、组件库和截面库统一放入客户端。
-
-![Profile Director 主界面：左侧 Rhino 视图中沿路径阵列生成的栏杆预览，右侧截面/组件参数面板](../assets/rsProfileDirector/image1.png)
-*Profile Director 主界面（沿曲线路径阵列栏杆截面与竖向组件）*
+**功能**：沿一条路径做栏杆、围墙或线脚。要套用现成样式，先在 Rhino 运行 rsProfileDirector，再点面板上方的「打开样式库」。
 
 **调用**：在 Rhino 命令行输入 `rsProfileDirector`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
+
+上半部分选择路径和整套样式，下半部分切换截面、组件与跨件。图中还未选择素材，添加条目后才能编辑对应参数。
+
+<ClientShot command file="rsProfileDirector-zh.png" alt="rsProfileDirector · Profile Director" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 在目标 Rhino 文件中输入 rsProfileDirector，点击面板上方的“打开样式库”。
 2. 在客户端选中样式，点击“使用样式”。只换单个组件或截面时，先在 Rhino 面板选中对应条目，再打开相应的库。
 3. 回到 Rhino，点击“拾取路径曲线”选择已有曲线，或点击“绘制路径”画一条新路径。
 4. 先选中需要调整的条目，再按面板类型修改截面、组件、跨件、转角和分布等设置。
 5. 点击“预览”检查方向和间距，满意后点击“生成”写入模型。
+
+## 效果示例
+
+![Profile Director 主界面：左侧 Rhino 视图中沿路径阵列生成的栏杆预览，右侧截面/组件参数面板](../assets/rsProfileDirector/image1.png)
+*Profile Director 主界面（沿曲线路径阵列栏杆截面与竖向组件）*
 
 **输出**：沿路径阵列生成的截面扫掠体与组件/跨件实例（可烘焙为块或独立几何体）
 
@@ -50,7 +58,7 @@
 <iframe class="rstool-video" src="https://player.bilibili.com/player.html?isOutside=true&aid=116918556236559&bvid=BV1HWNt6FEH5&cid=39940849872&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy" title="RsTool · Profile Director 截面路径阵列操作演示（B 站）"></iframe>
 *RsTool · Profile Director 截面路径阵列操作演示（B 站）*
 
-**参数**：
+## 参数
 
 ### 主面板：路径、面板列表与预览
 

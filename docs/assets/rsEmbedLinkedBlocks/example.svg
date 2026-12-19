@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <text x="195" y="63" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">Linked</text>
+    <path d="M98 109h66v120h-66Z" stroke="#008ac9" stroke-width="3" fill="#008ac9" fill-opacity=".14"/>
+    <path d="M212 135a30 30 0 1 1 60 0a30 30 0 1 1 -60 0" stroke="#df5722" stroke-width="5" fill="#ffdec1"/>
+    <path d="M212 210a30 30 0 1 1 60 0a30 30 0 1 1 -60 0" stroke="#df5722" stroke-width="5" fill="#ffdec1"/>
+    <path d="M71.5 83h247v170h-247Z" stroke="#008577" stroke-width="3" fill="#008577" fill-opacity=".14"/>
+    <path d="M194 86h96v164h-96Z" stroke="#008577" stroke-width="3" fill="#008577" fill-opacity=".14"/>
+    <text x="195" y="290" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">↗ .3dm</text>
+    <text x="605" y="63" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">Embedded</text>
+    <path d="M508 109h66v120h-66Z" stroke="#008ac9" stroke-width="3" fill="#008ac9" fill-opacity=".14"/>
+    <path d="M622 135a30 30 0 1 1 60 0a30 30 0 1 1 -60 0" stroke="#df5722" stroke-width="5" fill="#ffdec1"/>
+    <path d="M622 210a30 30 0 1 1 60 0a30 30 0 1 1 -60 0" stroke="#df5722" stroke-width="5" fill="#ffdec1"/>
+    <path d="M481.5 83h247v170h-247Z" stroke="#008577" stroke-width="3" fill="#008577" fill-opacity=".14"/>
+    <path d="M604 86h96v164h-96Z" stroke="#008577" stroke-width="3" fill="#008577" fill-opacity=".14"/>
+  </g>
+</svg>

@@ -1,19 +1,28 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsPickMaterial: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/eb4114bd-e408-5843-a06f-8e9f8fd1212b.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/eb4114bd-e408-5843-a06f-8e9f8fd1212b.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsPickMaterial · Pick Material
 
-> Module: Organization & Selection / Material Tools
+> [rsMenu](./rsMenu) → **Material** → Pick Material
 
 [← Back to command index](/en/commands/)
 
-**Function**: Pick up the real material at the clicked location (including inside the block) and open/select it in the material panel
+**Function**: Click a wood panel in the viewport to find its render material without searching through similar finishes.
 
 **Run**: Enter `rsPickMaterial` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsPickMaterial/example.svg'
+</script>
 
-1. Command line input rsPickMaterial
-2. Use the left mouse button to directly click on the model (automatically penetrate the block) to absorb the material
-3. The program opens the material panel and locates the material
+## Worked example
 
-**Notes**: Prompt to use left click instead of box selection; if using default material or no material, prompt will be given
+The orange pick point identifies the Oak finish shown on the right. Continue editing in the material panel.
 
-Picking clears temporary selections while preserving the previous selection.
+<ClientShot command :image-src="viewportImage" file="rsPickMaterial-en.png" alt="rsPickMaterial · Pick Material" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Click the surface directly. Zoom in to pick the right member of a block with multiple materials.
+2. Check the name on the command line. When available, the render material opens in the editor.
+
+**Output**: Locates the material under the cursor and keeps the prior selection.
+
+**Notes**: Default or legacy materials without a render counterpart may not open. Use [rsPaintBucket](./rsPaintBucket) to apply a sample elsewhere.

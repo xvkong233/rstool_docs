@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <path d="M92 55h80v54h-80Z" stroke="#284565" stroke-width="3" fill="#bee6de"/>
+    <path d="M218 55h80v54h-80Z" stroke="#284565" stroke-width="3" fill="#bee6de"/>
+    <path d="M132 109v18h126v-18m-63 18v38" stroke="#008577" stroke-width="4" />
+    <path d="M141 166h108v54h-108Z" stroke="#284565" stroke-width="3" fill="#bee6de"/>
+    <text x="195" y="201" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">A</text>
+    <path d="M141 236h108v54h-108Z" stroke="#df5722" stroke-width="2" stroke-dasharray="6 6"/>
+    <text x="195" y="273" fill="#df5722" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">B</text>
+    <path d="M502 55h80v54h-80Z" stroke="#284565" stroke-width="3" fill="#bee6de"/>
+    <path d="M628 55h80v54h-80Z" stroke="#284565" stroke-width="3" fill="#bee6de"/>
+    <path d="M542 109v18h126v-18m-63 18v38" stroke="#008577" stroke-width="4" />
+    <path d="M551 166h108v54h-108Z" stroke="#284565" stroke-width="3" fill="#bee6de"/>
+    <text x="605" y="201" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">A</text>
+  </g>
+</svg>

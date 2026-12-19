@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <image x="150" y="56" width="90" height="90" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAD1klEQVR42u2dPUwTYRjH/8dVg1IVEyhdSEA+miDBdsFASEgc+UgZXYgwaUxIRAc7qCHqwCQsfgwmQHBwtHwYN0JirtGFw6BI5TMsgCEBLEKA+joAEeEKpe1de/T/G1uuXJ/f+z7v3cPxPgAhhBBCCCGEEEORojm4sLzWDQhnkodQ9Su9XsMEXKl0p69tBdsg0MDx+18kO89Y5ObhQe+SbgIc5bUNAn/aACmdEddCLElIaR5TejvDPUI+XvBFByClMtAhx3MqgLqMbMfM4qxfjdkM+Bd8Ei4WyK5vilc9+ufCyfmbW22hXNltmcjPy0X+pdykCvD45BTGJ6Ywt/BT8/0tEewA4IpawNpmsF0r51vTzuLpIw+cJcVJPdLVLyN48LgVgdXf+3OLs6CsuuWHr78lqhRUWF4jtEb96+fPYLWmMdcACARWcb3h5kEJEEt+pf/iYcemHBr8ipo6rdc995oY/L3ZwJoGz90mrfGd7qh050QsQAQP3mTZbZlJn3a0qCi/CrstUyOGQWdUa8B+8vPiv9iurG3g5YAK79AEAMDtysP9qtK4n5c9y3ZgUd4ZxO8imgGaAhLgaufFgIpu3yhW1jewsr6Bbt8oWt9/jvt5RZIZUsw43Xt2Rv5Rr5kBUwpYWd8I6zUKIBRAAYQCKIBQAAUQCkBC/uHGoJqNETdKxQ+7YvZZ51NPG1Jjsuhds3njG4VZ77a7faMQADw6SkgxumaDE1B3Mo0As9ZnjPwOXIR5FcSrIMMZeXJDl6sdvT6XM4ApiFAABRAKoABCARRAKIACCAVQAKEACiAUQAGEAiiAUAAFEAoAn4pAPJ8+iMdTDZwBTEEkYQWcSz1l+gDp/R10FeB25ZteQH1ZkXkX4d3n6r1D4/i1vmm6kV9fVoTb15zmvgryVJXG/B8c9Ho2lIswF2FCARRAKIACCAVQAKGAY9RnzFp3MqUArRqT3jUbJEopYnxyKu4nvbfGtBt8vWs2CHMjbwMETCfEyNGjxhQtWlvZS7KkRpyCtA6em1+IyPRJ56PyCXPzCxoxlNWYb19vtabhbccr7qCOPdvXN95CILC6/61lv9KXHu0i3BXqF3ImbI/8EMGHEKId0faQ2W5hEpwGcAEhdgy3Z9ngLLmM5Oqc8RVz8wuaaWeHYb/S52QTnwRv4hNWG6vFWb+ake2YAVDH0CKM1lRS43el50NMb8TGlN5OC2QXgGGGOCTDFsiu4zRyi6iXZEFZdYskSXdCrQtJyLIQov2ojkkxb+bpqHTniGDQqdVrJilSjSypkiyrY4PeaY5BQgghhBBCCDEJfwE5Wke7k39RHAAAAABJRU5ErkJggg=="/>
+    <path d="M160 219a35 35 0 0 1 70 0v18a35 35 0 0 1 -70 0Z" stroke="#284565" stroke-width="4" />
+    <path d="M195 184v35h-34" stroke="#284565" stroke-width="3" />
+    <circle cx="180" cy="205" r="11" stroke="white" stroke-width="2" fill="#df5722"/>
+    <path d="M492.5 96h225v72h-225Z" stroke="#008577" stroke-width="3" fill="#008577" fill-opacity=".14"/>
+    <text x="605" y="139" fill="#008577" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">rsToolCN</text>
+    <text x="605" y="218" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">中文</text>
+  </g>
+</svg>

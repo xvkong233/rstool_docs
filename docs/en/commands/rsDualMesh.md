@@ -1,21 +1,33 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsDualMesh: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/ff71dd5b-d76d-54e3-aa06-173201f13f54.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/ff71dd5b-d76d-54e3-aa06-173201f13f54.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDualMesh · Dual Mesh
 
-> Module: Geometry / Meshes
+> [rsMenu](./rsMenu) → **Mesh** → Dual Mesh
 
 [← Back to command index](/en/commands/)
 
-**Function**: Convert each face of the mesh into a dual mesh of one vertex
+**Function**: Rebuild panels around the original vertices. Each junction becomes a new cell, useful for polygonal skins.
 
 > Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
 
 **Run**: Enter `rsDualMesh` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsDualMesh/result.png'
+</script>
 
-1. Select mesh
-2. Generate dual mesh (face center → vertex)
+## Before and after
 
-**Notes**: No tunable parameters
+Pick a vertex on the left and follow the surrounding face centers on the right.
+
+<ClientShot command :image-src="viewportImage" file="rsDualMesh-en.png" alt="rsDualMesh · Dual Mesh" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Select one mesh with mesh wires visible.
+2. Confirm and inspect crowded junctions and the new faces along open boundaries.
+
+**Output**: Creates a dual mesh and hides the input.
+
+**Notes**: For diagonal cells try [rsDiamondMesh](./rsDiamondMesh) on the same input.
 
 **Tutorial videos**:
 

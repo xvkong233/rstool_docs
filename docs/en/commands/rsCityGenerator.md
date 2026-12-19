@@ -1,24 +1,27 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsCityGenerator: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/750e3462-87f4-51ab-9981-638787f65c11.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/750e3462-87f4-51ab-9981-638787f65c11.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsCityGenerator · City Generator
 
-> Module: Architecture / Building Elements
+> [rsMenu](./rsMenu) → **Site & Terrain** → City Generator
 
 [← Back to command index](/en/commands/)
 
-**Function**: Preview a procedural city and bake it to independent scheme layers. Buildings, roads, and ground are primarily meshes; repeated scenery can be mesh block instances. Supports updating existing schemes, project and asset-library storage, variant statistics, and layout-check reports.
+**Function**: Turn a site outline into a neighbourhood study. Check the street blocks first, then try different building heights, densities and parks before adding a scheme to Rhino.
 
 **Run**: Enter `rsCityGenerator` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
 
-1. Run rsCityGenerator to open City Generator · Mesh City. Choose a preset on Site, then select a closed boundary. For a first trial, explicitly use the 600×450 m example site.
-2. Add exclusions, water, terrain, and zones as needed. Choose a road pattern and adjust block spacing and widths, or import / select your own road centrelines.
-3. Set parcel area, setbacks, floors, and detail on Buildings, then choose facades, roofs, or modules on Appearance. Start with massing for a large site.
-4. Click Preview at the bottom to inspect roads and buildings. New seed explores alternatives. Preview does not bake the city into document objects; cancellation or failure retains the last valid preview.
-5. Use Editing or Quick editing to lock good parcels and refine roads or buildings. For overall alternatives, generate a batch of massing variants and apply the selected result.
-6. Review statistics and diagnostics on Output and add trees, vehicles, or site facilities as needed. Bake new (refresh if needed) at the bottom creates a new independent scheme. Use Select update target and Update selected scheme to replace an existing scheme.
-7. Save a .rstcity project and, if needed, a separate .rstcityassets library. Save the Rhino 3dm after baking. Later, open the project or recover parameters from generated objects.
+Start with Site and Roads. Compare alternatives under Schemes, then use Output to add a new scheme or update an existing one. The four views below show the Chinese interface with English annotations.
 
-**Parameters**:
+<ClientShot command file="rsCityGenerator-en.png" alt="rsCityGenerator · City Generator" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Choose a city preset such as curved blocks. In Site, pick a closed boundary or load the 600 × 450 m sample site.
+2. Adjust block sizes in Roads. Set the building detail to massing and generate a preview. Check for disconnected streets and very small blocks.
+3. Lock the parts you want to keep and change the seed. Under Schemes, set the candidate count and seed increment, review the alternatives and apply your choice.
+4. To keep both versions, write a new scheme. To revise an existing one, pick the update target and check the selection before updating it.
+
+## Parameters
 
 ### Site: establish the extent and choose a preset
 
@@ -120,6 +123,8 @@ Check high-rise clusters and abrupt height changes, locate affected areas, and e
 ### Quick editing: edit roads, water, and buildings in the viewport
 
 Select roads, water, buildings, parcels, or zones by click, box, or region. Edit control curves and review local impacts. Apply or cancel curve drafts before switching objects. Confirm the linked target and synchronisation setting before updating a baked model. Panel Undo/Redo tracks successfully generated parameter states within the session, separately from Rhino document Undo.
+
+**Output**: A preview appears in the viewport only. After writing the scheme, save the Rhino .3dm file and keep a separate .rstcity file to edit the generation settings later.
 
 **Notes**:
 

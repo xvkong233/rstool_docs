@@ -1,17 +1,20 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsWindAnalysis：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/48103e7c-9edd-5319-a4fc-80cf6b0eae3e.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/48103e7c-9edd-5319-a4fc-80cf6b0eae3e.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsWindAnalysis · 风环境分析
 
-> 模块：分析 / 建筑物理分析
+> [rsMenu](./rsMenu) → **分析** → 风环境分析
 
 [← 返回命令目录](/commands/)
 
-**功能**：通过非模态面板计算二维概念或三维风场，临时预览风速色彩图、图例和动态流线，支持点选读数；确认后 Bake 彩色网格、图例及静态风向线到 Rhino 文档。
-
-![风环境分析早期界面与建筑群水平速度切片](../assets/rsWindAnalysis/wind-analysis-panel-20260920.png)
-*早期界面示例。色带突出了低风速区域，白色流线表示流向。本次预览达到 1200 步上限，尚未收敛。*
+**功能**：比较两栋楼之间的风道，先在同一高度用 Concept2D 试几种间距。要看体量高度和三维绕流，再切换到 EngineeringCFD。
 
 **调用**：在 Rhino 命令行输入 `rsWindAnalysis`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
+
+切换下方两张图，比较同一个单风向问题在两种模式里要设置什么。
+
+<ClientShot command file="rsWindAnalysis-zh.png" alt="rsWindAnalysis · 风环境分析" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 运行 rsWindAnalysis 打开非模态面板；默认简易版、Concept2D 和快速出图，可切换专家版查看全部参数。
 2. 点击「选择 / 更新建筑」选择 Mesh、Brep、Extrusion、SubD 或块；不要选分析边框或旧结果平面。建筑按快照读取，修改模型后需重新选择。
@@ -21,7 +24,12 @@
 6. 检查风速色彩图、图例和底部状态，使用「点选查询风速」读取最近采样点；按需开启动态流线、显示平滑或网格诊断。
 7. 确认结果后点击「Bake / 写入文档」，写入彩色网格、图例和静态风向线，可 Undo；诊断图不能 Bake，同一结果不能重复写入。
 
-**参数**：
+## 效果示例
+
+![风环境分析早期界面与建筑群水平速度切片](../assets/rsWindAnalysis/wind-analysis-panel-20260920.png)
+*早期界面示例。色带突出了低风速区域，白色流线表示流向。本次预览达到 1200 步上限，尚未收敛。*
+
+## 参数
 
 ### 通用设置
 
@@ -85,7 +93,9 @@ EngineeringCFD 构建包含建筑高度和地面的三维体素风洞。内部�
 | 空风场 / 空风洞检查 | emptyTunnel | toggle | 关 | 开 / 关 | 从计算中移除建筑；三维保留地面与计算域，不删除 Rhino 对象。 |
 | 预览分析网格 | showGrid | toggle | 开 | 开 / 关 | 临时网格线；二维为计算网格，三维为输出网格，过密时抽稀显示。 |
 
-**备注**：面板会根据当前计算模式切换参数区。截图显示的是 Concept2D 简易界面中的一部分；48.90°、3 m 分析高度和 800 条流线均为示例设置，不是默认值。
+**输出**：通过非模态面板计算二维概念或三维风场，临时预览风速色彩图、图例和动态流线，支持点选读数；确认后 Bake 彩色网格、图例及静态风向线到 Rhino 文档。
+
+**备注**：文末的早期效果图用于说明色带与流线。具体设置请看上方两种计算模式。
 
 ## 界面布局
 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <path d="M60 218h270" stroke="#284565" stroke-width="3" />
+    <path d="M79 80h52" stroke="#008ac9" stroke-width="8" />
+    <path d="M139 111h52" stroke="#008ac9" stroke-width="8" />
+    <path d="M199 142h52" stroke="#008ac9" stroke-width="8" />
+    <path d="M259 173h52" stroke="#008ac9" stroke-width="8" />
+    <text x="263" y="254" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">Z = 0</text>
+    <path d="M470 218h270" stroke="#284565" stroke-width="3" />
+    <path d="M489 218h52" stroke="#df5722" stroke-width="8" />
+    <path d="M549 218h52" stroke="#df5722" stroke-width="8" />
+    <path d="M609 218h52" stroke="#df5722" stroke-width="8" />
+    <path d="M669 218h52" stroke="#df5722" stroke-width="8" />
+    <text x="673" y="254" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">Z = 0</text>
+  </g>
+</svg>

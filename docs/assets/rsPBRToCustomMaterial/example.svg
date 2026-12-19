@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <text x="195" y="72" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">PBR</text>
+    <path d="M115 103h160v116h-160Z" stroke="#284565" stroke-width="3" fill="#d7a671"/>
+    <path d="M116 126.2q64 -10 158 0" stroke="#9e623a" stroke-width="1.5" />
+    <path d="M116 149.4q64 -10 158 0" stroke="#9e623a" stroke-width="1.5" />
+    <path d="M116 172.6q64 -10 158 0" stroke="#9e623a" stroke-width="1.5" />
+    <path d="M116 195.8q64 -10 158 0" stroke="#9e623a" stroke-width="1.5" />
+    <text x="195" y="258" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">Base color + PBR</text>
+    <text x="605" y="72" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">Custom</text>
+    <path d="M525 103h160v116h-160Z" stroke="#284565" stroke-width="3" fill="#d7a671"/>
+    <path d="M526 126.2q64 -10 158 0" stroke="#9e623a" stroke-width="1.5" />
+    <path d="M526 149.4q64 -10 158 0" stroke="#9e623a" stroke-width="1.5" />
+    <path d="M526 172.6q64 -10 158 0" stroke="#9e623a" stroke-width="1.5" />
+    <path d="M526 195.8q64 -10 158 0" stroke="#9e623a" stroke-width="1.5" />
+    <text x="605" y="258" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">Reflection = 0</text>
+  </g>
+</svg>

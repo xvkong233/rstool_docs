@@ -1,22 +1,31 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsDiagramArrowEdit：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/7fd110c3-9ad9-585c-8b92-b1a38e812f01.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/7fd110c3-9ad9-585c-8b92-b1a38e812f01.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDiagramArrowEdit · 编辑示意箭头
 
-> 模块：视图出图 / 标注出图
+> [rsMenu](./rsMenu) → **出图** → 编辑示意箭头
 
 [← 返回命令目录](/commands/)
 
-**功能**：更新后的箭头几何 (重新生成 Brep)，成组
+**功能**：门厅位置变了，可以把原箭头的转折点挪到新入口，再调整线型、粗细和箭头方向。
 
-**调用**：在 Rhino 命令行输入 `rsDiagramArrowEdit`（命令行交互）
+**调用**：在 Rhino 命令行输入 `rsDiagramArrowEdit`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
 
-1. 命令行运行 rsDiagramArrowEdit
-2. 选择要编辑的箭头对象 (整组)
-3. 弹出编辑窗口 (Eto Dialog)
-4. 调整参数并点击应用
-5. 删除旧对象并按新参数生成箭头
+先选由 rsDiagramArrow 创建的箭头。面板会带入原来的设置，视口里的橙线是可编辑的路径。
 
-**参数**：
+<ClientShot command file="rsDiagramArrowEdit-zh.png" alt="rsDiagramArrowEdit · 编辑示意箭头" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 选一支示意箭头，调整样式。
+2. 要改路线，先点橙色路径上的控制点，再点它的新位置。
+3. 确认或回车替换旧箭头。按 Esc 或取消放弃本轮修改。
+
+## 效果示例
+
+![图示为一条折线路径与沿它生成的终点箭头。](../assets/rsDiagramArrowEdit/../rsDiagramArrow/example.svg)
+*图示为一条折线路径与沿它生成的终点箭头。*
+
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
@@ -29,4 +38,6 @@
 | 线型 | LineStyle | list | 取自所选对象 UserString (默认 Continue) | Continue/Dash/DashDot/Center (实线/虚线/点划线/中心线) |  |
 | 锥状化 | Taper | toggle | 取自所选对象 UserString (默认 false) |  | 仅对平滑路径 (Smooth) 生效 |
 
-**备注**：从所选对象 UserString 读取参数；自动同步移动/缩放变换；应用后替换原对象并保留图层/颜色
+**输出**：沿修改后的路径重建箭头。
+
+**备注**：保留原箭头的图层和颜色。

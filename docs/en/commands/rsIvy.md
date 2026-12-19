@@ -1,19 +1,20 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsIvy: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/d9f762a6-226a-5961-a78b-59795a6f6a1f.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/d9f762a6-226a-5961-a78b-59795a6f6a1f.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsIvy · Ivy Growth
 
-> Module: Fun / Plant Generation
+> [rsMenu](./rsMenu) → **Fun** → Ivy Growth
 
 [← Back to command index](/en/commands/)
 
-**Function**: Generate naturally climbing, branching ivy along selected objects as centerlines, SubD, or mesh stems, with optional separate leaf meshes. Results are grouped on the current layer.
-
-![rsIvy Growth tab and preview of leafy ivy climbing a cylindrical surface](../../assets/rsIvy/image1.png)
-*Natural Climber example: ivy grows upward from the base of a cylinder, branching along its surface with green leaves along the stems. The status area reports branches, nodes, stopping reasons, and leaf count.*
-
-> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+**Function**: Pick a wall or several surfaces and a starting point. Grow the paths first, then set stem thickness and leaf spacing.
 
 **Run**: Enter `rsIvy` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
+
+Explore the three tabs below. Choose centerlines under Stems to inspect the paths first.
+
+<ClientShot command file="rsIvy-en.png" alt="rsIvy · Ivy Growth" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Enter rsIvy, select one or more climbing targets, and press Enter. Surfaces, polysurfaces, meshes, SubD, and extrusions are supported.
 2. Pick a start point on or near a target, within the search distance and outside any closed target.
@@ -21,7 +22,17 @@
 4. Set leaf generation, size, and spacing on Leaves. Inspect the live preview, or click New seed for another variation.
 5. Once the preview is ready, click Create. Stems, leaves, and optional centerlines are grouped on the current layer; climbing targets remain.
 
-**Parameters**:
+## Example output
+
+![Growth on a vertical mesh wall. The right view shows the branching paths without leaves.](../../assets/rsIvy/result.png)
+*Growth on a vertical mesh wall. The right view shows the branching paths without leaves.*
+
+![rsIvy Growth tab and preview of leafy ivy climbing a cylindrical surface](../../assets/rsIvy/image1.png)
+*Natural Climber example: ivy grows upward from the base of a cylinder, branching along its surface with green leaves along the stems. The status area reports branches, nodes, stopping reasons, and leaf count.*
+
+> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+
+## Parameters
 
 ### Growth tab: direction and density
 
@@ -63,6 +74,8 @@ Enable leaves for a complete plant, or turn them off for stems only. Leaves and 
 | Generate leaves | Leaves | toggle | On | On / Off | Adds leaves along the stems. Leaves are separate meshes even when stems use SubD output. |
 | Leaf length | LeafLength | number | 0.08 m | 0.001–2 m; above the minimum size allowed by tolerance | Base leaf size, with slight random variation in individual leaves. |
 | Leaf spacing | LeafSpacing | number | 0.12 m | 0.001–10 m; above the minimum size allowed by tolerance | Spacing along the stems. Smaller values give denser foliage; larger values make it sparser. |
+
+**Output**: Generate naturally climbing, branching ivy along selected objects as centerlines, SubD, or mesh stems, with optional separate leaf meshes. Results are grouped on the current layer.
 
 **Notes**: New seed changes the random seed; Reset restores the initial Natural Climber settings. Default dimensions are converted to document units. For small models or coarse document tolerance, increase step length, stem diameter, and leaf dimensions as needed.
 

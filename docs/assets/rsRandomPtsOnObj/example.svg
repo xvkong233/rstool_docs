@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <path d="M68 59h254v200h-254Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <circle cx="95" cy="84" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="166" cy="115" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="161" cy="146" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="298" cy="177" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="141" cy="208" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="126" cy="84" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="253" cy="115" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="304" cy="146" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="279" cy="177" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="178" cy="208" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="219" cy="84" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="184" cy="115" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="291" cy="146" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="104" cy="177" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="277" cy="208" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="156" cy="84" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="177" cy="115" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="122" cy="146" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="209" cy="177" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="220" cy="208" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="155" cy="84" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="232" cy="115" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="233" cy="146" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="158" cy="177" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="225" cy="208" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="216" cy="84" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <path d="M478 59h254v200h-254Z" stroke="#284565" stroke-width="3" fill="#284565" fill-opacity=".14"/>
+    <circle cx="497" cy="86" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="541.8339494443162" cy="74.42449465395471" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="586.1826312296671" cy="77.9814997633397" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="629.6438718755353" cy="84.90697771112744" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="671.9674577343809" cy="72.29638363773631" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="713.0979800011842" cy="81.85657443269375" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="501.18432256833677" cy="118.96925305135898" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="540.5541680853515" cy="109.26175893580503" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="579.6578876452045" cy="121.83956352354556" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="618.9914220741215" cy="115.10425417260817" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="659.0113601471728" cy="111.33143356843416" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="700.0567552013272" cy="122.99890316053384" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="490.2910677768693" cy="148.51898962371558" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="533.6741756637056" cy="151.85906453443005" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="577.9692441759923" cy="158.9725407540581" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="622.7832802325171" cy="146.3331091370939" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="667.634426017456" cy="155.74300061300687" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="712.0344692787519" cy="156.0810011574723" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="503.5724417201422" cy="183.2292458820828" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="545.9849906245616" cy="195.77031931775292" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="587.2014737152197" cy="189.22728929312666" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="627.3560554942804" cy="185.23983553088863" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="666.7647337582764" cy="196.99561298586588" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="705.8712301250993" cy="185.61488886462763" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="493.1710099380337" cy="225.73698685496242" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="533.1264419000559" cy="233.03623210601378" r="6" stroke="white" stroke-width="2" fill="#008577"/>
+  </g>
+</svg>

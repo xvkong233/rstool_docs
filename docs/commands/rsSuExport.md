@@ -1,25 +1,37 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsSuExport：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/ee7c7846-2b92-5c26-a6a5-73e21d446008.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/ee7c7846-2b92-5c26-a6a5-73e21d446008.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsSuExport · 导出SketchUp
 
-> 模块：辅助工具 / 导入导出
+> [rsMenu](./rsMenu) → **辅助** → 导出SketchUp
 
 [← 返回命令目录](/commands/)
 
-**功能**：生成按 Rhino 图层组织为顶层组件的 SKP 文件；普通物体有独立组件，已有块尽量保留实例关系，曲面几何使用渲染网格导出。
+**功能**：导出 SKP 时把物体分别成块，再按图层归到外层组件里。曲面会提取渲染网格，导出前请先在 Rhino 检查弧边是否够圆、网格是否过密。
 
 **调用**：在 Rhino 命令行输入 `rsSuExport`（命令行交互）
 
-**交互流程**：
+<script setup>
+import viewportImage from '../assets/rsSuExport/example.svg'
+</script>
+
+## 操作示意
+
+虚线表示外层组件。每个图层内的对象仍可单独处理。
+
+<ClientShot command :image-src="viewportImage" file="rsSuExport-zh.png" alt="rsSuExport · 导出SketchUp" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 运行 rsSuExport，指定要导出的模型和 .skp 保存位置
 2. 命令把普通物体分别整理成 Block；已有 Rhino Block 则保留实例和嵌套关系
 3. 再按照 Rhino 图层，把同层物体打包成外层 Block，方便在 SketchUp 中按图层成组选中和管理
 4. 导出时优先提取 Rhino 的渲染网格；完成后生成 SKP 文件并报告处理数量
 
-**参数**：
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | 输出路径 | OutputPath | file | 用户选择 | *.skp | 通过保存对话框指定；目标格式固定为 SketchUp 2016，命令不提供其他导出选项。 |
+
+**输出**：生成按 Rhino 图层组织为顶层组件的 SKP 文件；普通物体有独立组件，已有块尽量保留实例关系，曲面几何使用渲染网格导出。
 
 **备注**：
 

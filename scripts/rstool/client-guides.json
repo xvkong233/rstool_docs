@@ -35,6 +35,7 @@
     "slug": "terrain-download",
     "title": { "zh": "地形下载", "en": "Terrain Download" },
     "commands": ["rsEarth"],
+    "rhinoGuide": true,
     "legacyAnchors": {
       "zh": ["地图与范围", "质量与项目基准", "token、建筑与日志"],
       "en": [

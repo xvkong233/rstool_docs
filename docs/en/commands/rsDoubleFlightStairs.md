@@ -1,6 +1,6 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsDoubleFlightStairs: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/63bb5137-e912-541e-a874-2ad435f4f59b.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/63bb5137-e912-541e-a874-2ad435f4f59b.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDoubleFlightStairs · Double-Flight Stairs (2D / 3D)
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsDoubleFlightStairs: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/63bb5137-e912-541e-a874-2ad435f4f59b.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/63bb5137-e912-541e-a874-2ad435f4f59b.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDoubleFlightStairs · Double-Flight Stair (2D / 3D)
 
-> Module: Architecture / Stairs & Ramps
+> [rsMenu](./rsMenu) → **Architecture** → Double-Flight Stair (2D / 3D)
 
 [← Back to command index](/en/commands/)
 
@@ -15,20 +15,26 @@ Now includes the former rsStair2D workflow. Create 2D or 3D double-flight stairs
 **Function**: Create 2D or 3D double-flight stairs from one panel. Set floor height, target rise, tread depth, flight width, and landing; preview shows actual steps and rise.
 
 ![A double-flight 3D stair with a landing and handrails](../../assets/rsDoubleFlightStairs/image1.png)
-*A double-flight stair in 3D. In 2.0, preview the stair and create either a 2D or 3D result from the same window.*
+*A double-flight stair in 3D. In 2.0, preview the stair and create either a 2D or 3D result from the same window. This older example shows the result. See the current panel below.*
 
 > Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
 
 **Run**: Enter `rsDoubleFlightStairs` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
+
+For a return stair with a landing, compare two flight widths plus the clear well with the available space. Then check landing depth.
+
+<ClientShot command file="rsDoubleFlightStairs-en.png" alt="rsDoubleFlightStairs · Double-Flight Stair (2D / 3D)" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Run rsDoubleFlightStairs and choose 2D drawing or 3D modeling.
 2. Pick a base and direction; this placement is retained when switching modes.
 3. Set floor height, treads, and landing, check actual steps and rise, and set slab and rail sizes in 3D.
 4. Check the preview and click Generate. Edit parametric results further in Properties.
 
-**Parameters**:
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -50,8 +56,6 @@ Use `rsStairMake2D` for linework and `rsStairDupEdge` for edges. Use `rsStairToG
 `rsStair2D` is merged into this entry. It starts in 2D and remembers the successful mode. 2D uses a dedicated plan builder.
 
 3D parametric double-flight stairs support `PointsOn`: two baseline grips control position and direction; dimensions still determine stair length.
-
-Images or videos may show the old interface. For 2.0, follow the entries, modes, and parameter descriptions on this page.
 
 To switch an existing stair between 2D and 3D, choose the target representation in Stair Parameters and click the corresponding conversion button. Apply or cancel pending dimension edits first. Use [rsStairRailing](/en/commands/rsStairRailing) when a parametric 3D stair needs separate railings that follow its shape.
 

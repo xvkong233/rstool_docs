@@ -1,22 +1,31 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsBoids：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0ba85604-d89c-5a66-94f5-1f3fba3c3de2.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0ba85604-d89c-5a66-94f5-1f3fba3c3de2.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsBoids · 类群体运动分析
 
-> 模块：物理模拟 / 动力学
+> [rsMenu](./rsMenu) → **物理模拟** → 类群体运动分析
 
 [← 返回命令目录](/commands/)
 
-**功能**：群体运动粒子（轨迹曲线，可 Bake 为 NURBS 曲线；或按位置批量放置实例对象）
+**功能**：让一群粒子结伴移动，用轨迹研究成群转弯的形态，或把选好的模型沿群体位置摆开。
 
 **调用**：在 Rhino 命令行输入 `rsBoids`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
 
-1. 弹出群体运动模拟窗体（Eto Forms）
-2. 绘制模拟边界 Box
-3. （可选）从面/网格发射粒子、拾取避障物体、吸引源与实例对象
-4. 设置分离/对齐/聚集等群体参数与预设
-5. 启动模拟实时预览，可 Bake 轨迹曲线或按粒子位置批量放置实例
+边界盒是必填项。只想试轨迹时，画好范围就可以从随机分布开始。
 
-**参数**：
+<ClientShot command file="rsBoids-zh.png" alt="rsBoids · 类群体运动分析" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 画边界盒，可在盒内选择发射面或网格。
+2. 设置分离、对齐和聚集，勾选记录轨迹后启动。
+3. 生成轨迹曲线，或选择实例对象后生成实例。
+
+## 效果示例
+
+![18 个个体从同一组初始位置出发，左侧是短轨迹，右侧可看到后续转向。](../assets/rsBoids/result.png)
+*18 个个体从同一组初始位置出发，左侧是短轨迹，右侧可看到后续转向。*
+
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
@@ -32,6 +41,8 @@
 | 每帧步数 | stepsPerFrame | integer | 1 | 1 – 10 | 每次界面刷新推进的模拟步数 |
 | 轨迹长度 | trailLength | integer | 500 | 2 – 5000 | 每个粒子保留的轨迹点数量 |
 | 参数预设 | preset | list | Balanced | Balanced / TightFlock / LooseWander / FastSchool | 一键套用一组群体运动参数 |
+
+**输出**：群体运动粒子（轨迹曲线，可 Bake 为 NURBS 曲线；或按位置批量放置实例对象）
 
 **备注**：边界 Box 为必选项；支持从曲面发射、避障、吸引源与图块/SubD 实例。
 

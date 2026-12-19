@@ -1,14 +1,20 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsExportLayoutToDwg: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/838eee3e-bbd4-5b4e-b244-85792de76f93.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/838eee3e-bbd4-5b4e-b244-85792de76f93.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsExportLayoutToDwg · Export Layouts to DWG
 
-> Module: Views & Documentation / Annotation & Documentation
+> [rsMenu](./rsMenu) → **Drafting** → Export Layouts to DWG
 
 [← Back to command index](/en/commands/)
 
-**Function**: Create one AutoCAD 2018 DWG per selected layout, named after the page. The complete sheet is flattened into DWG model space at Z=0 in paper millimetres, rather than exporting the original 3D model or retaining CAD layout viewports.
+**Function**: Flatten the title block, annotations and detail views of each layout into one DWG per sheet. Distances are in paper millimetres.
 
 **Run**: Enter `rsExportLayoutToDwg` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
+
+Only A-01 is checked in the example. Measure its sheet border in the exported DWG before processing a full set.
+
+<ClientShot command file="rsExportLayoutToDwg-en.png" alt="rsExportLayoutToDwg · Export Layouts to DWG" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Prepare the Rhino layouts: paper sizes, Detail projections and scales, layer visibility, and paper-space text, dimensions, and borders. The command reports and exits if no layout pages exist.
 2. Run rsExportLayoutToDwg to open Export Layouts to DWG. Alternatively, use RSTool → Views & Documentation → Annotation & Documentation → Export Layouts to DWG, or rsMenu → Drafting → Export Layouts to DWG.
@@ -16,7 +22,7 @@
 4. Browse for an output folder or enter a full absolute path. Vector resolution defaults to 1200 DPI; start with the default. Enable Overwrite existing DWGs only when replacement of existing drawings is intended.
 5. Click Export DWG. Pages are processed individually. The Rhino command line reports output paths, errors, and a summary. A page failure does not stop later pages. Esc stops after the current processing step and keeps completed DWGs.
 
-**Parameters**:
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -24,6 +30,8 @@
 | Output folder | OutputDirectory | folder path | Last valid folder used in this session, otherwise the model folder | Valid absolute folder path | All selected DWGs are written here. Specify a folder if the model is unsaved and no previous valid folder exists. Missing folders are created if possible; write permission is still required. |
 | Vector resolution (DPI) | Dpi | integer | 1200 | 300–9600; increment 300 | Controls coordinate precision in vector printing, not screenshot resolution. Output remains 2D CAD geometry. Increasing it does not convert raster or rendered views into linework. |
 | Overwrite existing DWGs | Overwrite | toggle | Off | On / Off | Off preserves existing files and adds suffixes such as (2) and (3). On permits replacement. Different pages within the same batch still receive separate names. |
+
+**Output**: Create one AutoCAD 2018 DWG per selected layout, named after the page. The complete sheet is flattened into DWG model space at Z=0 in paper millimetres, rather than exporting the original 3D model or retaining CAD layout viewports.
 
 **Notes**:
 

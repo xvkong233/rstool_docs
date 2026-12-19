@@ -160,6 +160,7 @@ function renderCommand(item, detail, locale) {
   const legacy = isLegacyCommand(name)
   const en = locale === 'en'
   const gh = detail.style === 'gh'
+  const outsideMenu = item.cat === (en ? 'Outside rsMenu' : '菜单外命令')
   const guide = clientGuides.find(({ commands }) => commands.includes(name))
   const guideLink = guide
     ? `[${guide.title[locale]}](${en ? '/en' : ''}/client/${guide.slug})`
@@ -169,7 +170,13 @@ function renderCommand(item, detail, locale) {
   )
   lines.push('')
   lines.push(
-    `> ${text.module}${text.separator}${category}${subcategory ? ` / ${subcategory}` : ''}`
+    gh || legacy
+      ? `> ${text.module}${text.separator}${category}${subcategory ? ` / ${subcategory}` : ''}`
+      : outsideMenu
+        ? en
+          ? '> Run from the Rhino command line.'
+          : '> 可直接在 Rhino 命令行输入。'
+        : `> [rsMenu](./rsMenu) → **${category}** → ${displayName}`
   )
   lines.push('')
   lines.push(
@@ -185,13 +192,17 @@ function renderCommand(item, detail, locale) {
     lines.push(
       item.desc,
       '',
-      guide.versionDependent
+      name === 'rsModelingCompanionSettings'
         ? en
-          ? `Open the tool from **Creative Tools** in the RSTool client. If your Rhino plug-in version includes the shortcut, you can also run \`${name}\` in Rhino.`
-          : `从 RSTool 客户端的 **创作工具** 打开。若所装 Rhino 插件版本包含这个快捷入口，也可以在 Rhino 输入 \`${name}\`。`
-        : en
-          ? `Run \`${name}\` in Rhino to open the same tool available under **Creative Tools** in the RSTool client.`
-          : `在 Rhino 命令行输入 \`${name}\` 即可打开工具，也可以从 RSTool 客户端的 **创作工具** 进入。`,
+          ? 'Run `rsModelingCompanionSettings` in Rhino for companion settings. Use `rsModelingCompanion` to start a conversation. The image below shows the conversation workspace.'
+          : '在 Rhino 输入 `rsModelingCompanionSettings` 进入陪伴设置。要发起对话，请用 `rsModelingCompanion`。下图展示的是对话工作区。'
+        : guide.versionDependent
+          ? en
+            ? `Open the tool from **Creative Tools** in the RSTool client. If your Rhino plug-in version includes the shortcut, you can also run \`${name}\` in Rhino.`
+            : `从 RSTool 客户端的 **创作工具** 打开。若所装 Rhino 插件版本包含这个快捷入口，也可以在 Rhino 输入 \`${name}\`。`
+          : en
+            ? `Run \`${name}\` in Rhino to open the same tool available under **Creative Tools** in the RSTool client.`
+            : `在 Rhino 命令行输入 \`${name}\` 即可打开工具，也可以从 RSTool 客户端的 **创作工具** 进入。`,
       ''
     )
     const heading = guide.legacyHeading?.[locale]
@@ -200,7 +211,13 @@ function renderCommand(item, detail, locale) {
       lines.push(`<span id="${escAttr(anchor)}"></span>`)
     }
     if (guide.legacyAnchors?.[locale]?.length) lines.push('')
+    const file =
+      guide.slug === 'model-library'
+        ? 'model-library.png'
+        : `${guide.slug}-${locale}.jpg`
     lines.push(
+      `<ClientShot file="${file}" alt="${escAttr(guide.title[locale])}" caption="${en ? 'Select a number for details or click the image to enlarge it.' : '点数字查看对应区域的用法，点图片空白处放大。'}" />`,
+      '',
       en
         ? `See ${guideLink} for the workflow and settings.`
         : `操作步骤和设置详见 ${guideLink}。`,
@@ -213,11 +230,18 @@ function renderCommand(item, detail, locale) {
   if (notice) lines.push(notice)
   if (guideLink) {
     lines.push(
-      en
-        ? `For asset downloads and library management, see ${guideLink}.`
-        : `素材下载和库管理见 ${guideLink}。`,
+      detail.clientShot
+        ? en
+          ? `For project coordinates and additional data layers, see ${guideLink}.`
+          : `项目基准和补下载图层的用法见${guideLink}。`
+        : en
+          ? `For asset downloads and library management, see ${guideLink}.`
+          : `素材下载和库管理见 ${guideLink}。`,
       ''
     )
+    for (const anchor of guide.legacyAnchors?.[locale] || []) {
+      lines.push(`<span id="${escAttr(anchor)}"></span>`, '')
+    }
   }
   if (legacy) {
     lines.push(
@@ -253,6 +277,7 @@ function renderCommand(item, detail, locale) {
     : detail.illustration?.src
       ? [detail.illustration]
       : []
+  const illustrationStart = lines.length
   for (const illustration of illustrations) {
     if (!illustration?.src) continue
     const alt = esc(illustration.alt || displayName || name)
@@ -266,13 +291,18 @@ function renderCommand(item, detail, locale) {
     lines.push('')
   }
 
+  const examples = detail.examplesLast ? lines.splice(illustrationStart) : []
   if (detail.style !== 'gh' && !legacy) {
     const callType =
-      detail.style === 'form'
-        ? text.formCall
-        : detail.style === 'properties'
-          ? text.propertiesCall
-          : text.cliCall
+      name === 'rsMenu'
+        ? en
+          ? 'open the quick menu'
+          : '打开快捷菜单'
+        : detail.style === 'form'
+          ? text.formCall
+          : detail.style === 'properties'
+            ? text.propertiesCall
+            : text.cliCall
     lines.push(
       `**${text.call}**${text.separator}${text.callText(name, callType)}`
     )
@@ -280,8 +310,50 @@ function renderCommand(item, detail, locale) {
   }
 
   const flowLabel = detail.style === 'gh' ? text.ghFlow : text.cliFlow
+  if (detail.panel) {
+    const viewport = detail.viewportShot
+    const file = detail.clientShot || `${name}-${locale}.png`
+    if (viewport) {
+      lines.push(
+        '<script setup>',
+        `import viewportImage from '${fixAsset(viewport, locale)}'`,
+        '</script>',
+        ''
+      )
+    }
+    const attrs = detail.clientShot ? '' : 'command '
+    const image = viewport ? ':image-src="viewportImage" ' : ''
+    lines.push(
+      viewport?.endsWith('.svg')
+        ? en
+          ? '## Worked example'
+          : '## 操作示意'
+        : viewport?.endsWith('/result.png')
+          ? en
+            ? '## Before and after'
+            : '## 效果对比'
+          : viewport
+            ? en
+              ? '## Viewport example'
+              : '## 视口示例'
+            : en
+              ? '## Panel guide'
+              : '## 界面怎么用',
+      '',
+      detail.panel,
+      '',
+      `<ClientShot ${attrs}${image}file="${escAttr(file)}" alt="${escAttr(name + ' · ' + displayName)}" caption="${en ? 'Select a number for details or click the image to enlarge it.' : '点数字查看对应区域的用法，点图片空白处放大。'}" />`,
+      ''
+    )
+  }
   if (Array.isArray(detail.flow) && detail.flow.length) {
-    lines.push(`**${flowLabel}**${text.separator.trimEnd()}`)
+    lines.push(
+      detail.panel
+        ? en
+          ? '## Step by step'
+          : '## 操作步骤'
+        : `**${flowLabel}**${text.separator.trimEnd()}`
+    )
     lines.push('')
     detail.flow.forEach((step, index) =>
       lines.push(`${index + 1}. ${esc(step)}`)
@@ -289,6 +361,9 @@ function renderCommand(item, detail, locale) {
     lines.push('')
   }
 
+  if (examples.length) {
+    lines.push(en ? '## Example output' : '## 效果示例', '', ...examples)
+  }
   const parametersStart = lines.length
   const params = Array.isArray(detail.params) ? detail.params : []
   if (gh || params.length) {
@@ -297,7 +372,9 @@ function renderCommand(item, detail, locale) {
         ? en
           ? '## Input ports'
           : '## 输入端口'
-        : `**${text.parameters}**${text.separator.trimEnd()}`
+        : detail.panel
+          ? `## ${text.parameters}`
+          : `**${text.parameters}**${text.separator.trimEnd()}`
     )
     lines.push('')
   }
@@ -328,6 +405,13 @@ function renderCommand(item, detail, locale) {
         if (!entries.length && !section.intro) continue
         lines.push(`### ${esc(section.title)}`)
         lines.push('')
+        if (section.image) {
+          const url = fixAsset(section.image, locale)
+          lines.push(
+            `<img src="${escAttr(url)}" alt="${escAttr(section.title)}" width="300" loading="lazy" />`,
+            ''
+          )
+        }
         if (section.intro) {
           lines.push(esc(section.intro))
           lines.push('')
@@ -472,6 +556,10 @@ function renderIndex(data, locale, gh = false) {
         '',
         `> ${text.indexIntro(data.length, duplicateNote)}`,
         '',
+        en
+          ? 'Run [rsMenu](./rsMenu) in Rhino to browse the categories below in the same order. Commands absent from the menu are listed under **Outside rsMenu** at the end.'
+          : '在 Rhino 里输入 [rsMenu](./rsMenu)，就能按下面的分类和顺序找命令。菜单里没有单独列出的入口，收在最后的 **菜单外命令** 中。',
+        '',
         text.iconGuide,
         '',
         '<span id="grasshopper"></span>',
@@ -512,8 +600,7 @@ function renderIndex(data, locale, gh = false) {
       writeItems(group.bySub[subcategory])
     }
     if (group.noSub.length) {
-      lines.push(`### ${text.common}`)
-      lines.push('')
+      if (group.subOrder.length) lines.push(`### ${text.common}`, '')
       writeItems(group.noSub)
     }
   }
@@ -623,6 +710,12 @@ function renderVersionGuide(data, locale) {
   return lines.join('\n')
 }
 
+// Avoid invalidating every page in the dev server's search index on a small edit.
+function writeChanged(file, content) {
+  if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === content) return
+  fs.writeFileSync(file, content, 'utf8')
+}
+
 function generate(locale) {
   const outputDir = locale === 'en' ? EN_OUT_DIR : ZH_OUT_DIR
   fs.mkdirSync(outputDir, { recursive: true })
@@ -634,36 +727,32 @@ function generate(locale) {
   })
 
   for (const { item, detail } of localized) {
-    fs.writeFileSync(
+    writeChanged(
       path.join(outputDir, `${slug(item.name)}.md`),
-      renderCommand(item, detail, locale),
-      'utf8'
+      renderCommand(item, detail, locale)
     )
   }
-  fs.writeFileSync(
+  writeChanged(
     path.join(outputDir, 'index.md'),
     renderIndex(
       localized.map(({ item }) => item),
       locale
-    ),
-    'utf8'
+    )
   )
-  fs.writeFileSync(
+  writeChanged(
     path.join(outputDir, 'grasshopper.md'),
     renderIndex(
       localized.map(({ item }) => item),
       locale,
       true
-    ),
-    'utf8'
+    )
   )
-  fs.writeFileSync(
+  writeChanged(
     path.join(outputDir, 'v2.md'),
     renderVersionGuide(
       localized.map(({ item }) => item),
       locale
-    ),
-    'utf8'
+    )
   )
   console.log(
     `Generated ${localized.length} ${locale} command pages -> ${outputDir}`

@@ -1,22 +1,33 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsDiagramArrowEdit: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/7fd110c3-9ad9-585c-8b92-b1a38e812f01.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/7fd110c3-9ad9-585c-8b92-b1a38e812f01.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDiagramArrowEdit · Edit Diagram Arrow
 
-> Module: Views & Documentation / Annotation & Documentation
+> [rsMenu](./rsMenu) → **Drafting** → Edit Diagram Arrow
 
 [← Back to command index](/en/commands/)
 
-**Function**: Updated arrow geometry (Brep regenerated), grouped
+**Function**: When an entrance moves, shift the existing route’s corner and adjust its weight, linetype and head position.
 
-**Run**: Enter `rsDiagramArrowEdit` in the Rhino command line (command-line interaction).
+**Run**: Enter `rsDiagramArrowEdit` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
 
-1. Run rsDiagramArrowEdit from the command line
-2. Select arrow objects (whole group) to edit
-3. Pop-up editing window (Eto Dialog)
-4. Adjust parameters and click Apply
-5. Delete old objects and generate arrows by new parameters
+Pick an arrow created with rsDiagramArrow. The controls load its settings and the orange curve is its editable route.
 
-**Parameters**:
+<ClientShot command file="rsDiagramArrowEdit-en.png" alt="rsDiagramArrowEdit · Edit Diagram Arrow" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Pick a diagram arrow and adjust its style.
+2. Pick a control point on the orange path, then its new location.
+3. Confirm or press Enter to replace the arrow. Esc or Cancel discards the changes.
+
+## Example output
+
+![Example of a polyline and its resulting end arrow.](../../assets/rsDiagramArrowEdit/../rsDiagramArrow/example.svg)
+*Example of a polyline and its resulting end arrow.*
+
+> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -29,4 +40,6 @@
 | linear | LineStyle | list | Taken from the selected object UserString (default Continue) | Continue/Dash/DashDot/Center (solid line/dashed line/dash line/center line) |  |
 | Tapering | Taper | toggle | Taken from the selected object UserString (default false) |  | Only takes effect on smooth paths (Smooth) |
 
-**Notes**: Read parameters from the selected object UserString; automatically synchronize move/scale transformations; replace the original object after application and preserve the layer/color
+**Output**: Rebuilds the arrow along the edited path.
+
+**Notes**: The arrow retains its layer and colour.

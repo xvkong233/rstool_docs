@@ -1,22 +1,28 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsSmartPipe：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/c4e5d093-724b-5963-be79-6c2c83ba6cf0.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/c4e5d093-724b-5963-be79-6c2c83ba6cf0.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsSmartPipe · 智能管道与管综
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsSmartPipe：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/c4e5d093-724b-5963-be79-6c2c83ba6cf0.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/c4e5d093-724b-5963-be79-6c2c83ba6cf0.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsSmartPipe · 智能管道
 
-> 模块：建筑 / 建筑构件
+> [rsMenu](./rsMenu) → **建筑** → 智能管道
 
 [← 返回命令目录](/commands/)
 
-**功能**：按不同规格的中心线生成空心管段与连接管件，先看预览，再统一写入模型。
+**功能**：从中心线生成圆管或矩形风管。一套管网可按规格分组，预览弯头、异径和分支，再把结果写入 Rhino。
 
 **调用**：在 Rhino 命令行输入 `rsSmartPipe`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
 
-1. 运行命令，在「智能管道 · 管综」窗口设置一组外径和壁厚，点击「按此规格拾取线」。
-2. 需要其他管径时修改规格，再拾取另一批中心线；修改已有组后要点「应用到选中组」。
-3. 设置弯曲半径比例，更新预览，检查连接、转角及各段尺寸是否合理。
-4. 预览阶段可转动视图，Enter 返回参数，Esc 取消；修改参数后重新更新预览。
-5. 确认后生成，管段和管件以 Brep 写入当前图层并成组；原中心线保留。
+这张图展示圆管建模页的下半部分。向上滚动可以设置规格。新版还可选 **矩形风管**，切换截面后会出现对应的宽高设置。
 
-**参数**：
+<ClientShot command file="rsSmartPipe-zh.png" alt="rsSmartPipe · 智能管道" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 在管网建模页选圆管或矩形风管。圆管设外径和壁厚，矩形风管设宽、高和壁厚。
+2. 按此规格拾取已有中心线，也可以绘制中心线。不同规格分组添加。改已有组时先选中它，再点应用到选中组。
+3. 要绕开障碍物时，先到统计出图页设置碰撞净距，再回建模页自动避障布线。
+4. 检查预览，尤其是转角和支路。已有管网是否一起更新，取决于载入的管网和自动接入范围。
+5. 点生成／更新管网。要核对用量，选中管段和管件运行 rsPipeSchedule。
+
+## 参数
 
 ### 分规格选线
 
@@ -35,8 +41,20 @@
 | --- | --- | --- | --- | --- | --- |
 | 弯曲半径 / 最大外径 | bendRadiusRatio | double | 1.5 | 1–20 | 比例越大，转弯越缓，也需要更长的中心线容纳管件。 |
 
+| 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| 截面形式 | Section | 设置 | 圆管 | 圆管 / 矩形风管 | 切换后将新截面应用到目标规格组。 |
+| 矩形宽高 | Duct width and height | 设置 | 按当前规格 | 正值 | 矩形风管可生成弯头、异径、三通和四通。 |
+| 碰撞净距 | Clash clearance | 设置 | 按统计页设置 | 模型单位 | 自动避障会读取这里的间距。 |
+
+**输出**：圆管或矩形风管及连接管件。
+
 **备注**：中心线太短、夹角太小或规格接近模型公差时，先调整中心线或减小管径/弯曲半径，再重做预览。生成对象带有 RSTool.Pipe 数据，可用 [rsPipeSchedule](./rsPipeSchedule) 导出清单；之后直接缩放或改形，不会自动更新这些记录值。
 
 ## 新建或接入已有管网
 
 底栏会区分主动载入的管网、自己拾取的中心线，以及自动识别准备接入的旧组。关闭自动接入后，自动加入的旧组会从本次范围移除。主动载入的对象和自己选的线会保留。生成前如果识别到新的接入范围，先检查更新后的预览，再确认写入。
+
+## 修改已有管网
+
+在 **管网编辑** 里载入要改的管网。只改某一组的尺寸，先找到对应规格组再应用。要给矩形风管加风阀、保温，打开 **管件附件**。完成后回到视口，检查分支处有没有遗漏。

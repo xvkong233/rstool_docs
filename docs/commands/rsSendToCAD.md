@@ -1,18 +1,30 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsSendToCAD：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/634c5ade-9652-5c0d-8177-25afa3877d87.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/634c5ade-9652-5c0d-8177-25afa3877d87.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsSendToCAD · 发送到 CAD
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsSendToCAD：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/634c5ade-9652-5c0d-8177-25afa3877d87.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/634c5ade-9652-5c0d-8177-25afa3877d87.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsSendToCAD · 发送模型到CAD
 
-> 模块：辅助工具 / 导入导出
+> [rsMenu](./rsMenu) → **辅助** → 发送模型到CAD
 
 [← 返回命令目录](/commands/)
 
-**功能**：将所选对象按真实单位发送到 AutoCAD 或中望 CAD 2026，可在多个窗口中指定接收实例。
+**功能**：把 Rhino 选中的对象按实际单位传到指定 CAD 图纸。多开窗口时，先确认图纸名和接收窗口。
 
 **调用**：在 Rhino 命令行输入 `rsSendToCAD`（命令行交互）
 
-**交互流程**：
+<script setup>
+import viewportImage from '../assets/rsSendToCAD/example.svg'
+</script>
+
+## 操作示意
+
+建议先传一条已知长度的线。在 CAD 里量一遍，确认单位后再传整张图。
+
+<ClientShot command :image-src="viewportImage" file="rsSendToCAD-zh.png" alt="rsSendToCAD · 发送模型到CAD" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 先在 CAD 中激活要收图的图纸。核对 Rhino 模型单位和 CAD 图纸的 INSUNITS，再运行命令。
 2. 多开 CAD 时按窗口标题、进程号选序号，按 Esc 可取消。若提示配套更新后尚未发送，保存并按提示重开 CAD，再次运行。
 3. 使用预选对象或按提示选择。发送后在 Rhino 核对批次号和实际目标图纸名，等待接收期间保持该图纸活动。
+
+**输出**：将所选对象按真实单位发送到 AutoCAD 或中望 CAD 2026，可在多个窗口中指定接收实例。
 
 **备注**：
 

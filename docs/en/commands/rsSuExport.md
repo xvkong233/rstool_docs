@@ -1,25 +1,37 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsSuExport: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/ee7c7846-2b92-5c26-a6a5-73e21d446008.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/ee7c7846-2b92-5c26-a6a5-73e21d446008.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsSuExport · Export to SketchUp
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsSuExport: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/ee7c7846-2b92-5c26-a6a5-73e21d446008.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/ee7c7846-2b92-5c26-a6a5-73e21d446008.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsSuExport · Export SketchUp
 
-> Module: Utilities / Import & Export
+> [rsMenu](./rsMenu) → **Assist** → Export SketchUp
 
 [← Back to command index](/en/commands/)
 
-**Function**: Creates an SKP file with top-level components organized by Rhino layer, separate components for ordinary objects, preserved block instances where possible, and render meshes for surface geometry.
+**Function**: Export an SKP with individual objects inside layer components. Surfaces use render meshes, so check curved edges and mesh density in Rhino first.
 
 **Run**: Enter `rsSuExport` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsSuExport/example.svg'
+</script>
+
+## Worked example
+
+Dashes show outer components. Objects within each layer remain individually accessible.
+
+<ClientShot command :image-src="viewportImage" file="rsSuExport-en.png" alt="rsSuExport · Export SketchUp" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Run rsSuExport and choose the model and .skp destination
 2. The command wraps ordinary objects in separate blocks; existing Rhino blocks keep their instance and nested relationships where possible
 3. It then wraps objects from each Rhino layer in an outer block, making layer-based selection and organization easier in SketchUp
 4. For export, it prefers Rhino render meshes, then creates the SKP file and reports what it processed
 
-**Parameters**:
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
 | Output Path | OutputPath | file | Selected by the user | *.skp | Chosen in the save dialog. The target format is fixed to SketchUp 2016, and the command exposes no other export options. |
+
+**Output**: Creates an SKP file with top-level components organized by Rhino layer, separate components for ordinary objects, preserved block instances where possible, and render meshes for surface geometry.
 
 **Notes**:
 

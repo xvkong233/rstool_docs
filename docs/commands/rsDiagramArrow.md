@@ -1,25 +1,31 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsDiagramArrow：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/3407a98e-495b-5060-bc88-2d02ebc3020c.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/3407a98e-495b-5060-bc88-2d02ebc3020c.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDiagramArrow · 示意箭头
 
-> 模块：视图出图 / 标注出图
+> [rsMenu](./rsMenu) → **出图** → 示意箭头
 
 [← 返回命令目录](/commands/)
 
-**功能**：箭头实体几何 (杆体扫掠 + 箭头头部 Brep)，成组
+**功能**：给流线图画带宽度的箭头。可以沿已有路线生成，也可以边点边画，把主入口、次入口和步行方向分开表达。
+
+**调用**：在 Rhino 命令行输入 `rsDiagramArrow`（打开设置窗口）
+
+## 界面怎么用
+
+图中的终点三角箭头适合标单向路线。遇到双向通道，把位置改成两端。
+
+<ClientShot command file="rsDiagramArrow-zh.png" alt="rsDiagramArrow · 示意箭头" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 设好路径类型、箭头位置和杆宽。
+2. 在视口依次拾点，或点「拾取现有曲线」选择一条开放路径。
+3. 预览后回车或点「确认」。之后可用 [rsDiagramArrowEdit](./rsDiagramArrowEdit) 改路径。
+
+## 效果示例
 
 ![rsDiagramArrow 绘制窗口与 Rhino 视图实时预览](../assets/rsDiagramArrow/image1.png)
 *绘制窗口（Eto 非模态 Form）参数面板 + Rhino 视图中实时预览的开放 V 型平滑路径箭头（终点位置 / 宽度 1.000 / 箭头大小 3.00 / 锥状化 ✓）*
 
-**调用**：在 Rhino 命令行输入 `rsDiagramArrow`（命令行交互）
-
-**交互流程**：
-
-1. 命令行运行 rsDiagramArrow
-2. 弹出箭头设置窗口 (Eto 非模态 Form)
-3. 在视图中拾取路径起点
-4. 继续拾取后续点 (回车/右键结束，或在窗口点确认)
-5. 实时预览并生成箭头几何
-
-**参数**：
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
@@ -32,4 +38,6 @@
 | 线型 | LineStyle | list | Continue (实线) | Continue/Dash/DashDot/Center (实线/虚线/点划线/中心线) |  |
 | 锥状化 | Taper | toggle | false |  | 仅对平滑路径 (Smooth) 生效 |
 
-**备注**：参数通过 UserString 写入对象，可被 rsDiagramArrowEdit 读取编辑；单位随文档单位自适应
+**输出**：生成成组的箭杆和箭头。
+
+**备注**：要把同一套样式用到其他箭头上，请用 [rsDiagramArrowMatch](./rsDiagramArrowMatch)。

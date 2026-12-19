@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <path d="M60 53h270v186h-270Z" stroke="#284565" stroke-width="3" fill="#9ab6cc"/>
+    <path d="M141 80h108v159h-108Z" stroke="#284565" stroke-width="3" fill="#d7a671"/>
+    <path d="M142 111.8q43.2 -10 106 0" stroke="#9e623a" stroke-width="1.5" />
+    <path d="M142 143.6q43.2 -10 106 0" stroke="#9e623a" stroke-width="1.5" />
+    <path d="M142 175.4q43.2 -10 106 0" stroke="#9e623a" stroke-width="1.5" />
+    <path d="M142 207.2q43.2 -10 106 0" stroke="#9e623a" stroke-width="1.5" />
+    <circle cx="220" cy="165" r="11" stroke="white" stroke-width="2" fill="#df5722"/>
+    <path d="M529 53h152v152h-152Z" stroke="#284565" stroke-width="3" fill="#d7a671"/>
+    <path d="M530 83.4q60.800000000000004 -10 150 0" stroke="#9e623a" stroke-width="1.5" />
+    <path d="M530 113.8q60.800000000000004 -10 150 0" stroke="#9e623a" stroke-width="1.5" />
+    <path d="M530 144.2q60.800000000000004 -10 150 0" stroke="#9e623a" stroke-width="1.5" />
+    <path d="M530 174.6q60.800000000000004 -10 150 0" stroke="#9e623a" stroke-width="1.5" />
+    <text x="605" y="255" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">Oak</text>
+  </g>
+</svg>

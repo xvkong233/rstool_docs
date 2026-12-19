@@ -2,16 +2,27 @@
 import { computed, ref, watch } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { clientRegions } from './clientRegions'
+import { commandRegions, commandTabs } from './commandRegions'
 
 const props = defineProps<{
   file: string
   alt: string
   caption: string
+  command?: boolean
+  imageSrc?: string
 }>()
 const { localeIndex } = useData()
 const en = computed(() => localeIndex.value === 'en')
+const base = computed(() => props.file.replace(/(?:-(?:zh|en))?\.[^.]+$/, ''))
+const tabs = computed(() => props.command ? commandTabs[base.value] : undefined)
+const tab = ref(0)
+const current = computed(() => tabs.value?.[tab.value])
+const key = computed(() => current.value?.key ?? base.value)
+const alt = computed(() => current.value
+  ? props.alt + ' · ' + (en.value ? current.value.en : current.value.zh)
+  : props.alt)
 const regions = computed(() =>
-  clientRegions[props.file.replace(/(?:-(?:zh|en))?\.[^.]+$/, '')]?.map(
+  (props.command ? commandRegions : clientRegions)[key.value]?.map(
     (area) => {
       const [title, text] = en.value ? area.en : area.zh
       const box = en.value && area.enBox ? area.enBox : area.box
@@ -32,21 +43,30 @@ const regions = computed(() =>
   )
 )
 const active = ref(0)
-watch(
-  () => props.file,
-  () => {
-    active.value = 0
-  }
-)
+watch(() => props.file, () => { tab.value = 0 })
+watch(key, () => { active.value = 0 })
 const selected = computed(() => regions.value?.[active.value])
-const src = computed(() => withBase('/client-shots/' + props.file))
+const src = computed(() => {
+  if (props.imageSrc) return props.imageSrc
+  const file = current.value ? props.file.replace(base.value, key.value) : props.file
+  return withBase((props.command ? '/command-shots/' : '/client-shots/') + file)
+})
 const dialog = ref<HTMLDialogElement>()
 const actualSize = ref(false)
 const enlarge = computed(() => (en.value ? 'Enlarge image' : '点击放大'))
 </script>
 
 <template>
-  <figure class="client-shot">
+  <figure class="client-shot" :class="{ 'command-shot': command }">
+    <div v-if="tabs" class="area-list panel-tabs" role="group" :aria-label="en ? 'Panel views' : '切换面板截图'">
+      <button
+        v-for="(view, i) in tabs"
+        :key="view.key"
+        type="button"
+        :aria-pressed="tab === i"
+        @click="tab = i"
+      >{{ en ? view.en : view.zh }}</button>
+    </div>
     <div class="shot-frame">
       <button
         type="button"
@@ -55,7 +75,7 @@ const enlarge = computed(() => (en.value ? 'Enlarge image' : '点击放大'))
         :aria-label="enlarge + ' · ' + alt"
         @click="dialog?.showModal()"
       >
-        <img :src="src" :alt="alt" loading="lazy" decoding="async" />
+        <img :key="src" :src="src" :alt="alt" loading="lazy" decoding="async" />
       </button>
       <template v-if="selected">
         <span class="highlight" :style="selected.highlight" />
@@ -171,6 +191,10 @@ const enlarge = computed(() => (en.value ? 'Enlarge image' : '点击放大'))
   max-width: 100%;
   height: auto;
 }
+.command-shot .preview img {
+  width: auto;
+  max-height: 680px;
+}
 .highlight {
   position: absolute;
   pointer-events: none;
@@ -206,6 +230,11 @@ const enlarge = computed(() => (en.value ? 'Enlarge image' : '点击放大'))
   gap: 3px;
   padding: 6px;
   background: var(--vp-c-bg-soft);
+}
+.panel-tabs {
+  margin-bottom: 12px;
+  border-radius: 9px;
+  justify-content: center;
 }
 .area-list button {
   padding: 4px 9px;

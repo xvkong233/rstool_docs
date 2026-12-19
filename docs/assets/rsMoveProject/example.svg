@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <path d="M65 230l260 -65" stroke="#284565" stroke-width="4" />
+    <g transform="translate(105 136) scale(1)"><path d="M0 0v-33" stroke="#284565" stroke-width="4" /><path d="M0 -84l-23 53h46Z" stroke="#008577" stroke-width="3" fill="#008577" fill-opacity=".24"/></g>
+    <g transform="translate(165 136) scale(1)"><path d="M0 0v-33" stroke="#284565" stroke-width="4" /><path d="M0 -84l-23 53h46Z" stroke="#008577" stroke-width="3" fill="#008577" fill-opacity=".24"/></g>
+    <g transform="translate(225 136) scale(1)"><path d="M0 0v-33" stroke="#284565" stroke-width="4" /><path d="M0 -84l-23 53h46Z" stroke="#008577" stroke-width="3" fill="#008577" fill-opacity=".24"/></g>
+    <g transform="translate(285 136) scale(1)"><path d="M0 0v-33" stroke="#284565" stroke-width="4" /><path d="M0 -84l-23 53h46Z" stroke="#008577" stroke-width="3" fill="#008577" fill-opacity=".24"/></g>
+    <path d="M105 136v84" stroke="#284565" stroke-width="2" stroke-dasharray="7 6"/>
+    <path d="M165 136v69" stroke="#284565" stroke-width="2" stroke-dasharray="7 6"/>
+    <path d="M225 136v54" stroke="#284565" stroke-width="2" stroke-dasharray="7 6"/>
+    <path d="M285 136v39" stroke="#284565" stroke-width="2" stroke-dasharray="7 6"/>
+    <path d="M475 230l260 -65" stroke="#284565" stroke-width="4" />
+    <g transform="translate(515 220) scale(1)"><path d="M0 0v-33" stroke="#284565" stroke-width="4" /><path d="M0 -84l-23 53h46Z" stroke="#008577" stroke-width="3" fill="#008577" fill-opacity=".24"/></g>
+    <g transform="translate(575 205) scale(1)"><path d="M0 0v-33" stroke="#284565" stroke-width="4" /><path d="M0 -84l-23 53h46Z" stroke="#008577" stroke-width="3" fill="#008577" fill-opacity=".24"/></g>
+    <g transform="translate(635 190) scale(1)"><path d="M0 0v-33" stroke="#284565" stroke-width="4" /><path d="M0 -84l-23 53h46Z" stroke="#008577" stroke-width="3" fill="#008577" fill-opacity=".24"/></g>
+    <g transform="translate(695 175) scale(1)"><path d="M0 0v-33" stroke="#284565" stroke-width="4" /><path d="M0 -84l-23 53h46Z" stroke="#008577" stroke-width="3" fill="#008577" fill-opacity=".24"/></g>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsWall：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/5bdc5dd8-c655-5558-81ce-4212e1c6f673.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/5bdc5dd8-c655-5558-81ce-4212e1c6f673.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsWall · 墙体（二维／三维）
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsWall：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/5bdc5dd8-c655-5558-81ce-4212e1c6f673.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/5bdc5dd8-c655-5558-81ce-4212e1c6f673.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsWall · 墙（二维／三维）
 
-> 模块：建筑 / 墙体与编辑
+> [rsMenu](./rsMenu) → **建筑** → 墙（二维／三维）
 
 [← 返回命令目录](/commands/)
 
@@ -12,39 +12,43 @@
 
 :::
 
-**功能**：在一个常驻窗口里画二维墙或三维墙，可设置厚度、基线、填充、高度与底标高，并持续自动处理同类墙体交接。
+**功能**：在同一个窗口画二维墙或三维墙。沿轴线画墙时用中心基线，沿外轮廓画墙时可固定左边或右边，改墙厚时就能保持这一侧对齐。
 
 **调用**：在 Rhino 命令行输入 `rsWall`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
 
-1. 输入 rsWall，在窗口顶部选择“二维绘图”或“三维建模”。
-2. 先设置墙厚、基线与偏移，再选直线、圆弧或自由曲线。
-3. 在视口连续拾点绘墙；靠近同类墙体可捕捉中心线。
-4. 回车结束当前链并重新拾起点；自由曲线回车先生成。Esc 或关闭窗口结束，已完成墙体保留。
+下图是三维模式。先决定沿哪条线画，再定墙厚。沿建筑外边线描墙时，先画一小段检查墙体落在哪一侧。
 
-**参数**：
+<ClientShot command file="rsWall-zh.png" alt="rsWall · 墙（二维／三维）" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 在顶部选择二维绘图或三维建模。
+2. 设墙厚和绘制基线。二维可选填充图案，三维设置墙高和底标高。
+3. 用直线或三点圆弧连续绘制。选控制点曲线时，布置控制点后按 Enter。已有平面线稿可用拾取曲线，处理多条时用批量转墙。
+4. 点“重新起点”从别处接着画。完成后点“结束并关闭”。
+
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | 绘制用途 | OutputMode | enum | 首次二维；之后记住上次成功模式 | 二维 / 三维 | 切换只影响后续绘制；修改已有对象请使用属性面板。 |
-| 绘制方式 | DrawingMode | enum | 直线 | 直线 / 圆弧 / 自由曲线 | 圆弧按三点画，自由曲线逐点拾取经过点。 |
+| 绘制方式 | Drawing method | 选项 | 直线 | 直线 / 圆弧 / 控制点曲线 / 拾取曲线 | 控制点决定曲线走势，已有基线要水平。 |
 | 墙体厚度 | Width | double | 200 mm | > 模型容差 | 可直接输入，或点常用墙厚按钮。 |
 | 绘制基线与偏移 | Baseline | group | 中心 / 0 | 中心 / 左边 / 右边；偏移可正可负 | 左右按绘制方向判断，正偏移向左。改厚度时保持所选基线。 |
 | 二维填充 | Fill | group | 无填充 | 无填充 / Solid / 文档填充图案 | 二维模式可调填充缩放与旋转。 |
-| 三维高度与底标高 | HeightElevation | group | 3000 mm / 0 | 高度 > 模型容差；底标高可正可负 | 只在三维建模时显示。 |
+| 三维高度与底标高 | Height and base elevation | 长度 | 3000 mm / 当前工作平面 | 高度大于模型容差 | 手动输入底标高时使用绝对标高。 |
 
 **输出**：独立的参数二维墙或三维墙。
 
-**备注**：尺寸按当前 Rhino 文档单位显示；下列 mm、m 是等效物理尺寸示例。
+**备注**：切换二维和三维时，已画好的墙会保留，未画完的那一段会取消。已有墙要改维度，在属性面板的“墙体表示”里点“转换所选墙体”。
 
-`rsWall` 是二维／三维统一入口，`rsWall2D` 仍可直接打开同一窗口的二维模式。已完成的墙会保留；切换维度放弃当前未完成段，不自动转换现有墙。二维与三维墙不会互相交接。
+## 面板下方的操作
 
-窗口内还能“曲线转墙”“编辑已有”。三维页的“布尔开洞”需要闭合切割体，切割体保留；“取消开洞”仅恢复自由布尔洞口，不删除门窗或电梯洞口。
-
-需要改变已有墙的二维／三维表示，请选墙，在属性面板选择“墙体表示”，再点“转换所选墙体”。可转换的附属门窗与电梯会随墙保留关联；二维双开门和门洞不能直接升为当前三维门。
-
-配图或视频可能来自旧版界面，2.0 请以本文的入口、模式和参数说明为准。
+- **编辑已有** 可以把当前墙厚和填充应用到已有二维墙。只改厚度也可以用 [rsWall2DProperties](./rsWall2DProperties)。
+- **布尔开洞** 用闭合实体切三维墙。**成功参与开洞的切割物会被删除**，还要用就先复制一份。
+- **取消开洞** 恢复自由洞口处的墙体，保留门窗和电梯洞口。已删除的切割物不会恢复。
 
 ## 墙顶、墙底和立面轮廓
 

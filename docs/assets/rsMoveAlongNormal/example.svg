@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <path d="M78.76528777040174,178.32547958250856L108.6748299101494,142.51114690387854L149.05169380096953,119.12405647845122L195,111L240.94830619903047,119.12405647845122L281.3251700898506,142.51114690387854L311.23471222959824,178.32547958250856" stroke="#284565" stroke-width="4" />
+    <circle cx="78.76528777040174" cy="178.32547958250856" r="8" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="108.6748299101494" cy="142.51114690387854" r="8" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="149.05169380096953" cy="119.12405647845122" r="8" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="195" cy="111" r="8" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="240.94830619903047" cy="119.12405647845122" r="8" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="281.3251700898506" cy="142.51114690387854" r="8" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="311.23471222959824" cy="178.32547958250856" r="8" stroke="white" stroke-width="2" fill="#284565"/>
+    <g transform="rotate(-40.10704565915762 195 245)"><path d="M195 98v-30m-7 7 7 -7 7 7" stroke="#008577" stroke-width="3" /></g>
+    <g transform="rotate(-20.05352282957881 195 245)"><path d="M195 98v-30m-7 7 7 -7 7 7" stroke="#008577" stroke-width="3" /></g>
+    <g transform="rotate(0 195 245)"><path d="M195 98v-30m-7 7 7 -7 7 7" stroke="#008577" stroke-width="3" /></g>
+    <g transform="rotate(20.05352282957881 195 245)"><path d="M195 98v-30m-7 7 7 -7 7 7" stroke="#008577" stroke-width="3" /></g>
+    <g transform="rotate(40.10704565915762 195 245)"><path d="M195 98v-30m-7 7 7 -7 7 7" stroke="#008577" stroke-width="3" /></g>
+    <path d="M488.76528777040176,178.32547958250856L490.9734693589287,109.62293285064553L544.3070880803851,78.73102982601392L605,68L665.6929119196149,78.73102982601392L719.0265306410713,109.62293285064553L721.2347122295982,178.32547958250856" stroke="#284565" stroke-width="4" />
+    <circle cx="488.76528777040176" cy="178.32547958250856" r="8" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="490.9734693589287" cy="109.62293285064553" r="8" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="544.3070880803851" cy="78.73102982601392" r="8" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="605" cy="68" r="8" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="665.6929119196149" cy="78.73102982601392" r="8" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="719.0265306410713" cy="109.62293285064553" r="8" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="721.2347122295982" cy="178.32547958250856" r="8" stroke="white" stroke-width="2" fill="#284565"/>
+  </g>
+</svg>

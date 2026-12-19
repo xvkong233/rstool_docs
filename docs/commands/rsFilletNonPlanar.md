@@ -1,31 +1,35 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsFilletNonPlanar：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/c7a39330-49d7-59a1-94b9-b80b722d2dfa.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/c7a39330-49d7-59a1-94b9-b80b722d2dfa.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsFilletNonPlanar · 非共面倒角
 
-> 模块：几何 / 曲线
+> [rsMenu](./rsMenu) → **曲线** → 非共面倒角
 
 [← 返回命令目录](/commands/)
 
-**功能**：替换原曲线为末端截断段，并在两曲线末端间生成 G1 连续的非共面圆角曲线(NurbsCurve)，并自动选中
-
-![Rhino Perspective 视口：一条 3D 曲线（U 形/碗状，黑色）在底部带一个尖锐折角，尚未做非平面圆角](../assets/rsFilletNonPlanar/image1.png)
-*图 1：倒角前。Rhino Perspective 视口（左上角 Perspective 标签，红绿坐标轴在底部左右）里是一条 3D 空间曲线，整体呈 U 形/碗状下凹，曲线在底部中央有一个尖锐折角（两条线段直接相交），倒角前状态*
-
-![Rhino Perspective 视口：同一条 3D 曲线，但底部尖锐折角已被一段红色圆弧替换为非平面圆角](../assets/rsFilletNonPlanar/image2.png)
-*图 2：倒角后。同一条 3D 曲线，底部的尖锐折角已被一段红色 NurbsCurve 圆弧替代（命令执行结果），圆角半径由 rsFilletNonPlanar 半径参数控制；命令的 G1 连续实现是把曲线投影到拟合平面后做圆角、再把圆角段拉回原 3D 空间。倒角段与原曲线两端的连接保持 G1 连续*
+**功能**：两条线在俯视图里能转个弯接起来，侧面看却一高一低？用这个命令修剪两个端头，在中间补一段与两端相切的空间曲线。
 
 **调用**：在 Rhino 命令行输入 `rsFilletNonPlanar`（命令行交互）
 
-**交互流程**：
+<script setup>
+import viewportImage from '../assets/rsFilletNonPlanar/image2.png'
+</script>
 
-1. 命令行输入 rsFilletNonPlanar
-2. 输入圆角半径
-3. 选择第一条曲线靠近末端的位置
-4. 选择第二条曲线靠近末端的位置
-5. 自动拟合投影平面并生成非共面 G1 圆角
+## 视口示例
 
-**参数**：
+在命令行先给半径，再点两个端头。图中红线是新补的过渡段。**原来的两条线会被修剪，想留底先复制。**
+
+<ClientShot command :image-src="viewportImage" file="rsFilletNonPlanar-zh.png" alt="rsFilletNonPlanar · 非共面倒角" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 输入大于模型公差的半径，按 Enter。
+2. 分别点两条不同的开放曲线，尽量靠近要连接的端头。
+3. 转到侧视图检查过渡是否顺畅。如果拐向不对，撤销后重选端头。
+
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 圆角半径 | radius (m_radius) | double | 1.0 | ≥ 模型绝对公差, 最大 double.MaxValue | 静态变量记忆上一次值；GetNumber 下限为 doc.ModelAbsoluteTolerance |
+| 圆角半径 | Fillet radius | 数值 | 首次 1 | 大于文档公差 | 按模型单位输入。半径太大、端头太短时可减小半径。 |
 
-**备注**：自动按拾取点靠近起点/终点翻转曲线；在拟合平面(向该平面做 PlanarProjection)上做圆角后再拉回三维空间并保持 G1 连续。
+**输出**：修剪后的两条曲线和一段独立的 NURBS 过渡线。
+
+**备注**：半径控制投影平面上的圆角，过渡线回到三维后会适应两端高差，不能按等半径圆弧下料。两侧切线平行时无法确定圆角投影面。

@@ -1,18 +1,30 @@
 # <span class="rstool-command-icon rstool-command-icon--heading rstool-command-icon--missing" title="No icon in the current toolbar" aria-hidden="true"></span> rsDynamicComponentSelfTest · Dynamic component self-test
 
-> Module: Dynamic Components / Maintenance
+> Run from the Rhino command line.
 
 [← Back to command index](/en/commands/)
 
 > The current toolbar has no icon for this command. The dash is a placeholder, not a toolbar icon; run the command by name.
 
-**Function**: The command line outputs the self-test results one by one, and gives "Dynamic component Rhino self-test: N/M passed"; if all passes, Success is returned, otherwise Failure.
+**Function**: Check the dynamic component runtime in temporary documents while keeping the active model unchanged.
 
 **Run**: Enter `rsDynamicComponentSelfTest` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsDynamicComponentSelfTest/example.svg'
+</script>
 
-1. Enter rsDynamicComponentSelfTest on the command line to run the dynamic component runtime self-check (read-only, no object modification).
-2. Output the self-test items line by line, and finally summarize the PASS number (such as 12/12 passed).
+## Worked example
 
-**Notes**: Read only, do not modify the document. If an item fails, the output will indicate the specific check item, making it easy to locate runtime problems with dynamic components. The automatic headless test environment itself does not support Redo, and an Undo/Redo manual acceptance still needs to be performed on the Rhino desktop before release.
+Results appear in Rhino command history. PASS illustrates a successful check.
+
+<ClientShot command :image-src="viewportImage" file="rsDynamicComponentSelfTest-en.png" alt="rsDynamicComponentSelfTest · Dynamic component self-test" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Run rsDynamicComponentSelfTest and wait for the checks to finish.
+2. Check the summary and scroll back to any failed items.
+
+**Output**: Lists individual results and the pass count.
+
+**Notes**: If only one component misbehaves, check its template, formulas and inputs separately.

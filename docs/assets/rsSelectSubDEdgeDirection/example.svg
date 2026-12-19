@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <path d="M70 60v200" stroke="#284565" stroke-width="4" />
+    <path d="M120 60v200" stroke="#284565" stroke-width="4" />
+    <path d="M170 60v200" stroke="#284565" stroke-width="4" />
+    <path d="M220 60v200" stroke="#284565" stroke-width="4" />
+    <path d="M270 60v200" stroke="#284565" stroke-width="4" />
+    <path d="M320 60v200" stroke="#284565" stroke-width="4" />
+    <path d="M70 60h250" stroke="#284565" stroke-width="3" />
+    <path d="M70 110h250" stroke="#284565" stroke-width="3" />
+    <path d="M70 160h250" stroke="#284565" stroke-width="3" />
+    <path d="M70 210h250" stroke="#284565" stroke-width="3" />
+    <path d="M70 260h250" stroke="#284565" stroke-width="3" />
+    <path d="M170 160h50" stroke="#df5722" stroke-width="7" />
+    <circle cx="70" cy="60" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="120" cy="60" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="170" cy="60" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="220" cy="60" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="270" cy="60" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="320" cy="60" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="70" cy="110" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="120" cy="110" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="170" cy="110" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="220" cy="110" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="270" cy="110" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="320" cy="110" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="70" cy="160" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="120" cy="160" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="170" cy="160" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="220" cy="160" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="270" cy="160" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="320" cy="160" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="70" cy="210" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="120" cy="210" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="170" cy="210" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="220" cy="210" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="270" cy="210" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="320" cy="210" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="70" cy="260" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="120" cy="260" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="170" cy="260" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="220" cy="260" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="270" cy="260" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="320" cy="260" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <path d="M480 60v200" stroke="#284565" stroke-width="4" />
+    <path d="M530 60v200" stroke="#284565" stroke-width="4" />
+    <path d="M580 60v200" stroke="#284565" stroke-width="4" />
+    <path d="M630 60v200" stroke="#284565" stroke-width="4" />
+    <path d="M680 60v200" stroke="#284565" stroke-width="4" />
+    <path d="M730 60v200" stroke="#284565" stroke-width="4" />
+    <path d="M480 60h250" stroke="#df5722" stroke-width="6" />
+    <path d="M480 110h250" stroke="#df5722" stroke-width="6" />
+    <path d="M480 160h250" stroke="#df5722" stroke-width="6" />
+    <path d="M480 210h250" stroke="#df5722" stroke-width="6" />
+    <path d="M480 260h250" stroke="#df5722" stroke-width="6" />
+    <circle cx="480" cy="60" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="530" cy="60" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="580" cy="60" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="630" cy="60" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="680" cy="60" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="730" cy="60" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="480" cy="110" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="530" cy="110" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="580" cy="110" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="630" cy="110" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="680" cy="110" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="730" cy="110" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="480" cy="160" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="530" cy="160" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="580" cy="160" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="630" cy="160" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="680" cy="160" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="730" cy="160" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="480" cy="210" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="530" cy="210" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="580" cy="210" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="630" cy="210" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="680" cy="210" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="730" cy="210" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="480" cy="260" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="530" cy="260" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="580" cy="260" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="630" cy="260" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="680" cy="260" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+    <circle cx="730" cy="260" r="4" stroke="white" stroke-width="2" fill="#284565"/>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <path d="M52 220q123 -179 286 -20" stroke="#284565" stroke-width="4" />
+    <circle cx="77" cy="187.57999999999998" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="129.4" cy="143.01999999999998" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="185" cy="125.5" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="243.8" cy="135.02" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <circle cx="305.79999999999995" cy="171.57999999999998" r="6" stroke="white" stroke-width="2" fill="#df5722"/>
+    <path d="M462 220q123 -179 286 -20" stroke="#284565" stroke-width="4" />
+    <g transform="translate(487 187.57999999999998) rotate(-48.82525122730437)"><path d="M-32 0h64" stroke="#008ac9" stroke-width="9" /><path d="M0 0v35l-7 -10m7 10 7 -10" stroke="#df5722" stroke-width="4" /></g>
+    <g transform="translate(539.4 143.01999999999998) rotate(-29.89092725628198)"><path d="M-32 0h64" stroke="#008ac9" stroke-width="9" /><path d="M0 0v35l-7 -10m7 10 7 -10" stroke="#df5722" stroke-width="4" /></g>
+    <g transform="translate(595 125.5) rotate(-4.000185760513104)"><path d="M-32 0h64" stroke="#008ac9" stroke-width="9" /><path d="M0 0v35l-7 -10m7 10 7 -10" stroke="#df5722" stroke-width="4" /></g>
+    <g transform="translate(653.8000000000001 135.02) rotate(20.879699859417023)"><path d="M-32 0h64" stroke="#008ac9" stroke-width="9" /><path d="M0 0v35l-7 -10m7 10 7 -10" stroke="#df5722" stroke-width="4" /></g>
+    <g transform="translate(715.8 171.57999999999998) rotate(38.217651732082324)"><path d="M-32 0h64" stroke="#008ac9" stroke-width="9" /><path d="M0 0v35l-7 -10m7 10 7 -10" stroke="#df5722" stroke-width="4" /></g>
+  </g>
+</svg>

@@ -1,23 +1,29 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsNoiseAnalysis: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/e601c36e-aeae-5894-a601-280ea1f88e70.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/e601c36e-aeae-5894-a601-280ea1f88e70.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsNoiseAnalysis · Site Noise Analysis
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsNoiseAnalysis: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/e601c36e-aeae-5894-a601-280ea1f88e70.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/e601c36e-aeae-5894-a601-280ea1f88e70.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsNoiseAnalysis · Site Noise
 
-> Module: Analysis / Building Performance Analysis
+> [rsMenu](./rsMenu) → **Analysis** → Site Noise
 
 [← Back to command index](/en/commands/)
 
-**Function**: Preview building-surface LAeq,T maps and baseline-minus-scenario reduction maps. Bake coloured meshes with legends and report area-weighted energy means, maximum levels, and optional above-target area percentages by building. CSV includes every scenario, receiver coordinates, source contributions, and calculation diagnostics.
+**Function**: Compare road-facing and sheltered facades. Add a noise screen to see which storeys benefit most.
 
 **Run**: Enter `rsNoiseAnalysis` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
 
-1. Run rsNoiseAnalysis in Rhino to open Site Noise Analysis, or use RSTool → Terrain → Analysis.
+Establish a baseline, then make alternatives. Check the active scenario and measure assignment.
+
+<ClientShot command file="rsNoiseAnalysis-en.png" alt="rsNoiseAnalysis · Site Noise" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Open the panel. To explore first, generate and calculate the demo in a blank document.
 2. On Scene, select buildings and optional surrounding obstacles. Confirm document units and sampling spacing, then preview receivers and normals to check that arrows point outward.
 3. On Sources, choose a preset before selecting points / curves or picking a point-source position. Edit reference levels, distances, and duty factors individually, then Apply Source Settings.
 4. Create, duplicate, or rename scenarios on Results. Return to Measures to assign screens and vegetation to Existing baseline measures or Current scenario additions, then apply and preview.
 5. Click Calculate All. On Results, compare baseline levels, scenario levels, and reductions; inspect building samples for local values and individual source contributions.
 6. Use Bake Result for coloured meshes with legends, or export all scenarios to CSV. Save Settings in 3dm and save the Rhino file to continue later.
 
-**Parameters**:
+## Parameters
 
 ### Scene: buildings and sampling
 
@@ -76,6 +82,8 @@ Calculate All at the bottom computes the baseline and every scenario and can be 
 | Level colour scale | ColorRange | double | 35–85 dB(A) | Minimum −100–179; maximum at least 1 higher and no greater than 180 | All scenarios share the level scale. Reduction maps use a separate signed scale. |
 | Smooth display only | SmoothDisplay | bool | Off | On / Off | Changes display only, not raw receiver values or statistics. Apply with Update Display and Statistics. |
 | Area target / target level | TargetLevel | bool / double | Disabled; field 55 dB(A) | On / Off; 0–180 dB(A) | Reports the sampled building area above the chosen target. It does not make an automatic regulatory compliance judgement. |
+
+**Output**: Preview building-surface LAeq,T maps and baseline-minus-scenario reduction maps. Bake coloured meshes with legends and report area-weighted energy means, maximum levels, and optional above-target area percentages by building. CSV includes every scenario, receiver coordinates, source contributions, and calculation diagnostics.
 
 **Notes**:
 

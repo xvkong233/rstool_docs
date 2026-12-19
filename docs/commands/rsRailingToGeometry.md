@@ -1,20 +1,30 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsRailingToGeometry：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/4ff940d5-01c9-594e-b034-46b6ef7f2b6f.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/4ff940d5-01c9-594e-b034-46b6ef7f2b6f.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsRailingToGeometry · 参数栏杆转普通物体
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsRailingToGeometry：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/4ff940d5-01c9-594e-b034-46b6ef7f2b6f.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/4ff940d5-01c9-594e-b034-46b6ef7f2b6f.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsRailingToGeometry · 栏杆转普通物体
 
-> 模块：建筑 / 建筑构件
+> [rsMenu](./rsMenu) → **建筑** → 栏杆转普通物体
 
 [← 返回命令目录](/commands/)
 
-**功能**：将 rsRailing 参数对象转为完整普通几何，删除源对象，可一次撤销恢复。
+**功能**：把参数栏杆拆成普通封闭 Brep，方便单独切割立柱、改玻璃或交给其他软件。转换会删除原参数栏杆，后续还要调参数时先复制一份。
 
 **调用**：在 Rhino 命令行输入 `rsRailingToGeometry`（命令行交互）
 
-**交互流程**：
+<script setup>
+import viewportImage from '../assets/rsRailingToGeometry/example.svg'
+</script>
+
+## 操作示意
+
+左图展示操作前的状态，右图展示结果。点数字查看「保留参数副本」和「普通构件」的说明。
+
+<ClientShot command :image-src="viewportImage" file="rsRailingToGeometry-zh.png" alt="rsRailingToGeometry · 栏杆转普通物体" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 选择一个或多个 rsRailing 参数栏杆，运行 rsRailingToGeometry。
 2. 按当前已应用造型输出全部普通封闭 Brep 构件，并删除源参数栏杆。
 3. 转换后可使用 Rhino 的普通实体编辑；一次 Undo 恢复参数栏杆。
 
-**参数**：
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |

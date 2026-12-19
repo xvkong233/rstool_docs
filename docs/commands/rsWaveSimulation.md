@@ -1,14 +1,20 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsWaveSimulation：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/f8ca622a-d8ba-52e4-85c2-7e259452dd5d.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/f8ca622a-d8ba-52e4-85c2-7e259452dd5d.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsWaveSimulation · 水面波浪与涟漪
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsWaveSimulation：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/f8ca622a-d8ba-52e4-85c2-7e259452dd5d.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/f8ca622a-d8ba-52e4-85c2-7e259452dd5d.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsWaveSimulation · 水面波浪
 
-> 模块：物理模拟 / 动力学
+> [rsMenu](./rsMenu) → **物理模拟** → 水面波浪
 
 [← 返回命令目录](/commands/)
 
-**功能**：绘制湖面或海洋波浪，加入碰撞物、多点涟漪和飞溅效果，暂停后生成精细水面网格。
+**功能**：在池塘、湖面或海面做起伏。通过波高、波长和方向控制水面轮廓，再加局部涟漪和飞溅。
 
 **调用**：在 Rhino 命令行输入 `rsWaveSimulation`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
+
+用水平边界定范围。图中是微风湖面，更多涟漪和飞溅设置在滚动区下方。
+
+<ClientShot command file="rsWaveSimulation-zh.png" alt="rsWaveSimulation · 水面波浪" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 运行命令，绘制水面矩形或选择闭合边界，设置世界 Z 水位；按需要选择碰撞物。
 2. 先选平静水面、微风湖面或海洋频谱预设，再调整波高、波长、方向和求解精度。
@@ -17,7 +23,12 @@
 5. 局部需要三维水体时再启用 FLIP 预览模式，绘制含水深的 Box，先用小范围试算。
 6. 暂停检查水面，选择输出细分，再生成网格写入文档。
 
-**参数**：
+## 效果示例
+
+![求解示例。相同网格在平静状态与叠加波浪后的轮廓。](../assets/rsWaveSimulation/result.png)
+*求解示例。相同网格在平静状态与叠加波浪后的轮廓。*
+
+## 参数
 
 ### 基础水面：预设与波形
 
@@ -61,6 +72,8 @@
 | --- | --- | --- | --- | --- | --- |
 | 局部三维 FLIP | localFlip | bool | 关闭 | 开启 / 关闭，预览版 | Box 内算三维粒子，外围仍是高度场；启用会重置，使用频谱、速度 1、锐度 0，并关闭造型飞溅。 |
 | 三维粒子间距 / 预算 | localResolution | double / int | 初始 0.0375 m / 20000 | 间距 >0；预算 1–100000 | 求解单元至少为三维粒子间距的 2 倍；超预算整批拒绝，不静默截断。 |
+
+**输出**：绘制湖面或海洋波浪，加入碰撞物、多点涟漪和飞溅效果，暂停后生成精细水面网格。
 
 **备注**：
 

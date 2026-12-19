@@ -1,14 +1,20 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsPointDim：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/44a457f4-2ca0-5691-82ed-a0f48c043ea6.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/44a457f4-2ca0-5691-82ed-a0f48c043ea6.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsPointDim · 逐点标注
 
-> 模块：视图出图 / 标注出图
+> [rsMenu](./rsMenu) → **出图** → 逐点标注
 
 [← 返回命令目录](/commands/)
 
-**功能**：使用当前图层和当前标注样式生成连续线性 / 对齐尺寸，或将已有尺寸合并、拆分为新的尺寸对象。
+**功能**：沿一排轴线连续点取，就能标出相邻开间。要补一处尺寸或合成总长，也能直接拆分、合并已有标注。
 
 **调用**：在 Rhino 命令行输入 `rsPointDim`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
+
+图中选了「自动」。尺寸线放在两点上方或下方时量水平间距，放在侧面时量垂直间距。
+
+<ClientShot command file="rsPointDim-zh.png" alt="rsPointDim · 逐点标注" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 命令行输入 rsPointDim，打开非模态“逐点标注”面板；再次运行会将已打开的面板置于前方
 2. 选择方向：自动、水平、垂直或对齐标注；面板同时显示当前 Rhino 标注样式
@@ -17,15 +23,22 @@
 5. 按 Enter 或右键完成，使用 Undo 选项撤回上一点，按 Esc 取消整次操作
 6. 也可点击“合并标注”合并连续尺寸，或点击“拆分标注”在一个或多个内部点拆开现有尺寸
 
-**参数**：
+## 效果示例
+
+![示意图中三处轴线分出 400 和 860 两段。](../assets/rsPointDim/example.svg)
+*示意图中三处轴线分出 400 和 860 两段。*
+
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | 方向 | Direction | select | 对齐标注 | 自动 / 水平 / 垂直 / 对齐标注 | 水平和垂直使用活动视口工作平面的 X/Y 轴；自动模式根据标注线放置方向选择水平或垂直；对齐模式锁定第一、第二点形成的方向。 |
-| 标注样式 | DimensionStyle | status | 当前 Rhino 标注样式 | 只读 | 面板会自动显示当前文档的标注样式；新建尺寸使用该样式。若要更换，请先在 Rhino 中切换当前标注样式。 |
+| 注解样式 | Annotation style | 选项 | 当前样式 | 文档中的样式 | 在下拉框切换当前文档的注解样式，新尺寸使用所选样式。 |
 | 逐点标注 | PointDimension | button | — | 连续点取 | 从多个尺寸点生成按方向排序的连续尺寸段，结果写入当前图层。 |
 | 合并标注 | Merge | button | — | 至少两条线性或对齐标注 | 所选尺寸必须类型一致、共面、同向、位于同一标注线上且区间首尾连续；不能存在间隙或重叠。 |
 | 拆分标注 | Split | button | — | 一条线性或对齐标注 | 在尺寸区间内部拾取一个或多个互不重合的拆分点，将原标注替换为多个连续尺寸段。 |
+
+**输出**：使用当前图层和当前标注样式生成连续线性 / 对齐尺寸，或将已有尺寸合并、拆分为新的尺寸对象。
 
 **备注**：
 

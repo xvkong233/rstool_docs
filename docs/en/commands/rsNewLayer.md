@@ -1,23 +1,34 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsNewLayer: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/d0354ebf-596f-5c33-8fa6-aced691ad74a.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/d0354ebf-596f-5c33-8fa6-aced691ad74a.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsNewLayer · Create new layer
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsNewLayer: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/d0354ebf-596f-5c33-8fa6-aced691ad74a.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/d0354ebf-596f-5c33-8fa6-aced691ad74a.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsNewLayer · New Layer
 
-> Module: Organization & Selection / Layers
+> [rsMenu](./rsMenu) → **Layer** → New Layer
 
 [← Back to command index](/en/commands/)
 
-**Function**: Create (or reuse if existing) a new layer and make it current
+**Function**: Enter a name to create a layer and make it current, or switch to an existing sibling with that name.
 
 **Run**: Enter `rsNewLayer` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsNewLayer/example.svg'
+</script>
 
-1. Command line input rsNewLayer
-2. Enter new layer name
-3. Create a sublayer (or sibling) under the current layer and set it as the current layer
+## Worked example
 
-**Parameters**:
+While drawing walls on Level 1, enter Door to create a sibling of Wall under Level 1.
+
+<ClientShot command :image-src="viewportImage" file="rsNewLayer-en.png" alt="rsNewLayer · New Layer" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Check the current layer. To add a sibling, start on an existing child of the desired parent.
+2. Enter a single layer name, press Enter and check the current-layer mark.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| New layer name | layerName | text |  |  | RhinoGet.GetString; if the layer with the same name already exists, it will be directly set as the current layer. |
+| Layer name | Layer name | Text | Enter a name | 1–255 characters | Enter one name without a nested path. |
 
-**Notes**: If the current layer is a sublayer, create a nested sublayer under the parent layer.
+**Output**: Creates or activates a sibling layer. Existing geometry stays on its layers.
+
+**Notes**: Sibling names match regardless of case. The target and its parents must be visible and unlocked.

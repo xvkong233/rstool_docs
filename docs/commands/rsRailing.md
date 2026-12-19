@@ -1,6 +1,6 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsRailing：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0d41c225-36fe-5268-8d87-3e72afc8bebe.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0d41c225-36fe-5268-8d87-3e72afc8bebe.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsRailing · 参数栏杆
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsRailing：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0d41c225-36fe-5268-8d87-3e72afc8bebe.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0d41c225-36fe-5268-8d87-3e72afc8bebe.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsRailing · 栏杆
 
-> 模块：建筑 / 建筑构件
+> [rsMenu](./rsMenu) → **建筑** → 栏杆
 
 [← 返回命令目录](/commands/)
 
@@ -14,12 +14,15 @@
 
 **功能**：沿基础线生成 15 种样式的栏杆，默认保留参数，可在对象属性里继续改款、改高度和构件尺寸。
 
-![rsRailing 栏杆参数窗口与生成效果](../assets/rsRailing/image1.png)
-*Eto「参数栏杆」窗口：选择栏杆基础曲线后沿其生成栏杆（含玻璃 / 扶手 / 立柱 / 横杆），窗口内调整栏杆高度、立柱间距、栏杆类型、是否成组*
-
 **调用**：在 Rhino 命令行输入 `rsRailing`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
+
+沿阳台边做栏杆，先选边线和款式，再看立柱间距。后续还要换样式时，保留参数对象。
+
+<ClientShot command file="rsRailing-zh.png" alt="rsRailing · 栏杆" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 打开“参数栏杆”窗口，选取一条或多条基础线；支持直线、曲线、折线、闭合线和空间坡道。
 2. 先挑栏杆类型，设置总高度和最大柱距；需要细调时展开“高级参数”，各款显示的选项会随样式变化。
@@ -27,7 +30,7 @@
 4. 生成后选中单个栏杆，在 Rhino 对象属性的栏杆页继续修改样式、高度、柱距和高级参数。原基础线可以保留或删除。
 5. 需要出二维图或取边线时用属性页的几何读取工具；需要直接做实体编辑时，点“转为普通物体”或运行 rsRailingToGeometry。
 
-**参数**：
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |

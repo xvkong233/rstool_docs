@@ -1,21 +1,32 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsSprinkerBrush：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0b62d64c-63cf-5807-abdd-9b212cfd7f92.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0b62d64c-63cf-5807-abdd-9b212cfd7f92.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsSprinkerBrush · 曲面散布笔刷
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsSprinkerBrush：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/0b62d64c-63cf-5807-abdd-9b212cfd7f92.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/0b62d64c-63cf-5807-abdd-9b212cfd7f92.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsSprinkerBrush · 笔刷散布
 
-> 模块：几何 / 对象变换
+> [rsMenu](./rsMenu) → **变动** → 笔刷散布
 
 [← 返回命令目录](/commands/)
 
-**功能**：像刷画一样把多个源物体随机散布到曲面、网格或 SubD 上，适合植被、石块等局部布置。
+**功能**：沿园路刷一条灌木带，或给边坡局部补石头。可以边看预览边擦掉不合适的部分。
 
 **调用**：在 Rhino 命令行输入 `rsSprinkerBrush`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
+
+图中笔刷半径 2，每次印章密度 10。先试短短一笔，再调大小和间距。
+
+<ClientShot command file="rsSprinkerBrush-zh.png" alt="rsSprinkerBrush · 笔刷散布" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
 
 1. 运行命令，在面板选择要散布的源物体，再选择承接笔刷的目标面。
 2. 调整源物体权重、笔刷半径、每次印章密度，以及随机旋转和缩放。
 3. 在目标上按住左键拖动刷涂；Ctrl+左键擦除本次散布预览。
 4. 确认效果后按 Enter 才真正创建对象；Esc 放弃本次预览。
 
-**参数**：
+## 效果示例
+
+![笔刷示意。沿蓝色带刷一笔，在轨迹附近形成一组散布点。](../assets/rsSprinkerBrush/example.svg)
+*笔刷示意。沿蓝色带刷一笔，在轨迹附近形成一组散布点。*
+
+## 参数
 
 ### 来源与笔刷
 
@@ -46,6 +57,8 @@
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | 预览方式 | previewMode | list | 沿用上次设置 | 包围盒线框 / 物体线框 / 着色面预览 | 大模型先用包围盒预览更轻便。 |
+
+**输出**：像刷画一样把多个源物体随机散布到曲面、网格或 SubD 上，适合植被、石块等局部布置。
 
 **备注**：命令名确实是 rsSprinkerBrush，保留插件中的拼写。目标几何按选择时读取，修改源目标后应重新选择。成功提交后保存设置，创建结果可一次 Undo。
 

@@ -1,18 +1,30 @@
 # <span class="rstool-command-icon rstool-command-icon--heading rstool-command-icon--missing" title="当前工具栏中无对应图标" aria-hidden="true"></span> rsMeshFacadeDupBorder · 复制网格表皮边界
 
-> 模块：铺装表皮
+> 可直接在 Rhino 命令行输入。
 
 [← 返回命令目录](/commands/)
 
 > 当前工具栏中没有此命令的对应图标。横线仅表示暂无图标，不是实际按钮；请通过命令行调用。
 
-**功能**：沿网格表皮上开放的边界生成曲线，适合提取开口和收边线。
+**功能**：沿网格表皮的开放边界复制曲线，给开口收边或定位。
 
 **调用**：在 Rhino 命令行输入 `rsMeshFacadeDupBorder`（命令行交互）
 
-**交互流程**：
+<script setup>
+import viewportImage from '../assets/rsMeshFacadeDupBorder/example.svg'
+</script>
 
-1. 先退出控制点和子对象选择，选中要读取的完整网格表皮。
+## 操作示意
+
+以一块连续的开放表皮为例。需要内部边线时用 [DupEdge](./rsMeshFacadeDupEdge)。
+
+<ClientShot command :image-src="viewportImage" file="rsMeshFacadeDupBorder-zh.png" alt="rsMeshFacadeDupBorder · 复制网格表皮边界" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 选中完整的网格表皮，退出控制点或子对象选择。
 2. 按提示完成 DupBorder。封闭单元可能没有裸边，需要全部构件边线时用 [DupEdge](./rsMeshFacadeDupEdge)。
+
+**输出**：沿网格表皮上开放的边界生成曲线，适合提取开口和收边线。
 
 **备注**：原参数对象会保留。后续改了尺寸或造型，请重新提取以更新图纸。

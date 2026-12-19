@@ -1,6 +1,6 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsCurtain：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/9e93cb0b-0233-5f2c-a082-f16654cc9fb9.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/9e93cb0b-0233-5f2c-a082-f16654cc9fb9.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsCurtain · 简单幕墙（二维／三维）
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsCurtain：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/9e93cb0b-0233-5f2c-a082-f16654cc9fb9.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/9e93cb0b-0233-5f2c-a082-f16654cc9fb9.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsCurtain · 幕墙（二维／三维）
 
-> 模块：建筑 / 建筑构件
+> [rsMenu](./rsMenu) → **建筑** → 幕墙（二维／三维）
 
 [← 返回命令目录](/commands/)
 
@@ -12,34 +12,35 @@
 
 :::
 
-**功能**：在同一面板沿直线、圆弧或自由曲线生成二维幕墙或三维幕墙；分别设置平面竖梃与三维分格截面。
-
-![rsCurtain 简易模式对话框](../assets/rsCurtain/image1.jpg)
-*Eto「幕墙」简易模式窗口：选择基础曲面与竖挺线后，仅需设置外框宽度/厚度即可按竖挺线数生成基础幕墙，底部实时显示预计构件数*
-
-![rsCurtain 精细模式对话框](../assets/rsCurtain/image2.jpg)
-*Eto「幕墙」精细模式窗口：在基础曲面与竖挺线之上，再加选二级竖挺线，外框/一级/二级竖挺各有独立的宽度、厚度、扣盖宽度与厚度，灵活生成多层级幕墙系统*
+**功能**：沿基线画幕墙。二维用来画平面竖梃和玻璃，三维可以设置外观、分格和玻璃厚度。已有多重曲面时，可用 rsCurtainPlus。
 
 **调用**：在 Rhino 命令行输入 `rsCurtain`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
 
-1. 输入 rsCurtain，选择二维或三维，再选直线、圆弧或自由曲线。
-2. 二维设置竖梃、玻璃夹与玻璃位置；三维设置高度、底标高、内部横竖挺数量和截面。
-3. 在视口画基线。直线可连续拾点，圆弧按三点，自由曲线回车生成。
-4. 需要独立新对象时点“另起一段”，结束时按 Esc 或关闭面板。
+下图是三维幕墙。先定室外侧和总高度，再看立面怎么分格。二维模式只需控制平面上的竖梃和玻璃。
 
-**参数**：
+<ClientShot command file="rsCurtain-zh.png" alt="rsCurtain · 幕墙（二维／三维）" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 先选二维或三维，再选绘制方式。
+2. 二维先定竖梃间距和玻璃位置。三维先定样式、室外侧、高度和底标高，再分开设置沿路径的竖向分格和沿高度的横向分格。
+3. 在视口画直线或圆弧，也可以布置控制点后按 Enter。已有水平基线就选“拾取曲线”，源曲线会保留。
+4. 要分成另一段时点“另起一段”，完成后点“结束绘制”。
+
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | 绘制用途 | OutputMode | enum | 首次二维；之后记住上次成功模式 | 二维 / 三维 | 切换只影响后续绘制；修改已有对象请使用属性面板。 |
-| 绘制方式 | DrawingMode | enum | 直线 | 直线 / 圆弧 / 自由曲线 | 圆弧按三点画，自由曲线逐点拾取经过点。 |
+| 绘制方式 | Drawing method | 选项 | 直线 | 直线 / 圆弧 / 控制点曲线 / 拾取曲线 | 拾取曲线时保留原线。 |
 | 二维竖梃间距 | Spacing | double | 1200 mm | 正值 | 控制平面竖梃沿路径的间隔。 |
 | 二维竖梃／玻璃夹 | Mullions2D | group | 宽40 / 深200 / 玻璃夹30 mm | 须能容纳当前路径与间距 | 玻璃位置可选外侧、居中或内侧，默认外侧。 |
 | 三维高度／底标高 | HeightElevation | group | 3000 mm / 0 | 高度须容纳分格 | 三维按各段基线生成独立幕墙。 |
-| 内部竖挺／横挺数量 | Counts | group | 3 / 2 | 各 0–64；总格数 ≤1024 | 不含四周外框；3根内部竖挺形成4列玻璃。 |
+| 三维分格 | 3D grid | 选项 |  | 固定间距 / 逐段间隔 / 按数量 | 按数量时填内分格线数。要四列玻璃就设三条内部竖线。 |
 | 三维截面／外框／玻璃 | Sections3D | group | 横竖挺与外框50×100 mm；玻璃12 mm | 截面须大于容差且能容纳净格 | 分别控制正面宽度或高度与进深。 |
+| 幕墙样式 | Curtain wall style | 选项 |  | 明框 / 隐框 / 横明竖隐 / 竖明横隐 / 点支式 | 先选样式，再调相应的框料或点支式夹具。 |
 
 **输出**：参数二维幕墙或独立三维幕墙。
 
@@ -51,6 +52,10 @@
 
 这里按路径绘制简单幕墙；需要在复杂多重曲面上布置幕墙时，使用独立的 `rsCurtainPlus`。
 
-配图或视频可能来自旧版界面，2.0 请以本文的入口、模式和参数说明为准。
-
 已生成的三维幕墙可用 [rsEditProfile](/commands/rsEditProfile) 改立面轮廓，或用 [rsWallAttach](/commands/rsWallAttach) 把顶端、底端附到楼板或曲面。
+
+## 分格怎么选
+
+- **固定间距** 适合重复的标准开间。先检查末端余量，再调排列方向。
+- **逐段间隔** 适合入口较宽、两侧较窄的立面。
+- **按数量** 适合只知道要分几列的情况。玻璃净距不足时，可以减少分格线或缩小截面。

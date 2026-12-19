@@ -1,17 +1,25 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsDynamicComponent: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/abde5546-eeca-5c8e-b95f-68a25ea6b9af.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/abde5546-eeca-5c8e-b95f-68a25ea6b9af.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDynamicComponent · Dynamic Components Panel
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsDynamicComponent: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/abde5546-eeca-5c8e-b95f-68a25ea6b9af.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/abde5546-eeca-5c8e-b95f-68a25ea6b9af.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDynamicComponent · Dynamic Component Panel
 
-> Module: Dynamic Components / Panels
+> [rsMenu](./rsMenu) → **Dynamic Components** → Dynamic Component Panel
 
 [← Back to command index](/en/commands/)
 
-**Function**: Opens the Dynamic Components panel: displays component options for the currently selected instance, or displays the template's component editor in editor mode.
+**Function**: Use Component Options to resize or open a door. Use the editor to define how its handles follow the leaves.
 
 **Run**: Enter `rsDynamicComponent` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
 
-1. Select instances and edit exposed values in Component Options. Multiple selections can be edited together.
-2. To change instances sharing a template, stage information, parameters and actions in the component editor.
-3. Review the preview and errors. Click Save template and check direct instances, parent instances, removed definitions and historical values before confirming.
+The two tabs show the built-in double-door teaching template. Compare changing an instance with editing the shared template. The panel is in Chinese.
 
-**Notes**: Return to a template in the same document to resume a draft. Drafts are not stored in the 3dm. Save the template before closing the document. Copy any edits you need before discarding a conflicting draft.
+<ClientShot command file="rsDynamicComponent-en.png" alt="rsDynamicComponent · Dynamic Component Panel" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Select an instance or run [rsCreateDynamicComponentSamples](./rsCreateDynamicComponentSamples) in a blank file.
+2. Change the overall width and press Enter. Check the calculated leaf width and try the door action.
+3. To edit behavior, expand the left door leaf in the editor and inspect its handle’s parent and scale inheritance. Validate formulas before saving.
+
+**Output**: Options affect selected instances. Saving a template updates instances sharing it in the document.
+
+**Notes**: Batch-edit instances of one template. Save an independent template before changing the rules for just one door.

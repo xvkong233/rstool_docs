@@ -1,14 +1,20 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsDifferentialGrowth: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/29a3ea8d-bbb8-5b85-a4d4-762ed05b74e7.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/29a3ea8d-bbb8-5b85-a4d4-762ed05b74e7.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDifferentialGrowth · Differential Growth
 
-> Module: Physics Simulation / Form Finding & Relaxation
+> [rsMenu](./rsMenu) → **Physical** → Differential Growth
 
 [← Back to command index](/en/commands/)
 
-**Function**: Simulate line growth and natural folding inside a planar boundary to create maze and fold patterns. Output smooth curves or simulation polylines on the current layer, with one undo action per bake.
+**Function**: Grow a curve inside a fixed boundary. As space becomes limited the line folds back on itself, creating maze-like patterns.
 
 **Run**: Enter `rsDifferentialGrowth` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
+
+This example uses a circle. Keep the seed fixed when comparing fold density at different spacings.
+
+<ClientShot command file="rsDifferentialGrowth-en.png" alt="rsDifferentialGrowth · Differential Growth" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Enter rsDifferentialGrowth and select a closed planar curve without self-intersections as the growth boundary. The boundary may lie on any plane.
 2. Choose a pattern preset. An automatic seed is created inside the region by default, or click Pick seed curves to select one or more coplanar curves inside it.
@@ -16,7 +22,14 @@
 4. Click Pause to inspect the shape, then choose Smooth curves or Simulation polylines. Resume to continue, or Reset to grow again from the beginning.
 5. Click Bake curves to add the current result to the current layer. The panel stays open so you can continue simulating and bake other stages. Each bake can be undone in one action.
 
-**Parameters**:
+## Example output
+
+![Solver example. The blue circle bounds the orange seed, which develops into the folded pattern at right.](../../assets/rsDifferentialGrowth/result.png)
+*Solver example. The blue circle bounds the orange seed, which develops into the folded pattern at right.*
+
+> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+
+## Parameters
 
 ### Pattern preset and initial shape
 
@@ -46,6 +59,8 @@ Simulation speed controls how quickly you see progress; growth rate controls lin
 | --- | --- | --- | --- | --- | --- |
 | Simulation speed | SimulationSpeed | option | Fast preview | Step by step / Fast preview / Maximum speed | Controls the number of steps computed before refreshing the preview. Step by step shows the process; Maximum speed reaches results faster. The rules for each step remain the same. |
 | Output | Output | option | Smooth curves | Smooth curves / Simulation polylines | Live simulation displays polylines. Smooth output is checked when paused or baked. If smoothing fails boundary, spacing, or intersection checks, valid polylines are retained with a message. Switching output pauses the simulation. |
+
+**Output**: Simulate line growth and natural folding inside a planar boundary to create maze and fold patterns. Output smooth curves or simulation polylines on the current layer, with one undo action per bake.
 
 **Notes**:
 

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <g transform="translate(187 153)"><path d="M-85.5 -19h171v38h-171Z" stroke="#284565" stroke-width="3" fill="#c7ddeb"/><path d="M-85.5 -19l47 -28h171l-47 28Z" stroke="#284565" stroke-width="3" fill="#c7ddeb"/><path d="M85.5 -19l47 -28v38l-47 28Z" stroke="#284565" stroke-width="3" fill="#c7ddeb"/><text x="0" y="128" fill="#008ac9" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">ƒ (x)</text></g>
+    <g transform="translate(597 153)"><path d="M-85.5 -19h171v38h-171Z" stroke="#df5722" stroke-width="4" fill="#ffe3ca"/><path d="M-85.5 -19l47 -28h171l-47 28Z" stroke="#df5722" stroke-width="4" fill="#ffe3ca"/><path d="M85.5 -19l47 -28v38l-47 28Z" stroke="#df5722" stroke-width="4" fill="#ffe3ca"/><text x="0" y="128" fill="#df5722" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">Brep</text></g>
+  </g>
+</svg>

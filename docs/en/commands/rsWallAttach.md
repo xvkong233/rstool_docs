@@ -1,6 +1,6 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsWallAttach: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/e21649df-5d5d-5e77-a74a-69e4012b171d.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/e21649df-5d5d-5e77-a74a-69e4012b171d.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsWallAttach · Attach Walls to Slabs or Surfaces
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsWallAttach: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/e21649df-5d5d-5e77-a74a-69e4012b171d.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/e21649df-5d5d-5e77-a74a-69e4012b171d.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsWallAttach · Attach Walls
 
-> Module: Architecture / Walls and Editing
+> [rsMenu](./rsMenu) → **Architecture** → Attach Walls
 
 [← Back to command index](/en/commands/)
 
@@ -8,13 +8,23 @@
 
 **Run**: Enter `rsWallAttach` in the Rhino command line (command-line interaction).
 
-**Workflow**:
+<script setup>
+import viewportImage from '../../assets/rsWallAttach/example.svg'
+</script>
+
+## Worked example
+
+Compare the input on the left with the result on the right. Select the markers for details.
+
+<ClientShot command :image-src="viewportImage" file="rsWallAttach-en.png" alt="rsWallAttach · Attach Walls" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Select one or more parametric 3D walls or curtain walls.
 2. Choose Top or Base in the command line. Pick a slab or surface, or use Ctrl+Shift to pick a face. You can pick adjoining faces together.
-3. Press Enter to review the orange preview, then Enter to accept or Esc to cancel. Set the top and base independently.
+3. Press Enter to inspect the orange preview. If the wall reaches the top of a slab, switch faces to meet the underside. Press Enter to accept or Esc to cancel.
 
-**Parameters**:
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |

@@ -1,34 +1,38 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsExtractIsoCrvByNum：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/4e95e04c-184d-5c51-862f-e43adc691f21.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/4e95e04c-184d-5c51-862f-e43adc691f21.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsExtractIsoCrvByNum · 按数量提取等参线
 
-> 模块：几何 / 曲线
+> [rsMenu](./rsMenu) → **曲线** → 按数量提取等参线
 
 [← 返回命令目录](/commands/)
 
-**功能**：从所选曲面按数量(等分数或等距)抽离的等参曲线(ISO curves)，按来源对象+方向分组
-
-![Rhino Perspective 视口：参数提取等参曲线对话框（按等分数模式 U=6 V=14 UV 方向交叉 U/V）实时预览一条波浪曲面上的 22 条黄色等参曲线](../assets/rsExtractIsoCrvByNum/image1.png)
-*图 1：rsExtractIsoCrvByNum 对话框与实时预览。Rhino Perspective 视口（左上角 Perspective 标签，红绿坐标轴在底部左右）中是一条带黄色等参网格的波浪起伏曲面（U 方向 6 条、V 方向 14 条交叉结构线，共 22 条黄色曲线），右上是“参数提取等参曲线”对话框：输入区显示“已选择 1 个曲面”；参数区含模式（按等分数）、U 等分数（6）、V 等分数（14）、U 指定距离（1.000）、V 指定距离（1.000）、UV 方向（交叉 U/V）等参数；预览状态显示“22 条曲线 1 个曲面”；底部 OK / 取消按钮。指定距离为 0 时该方向不抽取结构线，黄色曲线均为该预览，OK 后才写入文档*
+**功能**：沿曲面自身的 U、V 方向抽取线条。做幕墙分格时，可以指定每张面分几格，也可以给出大致格宽，让程序按面大小估算份数。
 
 **调用**：在 Rhino 命令行输入 `rsExtractIsoCrvByNum`（打开设置窗口）
 
-**交互流程**：
+## 界面怎么用
 
-1. 命令行输入 rsExtractIsoCrvByNum
-2. 点击"选择曲面"拾取曲面/Brep/挤出(可多选，可子物体)
-3. 选择模式(按等分数 / 按指定距离)
-4. 设置 U/V 等分数或 U/V 距离
-5. 实时黄色预览抽离的等参线
-6. 点击 OK 写入等参线(按来源自动分组)
+想让每块面都分成三份，用「按等分数」。希望大小不同的面上格宽接近，用「按指定距离」。下图可切换这两种设置。
 
-**参数**：
+<ClientShot command file="rsExtractIsoCrvByNum-zh.png" alt="rsExtractIsoCrvByNum · 按数量提取等参线" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 点「选择曲面」，选一张或多张面后按 Enter。
+2. 选模式，分别输入 U、V 的等分数或距离。只提一个方向就把另一个设为 0。
+3. 看视口里的黄色预览。分格方向反了就勾「交换 U/V」，满意后点 OK。
+
+## 效果示例
+
+![曲面上的黄色等参线预览。面板设置以本页上方截图为准。](../assets/rsExtractIsoCrvByNum/image1.png)
+*曲面上的黄色等参线预览。面板设置以本页上方截图为准。*
+
+## 参数
 
 | 中文名 | 英文名 | 类型 | 默认值 | 范围 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 模式 | Mode | list | 按等分数(By divisions) | 按等分数/按指定距离 | 0=ByDivisions,1=ByDistance；按距离模式禁用等分数、启用距离 |
-| U 等分数 | UDivisions | integer | 3 | 0-1000 | U 方向等分数(静态 lastUCount) |
-| V 等分数 | VDivisions | integer | 3 | 0-1000 | V 方向等分数(静态 lastVCount) |
-| U 指定距离 | UDistance | double | 1.0 | 0-1000000.0 | U 方向按等距抽离(模型单位)；为 0 则该方向不抽离(静态 lastUDistance) |
-| V 指定距离 | VDistance | double | 1.0 | 0-1000000.0 | V 方向按等距抽离；为 0 则该方向不抽离(静态 lastVDistance) |
-| 交换 U/V | SwapUv | toggle | false |  | 交换 U/V 方向(静态 lastSwapUv) |
+| U / V 等分数 | U / V divisions | 数值 | 3 / 3 | 0–1000 | 等分数是间隔数。3 等分会尝试在含边界的 4 个位置取线。 |
+| U / V 指定距离 | U / V distances | 数值 | 1 / 1 | 非负，模型单位 | 按曲面估算长度除以间距，取整得到份数。 |
+| 交换 U/V | Swap U/V | 选项 | 关闭 | 开或关 | 对调两个方向的设置，原曲面不变。 |
 
-**备注**：无可调单位限制；距离模式最大分段上限 1000。
+**输出**：保留曲面，新增落在修剪范围内的等参线。
+
+**备注**：指定距离用来估算数量。实际按曲面参数分格，弯曲处的格宽会有变化，碰到内孔还可能把一条线分成多段。

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 92H736M64 228H736" stroke="#284565" stroke-width="4" />
+    <path d="M64 60v10m0 -5H736m0 -5v10M64 250v10m0 -5h96m0 -5v10" stroke="#71849b" stroke-width="2" />
+    <text x="400" y="50" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">10 m</text>
+    <text x="112" y="285" fill="#008577" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">≈ 1.43 m</text>
+    <text x="400" y="166" fill="#284565" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600">10 ÷ 1.5 ≈ 6.67 → 7</text>
+    <circle cx="64" cy="228" r="8" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="160" cy="228" r="8" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="256" cy="228" r="8" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="352" cy="228" r="8" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="448" cy="228" r="8" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="544" cy="228" r="8" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="640" cy="228" r="8" stroke="white" stroke-width="2" fill="#008577"/>
+    <circle cx="736" cy="228" r="8" stroke="white" stroke-width="2" fill="#008577"/>
+  </g>
+</svg>

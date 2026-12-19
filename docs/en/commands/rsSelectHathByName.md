@@ -1,24 +1,31 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsSelectHathByName: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/00dff0ce-63b4-5b9f-b950-1b5256bd019e.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/00dff0ce-63b4-5b9f-b950-1b5256bd019e.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsSelectHathByName · Select Hatches by Name
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsSelectHathByName: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/00dff0ce-63b4-5b9f-b950-1b5256bd019e.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/00dff0ce-63b4-5b9f-b950-1b5256bd019e.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsSelectHathByName · Select Hatch By Name
 
-> Module: Organization & Selection / Selection
+> [rsMenu](./rsMenu) → **Selection** → Select Hatch By Name
 
 [← Back to command index](/en/commands/)
 
-**Function**: Selects all hatch objects using the specified hatch pattern (Hatch Pattern)
+**Function**: Find all hatches using a particular pattern, such as brick or concrete, for batch edits.
 
 **Run**: Enter `rsSelectHathByName` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
 
-1. Command line input rsSelectHathByName
-2. Program collects existing hatch pattern names in a document
-3. Select a pattern in the list box
-4. After confirmation, select all filled objects of the pattern
+The list uses hatch pattern names. Brick, Concrete and Glass are patterns in this example document.
 
-**Parameters**:
+<ClientShot command file="rsSelectHathByName-en.png" alt="rsSelectHathByName · Select Hatch By Name" caption="Select a number for details or click the image to enlarge it." />
 
-| Display name | Parameter | Type | Default | Range | Description |
-| --- | --- | --- | --- | --- | --- |
-| fill pattern | HatchPattern | list | None | The name of the pattern that actually exists in the document | Dialog options: popup list selection after the program collects existing hatch pattern names in the document |
+## Step by step
 
-**Notes**: Use Dialogs.ShowListBox; only the patterns that actually exist in the document, no numerical parameters
+1. Run the command, find the pattern name and check its count.
+2. Pick a row, click Select and edit the hatches together in Properties.
+
+## Example output
+
+![The top and bottom hatches use the same pattern. The middle hatch uses a different one.](../../assets/rsSelectHathByName/example.svg)
+*The top and bottom hatches use the same pattern. The middle hatch uses a different one.*
+
+> Screenshots and videos may show a Chinese-language interface. Labels and control positions can vary by Rhino or RSTool version.
+
+**Output**: Selectable hatches with the same pattern name replace the selection.
+
+**Notes**: Pattern names match exactly, including case. Object and layer names are ignored.

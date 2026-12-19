@@ -1,17 +1,25 @@
-# <span class="rstool-command-icon rstool-command-icon--heading" title="rsDynamicComponentGuide: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/f387aab1-c4b3-5e8e-a0a4-fa32d1ba682b.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/f387aab1-c4b3-5e8e-a0a4-fa32d1ba682b.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDynamicComponentGuide · Getting started with dynamic components
+# <span class="rstool-command-icon rstool-command-icon--heading" title="rsDynamicComponentGuide: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/f387aab1-c4b3-5e8e-a0a4-fa32d1ba682b.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/f387aab1-c4b3-5e8e-a0a4-fa32d1ba682b.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsDynamicComponentGuide · Dynamic Component Guide
 
-> Module: Dynamic Components / Getting Started
+> [rsMenu](./rsMenu) → **Dynamic Components** → Dynamic Component Guide
 
 [← Back to command index](/en/commands/)
 
-**Function**: The Getting Started Guide window pops up, browse the key points of creation and editing by tab page; click "Close" to exit.
+**Function**: Learn component design inside Rhino. Start with a door and its handles before moving to arrays and assemblies.
 
-**Run**: Enter `rsDynamicComponentGuide` in the Rhino command line (command-line interaction).
+**Run**: Enter `rsDynamicComponentGuide` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
 
-1. Run rsDynamicComponentGuide, and the "Getting Started with Dynamic Components" window will pop up (top, zoomable, centered on the Rhino screen).
+The guide has eight Chinese-language tabs. Start with Quick Start and the door example, then open formula basics when you need calculations.
 
-**Notes**: A must read if you are using dynamic components for the first time. The quick start page gives selection suggestions and a five-step creation process for "ordinary geometric integration vs. dynamic component assembly"; the basic formula page lists available functions such as $parameter name / node name.Size.
+<ClientShot command file="rsDynamicComponentGuide-en.png" alt="rsDynamicComponentGuide · Dynamic Component Guide" caption="Select a number for details or click the image to enlarge it." />
 
-Start with [the sample set](./rsCreateDynamicComponentSamples), or [import dynamic DWG blocks](./rsImportDynamicDwg) from an existing drawing.
+## Step by step
+
+1. Run the command, select a topic above and scroll through the examples.
+2. Open [rsDynamicComponent](./rsDynamicComponent) and locate the leaf and handle nodes from the door example.
+3. Copy a formula into the editor, adapt the parameter names and validate before saving.
+
+**Output**: Opens a reference window.
+
+**Notes**: To generate practice models, run [rsCreateDynamicComponentSamples](./rsCreateDynamicComponentSamples) in a blank document.

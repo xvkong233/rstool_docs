@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e1e8ed"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#f8fafc"/>
+  <rect width="800" height="320" fill="url(#grid)"/>
+  <g stroke="#284565" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 160h70m-13 -13 13 13 -13 13" stroke="#8397aa" stroke-width="4" />
+    <path d="M151 175h88v50h-88Z" stroke="#284565" stroke-width="3" fill="#c6d6e1"/>
+    <path d="M121 225h148" stroke="#df5722" stroke-width="4" />
+    <path d="M561 225l-83.78599165407002 -102h88L649 225Z" stroke="#008ac9" stroke-width="2" fill="#8bb7c9" fill-opacity=".17"/>
+    <path d="M561 225l-62.641543837289944 -118h88L649 225Z" stroke="#008ac9" stroke-width="2" fill="#8bb7c9" fill-opacity=".17"/>
+    <path d="M561 225l-33.46605216113355 -134h88L649 225Z" stroke="#008ac9" stroke-width="2" fill="#8bb7c9" fill-opacity=".17"/>
+    <path d="M561 225l0 -150h88L649 225Z" stroke="#008ac9" stroke-width="2" fill="#8bb7c9" fill-opacity=".17"/>
+    <path d="M561 225l33.46605216113355 -134h88L649 225Z" stroke="#008ac9" stroke-width="2" fill="#8bb7c9" fill-opacity=".17"/>
+    <path d="M561 225l62.641543837289944 -118h88L649 225Z" stroke="#008ac9" stroke-width="2" fill="#8bb7c9" fill-opacity=".17"/>
+    <path d="M561 225l83.78599165407002 -102h88L649 225Z" stroke="#008ac9" stroke-width="2" fill="#8bb7c9" fill-opacity=".17"/>
+    <path d="M561 175h88v50h-88Z" stroke="#284565" stroke-width="3" fill="#c6d6e1"/>
+    <path d="M531 225h148" stroke="#df5722" stroke-width="4" />
+  </g>
+</svg>

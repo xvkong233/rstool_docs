@@ -1,14 +1,20 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsSectionPositionPanel: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/5cd74cf9-a004-5d7f-b0d8-367ef828ab7b.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/5cd74cf9-a004-5d7f-b0d8-367ef828ab7b.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsSectionPositionPanel · Architectural Section Panel
 
-> Module: Views & Documentation / Annotation & Documentation
+> [rsMenu](./rsMenu) → **Drafting** → Architectural Section Panel
 
 [← Back to command index](/en/commands/)
 
-**Function**: Opens the architectural section management panel and independently manages active architectural polyline sections in each Rhino viewport.
+**Function**: Keep several building sections in one list. Double-click a section to activate it independently in the current viewport.
 
 **Run**: Enter `rsSectionPositionPanel` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
+
+The example lists three sections. Switch to Add section to compare the two ways to create one.
+
+<ClientShot command file="rsSectionPositionPanel-en.png" alt="rsSectionPositionPanel · Architectural Section Panel" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
 
 1. Run rsSectionPositionPanel to open the dockable Architectural Section Panel
 2. Review the architectural section lines in the current document; a ● in the status column marks the section active in the current viewport
@@ -17,7 +23,7 @@
 5. Use Move, Rotate, Gumball, or control points to edit the section position and jogs; the panel updates its position and viewing direction automatically
 6. Rename, flip, or delete sections as needed, or deactivate the section in the current viewport
 
-**Parameters**:
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -31,6 +37,8 @@
 | Activate and Select | ActivateAndSelect | button | — | Single selection | Enables the selected section in the active viewport and selects its curve for moving, rotating, or control-point editing. |
 | Flip Direction | FlipDirection | button | — | Single selection | Reverses the viewer side of the selected section and immediately updates its clipping direction. |
 | Deactivate Current Viewport | DeactivateCurrentViewport | button | — | Active viewport | Disables architectural sectioning only in the active viewport without deleting the section line or affecting other viewports. |
+
+**Output**: Opens the architectural section management panel and independently manages active architectural polyline sections in each Rhino viewport.
 
 **Notes**:
 

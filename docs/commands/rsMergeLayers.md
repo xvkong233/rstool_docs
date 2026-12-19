@@ -1,23 +1,31 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsMergeLayers：工具栏图标" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/e78af8f2-8ab6-5e97-bd64-b4bde30301bf.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/e78af8f2-8ab6-5e97-bd64-b4bde30301bf.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsMergeLayers · 合并图层
 
-> 模块：组织与选择 / 图层
+> [rsMenu](./rsMenu) → **图层** → 合并图层
 
 [← 返回命令目录](/commands/)
 
-**功能**：将所选多个源图层合并到目标图层，并删除源图层（含图块内部对象）
+**功能**：把多个图层的内容归到一层，顺便清理可以删除的空源层。比如把两套重复的标注图层并到正式出图层。
 
 **调用**：在 Rhino 命令行输入 `rsMergeLayers`（命令行交互）
 
-**交互流程**：
+<script setup>
+import viewportImage from '../assets/rsMergeLayers/example.svg'
+</script>
 
-1. 命令行输入 rsMergeLayers
-2. 在弹出的多图层选择对话框中选择要合并的源图层
-3. 选择目标图层
-4. 程序将源图层物体移入目标图层并删除源图层
+## 操作示意
 
-**备注**：若源图层集合包含目标图层，则先从源列表移除目标图层
+图层列表会打开两次。先多选要合并的源层，再单选要保留的目标层。
 
-确认前先看影响清单，特别留意嵌套图块和范围外的共享实例。清单较长时可以滚动查看或复制。
+<ClientShot command :image-src="viewportImage" file="rsMergeLayers-zh.png" alt="rsMergeLayers · 合并图层" caption="点数字查看对应区域的用法，点图片空白处放大。" />
+
+## 操作步骤
+
+1. 第一次选源层。父层下面有子层时，把需要一起合并的子层也选上。
+2. 第二次选目标层，确认后检查图层列表和随层材质。
+
+**输出**：对象移入目标层，目标层成为当前层。仍有子层需要保留的父层不会被删掉。
+
+**备注**：随层对象可能改用目标层材质。想保留来源材质和图层时，用 [rsMoveLayerObjs](./rsMoveLayerObjs)。
 
 **教学视频**：
 

@@ -1,29 +1,32 @@
 # <span class="rstool-command-icon rstool-command-icon--heading" title="rsTerrainBalance: toolbar icon" aria-hidden="true"><img class="rstool-command-icon__light" src="/command-icons/light/77da3c1d-4854-5235-85d9-2bc25e5997a6.png" alt="" width="48" height="48" loading="eager" decoding="async"><img class="rstool-command-icon__dark" src="/command-icons/dark/77da3c1d-4854-5235-85d9-2bc25e5997a6.png" alt="" width="48" height="48" loading="eager" decoding="async"></span> rsTerrainBalance · Earthwork Balance
 
-> Module: Terrain / Analysis & Simulation
+> [rsMenu](./rsMenu) → **Site & Terrain** → Earthwork Balance
 
 [← Back to command index](/en/commands/)
 
-**Function**: Compare original and processed terrain meshes to calculate cut, fill and net volume.
+**Function**: Compare existing and proposed terrain to locate cut and fill and see whether excavated material could cover the fill volume.
 
 **Run**: Enter `rsTerrainBalance` in the Rhino command line (opens a settings window).
 
-**Workflow**:
+## Panel guide
 
-1. Select the original terrain meshes, then select the processed terrain meshes. Press Enter after each set.
-2. Select a closed boundary to limit the calculation, or press Enter to calculate over the common area.
-3. Review the cut and fill preview, common area, coverage and missing area. Set a net tolerance to check whether the current scheme falls within it.
-4. Choose Summary, Point clouds or Height labels as needed, then choose Generate to write them to Rhino.
+Check coverage before reading the volumes. **The screenshot uses illustrative values.** Both terrains cover 950 of the 1,000 m² study area. The remaining 50 m² is excluded from the volumes.
 
-**Parameters**:
+<ClientShot command file="rsTerrainBalance-en.png" alt="rsTerrainBalance · Earthwork Balance" caption="Select a number for details or click the image to enlarge it." />
+
+## Step by step
+
+1. Pick the existing meshes and press Enter. Then pick the proposed meshes and press Enter. Each set can contain several meshes.
+2. Pick a closed boundary to study a specific plot. Press Enter to skip it and use the union of both terrain footprints as the reference.
+3. Check the missing area. Orange indicates cut and green indicates fill. Check the two elevation datums before interpreting the net volume and balance result.
+
+## Parameters
 
 | Display name | Parameter | Type | Default | Range | Description |
 | --- | --- | --- | --- | --- | --- |
-| Net tolerance | Net tolerance | Volume | 1 m³ | Nonnegative | The result is within tolerance when the absolute net volume is no greater than this value. |
-| Output options | Output options | Checkboxes | Summary and point clouds | Summary / Point clouds / Height labels | Height labels are spaced out at changed vertices of the original meshes. |
+| Net tolerance | Net tolerance | Number | 1 m³ | Non-negative | The result is balanced if the absolute net volume is within tolerance. This changes the verdict only, leaving terrain unchanged. |
+| Annotations | Annotations | Option | Summary and dots on | Optional height labels | Turn on height labels for local checks. |
 
-**Output**: A cut and fill preview, volume and coverage statistics, and the selected text or point objects in Rhino.
+**Output**: Volumes include only overlapping terrain. Net volume equals cut minus fill. A positive value indicates surplus material and a negative value indicates a deficit.
 
-**Notes**: Net volume equals cut minus fill. Where coverage is incomplete, the volumes apply to the area shared by both sets. The tolerance evaluates the result. Adjust the terrain geometry in the model and run the comparison again after edits.
-
-For road grading, see [rsTerrainRoad](./rsTerrainRoad).
+**Notes**: In the example, 128 m³ of cut minus 116 m³ of fill leaves 12 m³ of surplus. This exceeds the 1 m³ tolerance. Reversing the selection order swaps cut and fill.
